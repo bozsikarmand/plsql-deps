@@ -1,0 +1,38 @@
+{
+ "schema": "SHOP",
+ "objects": [
+  {"name": "ORDERS", "type": "TABLE", "status": "VALID"},
+  {"name": "CUSTOMERS", "type": "TABLE", "status": "VALID"},
+  {"name": "AUDIT_LOG", "type": "TABLE", "status": "VALID"},
+  {"name": "ISEQ$$_1001", "type": "SEQUENCE", "status": "VALID"},
+  {"name": "V_OPEN_ORDERS", "type": "VIEW", "status": "VALID"},
+  {"name": "ORDER_API", "type": "PACKAGE", "status": "VALID"},
+  {"name": "ORDER_API", "type": "PACKAGE BODY", "status": "VALID"},
+  {"name": "ORDERS_BIU", "type": "TRIGGER", "status": "VALID"}
+ ],
+ "dependencies": [
+  {"name": "V_OPEN_ORDERS", "type": "VIEW", "ref_owner": "SHOP", "ref_name": "ORDERS", "ref_type": "TABLE"},
+  {"name": "ORDER_API", "type": "PACKAGE BODY", "ref_owner": "SHOP", "ref_name": "ORDERS", "ref_type": "TABLE"},
+  {"name": "ORDER_API", "type": "PACKAGE BODY", "ref_owner": "SHOP", "ref_name": "ORDER_API", "ref_type": "PACKAGE"},
+  {"name": "ORDER_API", "type": "PACKAGE BODY", "ref_owner": "SYS", "ref_name": "DBMS_OUTPUT", "ref_type": "PACKAGE"},
+  {"name": "ORDERS_BIU", "type": "TRIGGER", "ref_owner": "SHOP", "ref_name": "ORDERS", "ref_type": "TABLE"}
+ ],
+ "identifiers": [
+  {"object": "ORDER_API", "object_type": "PACKAGE", "usage_id": 1, "context_id": 0, "usage": "DECLARATION", "type": "PACKAGE", "name": "ORDER_API", "signature": "S_PKG", "line": 1},
+  {"object": "ORDER_API", "object_type": "PACKAGE", "usage_id": 2, "context_id": 1, "usage": "DECLARATION", "type": "PROCEDURE", "name": "PLACE_ORDER", "signature": "S_PLACE", "line": 2},
+  {"object": "ORDER_API", "object_type": "PACKAGE", "usage_id": 3, "context_id": 1, "usage": "DECLARATION", "type": "FUNCTION", "name": "OPEN_COUNT", "signature": "S_COUNT", "line": 3},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 1, "context_id": 0, "usage": "DEFINITION", "type": "PACKAGE", "name": "ORDER_API", "signature": "S_PKG", "line": 1},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 2, "context_id": 1, "usage": "DEFINITION", "type": "PROCEDURE", "name": "PLACE_ORDER", "signature": "S_PLACE", "line": 2},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 3, "context_id": 2, "usage": "STATEMENT", "type": "INSERT", "name": "", "signature": "", "line": 4},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 4, "context_id": 3, "usage": "REFERENCE", "type": "TABLE", "name": "ORDERS", "signature": "S_T1", "line": 4},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 5, "context_id": 2, "usage": "CALL", "type": "FUNCTION", "name": "OPEN_COUNT", "signature": "S_COUNT", "line": 5},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 6, "context_id": 1, "usage": "DEFINITION", "type": "FUNCTION", "name": "OPEN_COUNT", "signature": "S_COUNT", "line": 8},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 7, "context_id": 6, "usage": "STATEMENT", "type": "SELECT", "name": "", "signature": "", "line": 9},
+  {"object": "ORDER_API", "object_type": "PACKAGE BODY", "usage_id": 8, "context_id": 7, "usage": "REFERENCE", "type": "VIEW", "name": "V_OPEN_ORDERS", "signature": "S_V1", "line": 9}
+ ],
+ "jobs": [
+  {"name": "NIGHTLY_ORDERS", "type": "PLSQL_BLOCK", "action": "begin shop.order_api.place_order; end;"}
+ ],
+ "taken_at": "2026-12-01T00:00:00+00:00",
+ "source": "fixture"
+}

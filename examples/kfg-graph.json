@@ -1,0 +1,3257 @@
+{
+ "schema": "KFG",
+ "nodes": [
+  {
+   "id": "KFG_AGG_FORECAST",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_FORECAST",
+   "parent": null
+  },
+  {
+   "id": "KFG_AGG_HEADWAY",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_HEADWAY",
+   "parent": null
+  },
+  {
+   "id": "KFG_AGG_MISSING",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_MISSING",
+   "parent": null
+  },
+  {
+   "id": "KFG_AGG_ROUTE_DAY",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_ROUTE_DAY",
+   "parent": null
+  },
+  {
+   "id": "KFG_AGG_ROUTE_HOUR",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_ROUTE_HOUR",
+   "parent": null
+  },
+  {
+   "id": "KFG_AGG_SCHEDULED",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_SCHEDULED",
+   "parent": null
+  },
+  {
+   "id": "KFG_AGG_STOP_DAY",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_AGG_STOP_DAY",
+   "parent": null
+  },
+  {
+   "id": "KFG_ALERT",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_ALERT",
+   "parent": null
+  },
+  {
+   "id": "KFG_ALERT_FEED",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ALERT_FEED",
+   "parent": null
+  },
+  {
+   "id": "KFG_API_STATUS",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_API_STATUS",
+   "parent": null
+  },
+  {
+   "id": "KFG_CHOSEN_ROUTE",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_CHOSEN_ROUTE",
+   "parent": null
+  },
+  {
+   "id": "KFG_CONF",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_CONF",
+   "parent": null
+  },
+  {
+   "id": "KFG_CONFIG",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_CONFIG",
+   "parent": null
+  },
+  {
+   "id": "KFG_DAILY_DIGEST",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_DAILY_DIGEST",
+   "parent": null
+  },
+  {
+   "id": "KFG_ENTITY_SELECTOR",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_ENTITY_SELECTOR",
+   "parent": null
+  },
+  {
+   "id": "KFG_ENTITY_SELECTOR_LIST",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_ENTITY_SELECTOR_LIST",
+   "parent": null
+  },
+  {
+   "id": "KFG_FEED_ENTITY",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_FEED_ENTITY",
+   "parent": null
+  },
+  {
+   "id": "KFG_FEED_ENTITY_LIST",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_FEED_ENTITY_LIST",
+   "parent": null
+  },
+  {
+   "id": "KFG_FETCH",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_FETCH",
+   "parent": null
+  },
+  {
+   "id": "KFG_GTFS_LOAD",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_GTFS_LOAD",
+   "parent": null
+  },
+  {
+   "id": "KFG_GTFS_RT",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_GTFS_RT",
+   "parent": null
+  },
+  {
+   "id": "KFG_GTFS_STATIC",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_GTFS_STATIC",
+   "parent": null
+  },
+  {
+   "id": "KFG_METRICS",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_METRICS",
+   "parent": null
+  },
+  {
+   "id": "KFG_NOTIFY",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_NOTIFY",
+   "parent": null
+  },
+  {
+   "id": "KFG_PARSE",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_PARSE",
+   "parent": null
+  },
+  {
+   "id": "KFG_POSITION",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_POSITION",
+   "parent": null
+  },
+  {
+   "id": "KFG_PRED_NEXT",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_PRED_NEXT",
+   "parent": null
+  },
+  {
+   "id": "KFG_PROTO_FIELD",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_PROTO_FIELD",
+   "parent": null
+  },
+  {
+   "id": "KFG_PROTO_FIELD_LIST",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_PROTO_FIELD_LIST",
+   "parent": null
+  },
+  {
+   "id": "KFG_RT_ALERT",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_RT_ALERT",
+   "parent": null
+  },
+  {
+   "id": "KFG_RT_ALERT_ENTITY",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_RT_ALERT_ENTITY",
+   "parent": null
+  },
+  {
+   "id": "KFG_RT_RAW",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_RT_RAW",
+   "parent": null
+  },
+  {
+   "id": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_RT_STOP_TIME_UPDATE",
+   "parent": null
+  },
+  {
+   "id": "KFG_RT_TRIP_UPDATE",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_RT_TRIP_UPDATE",
+   "parent": null
+  },
+  {
+   "id": "KFG_RT_VEHICLE_POSITION",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_RT_VEHICLE_POSITION",
+   "parent": null
+  },
+  {
+   "id": "KFG_STOP_TIME_EVENT",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_STOP_TIME_EVENT",
+   "parent": null
+  },
+  {
+   "id": "KFG_STOP_TIME_UPDATE",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_STOP_TIME_UPDATE",
+   "parent": null
+  },
+  {
+   "id": "KFG_STOP_TIME_UPDATE_LIST",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_STOP_TIME_UPDATE_LIST",
+   "parent": null
+  },
+  {
+   "id": "KFG_ST_CALENDAR",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ST_CALENDAR",
+   "parent": null
+  },
+  {
+   "id": "KFG_ST_CALENDAR_DATES",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ST_CALENDAR_DATES",
+   "parent": null
+  },
+  {
+   "id": "KFG_ST_ROUTE",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ST_ROUTE",
+   "parent": null
+  },
+  {
+   "id": "KFG_ST_STOP",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ST_STOP",
+   "parent": null
+  },
+  {
+   "id": "KFG_ST_STOP_TIME",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ST_STOP_TIME",
+   "parent": null
+  },
+  {
+   "id": "KFG_ST_TRIP",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_ST_TRIP",
+   "parent": null
+  },
+  {
+   "id": "KFG_TEST",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_TEST",
+   "parent": null
+  },
+  {
+   "id": "KFG_TEST_ANAL",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_TEST_ANAL",
+   "parent": null
+  },
+  {
+   "id": "KFG_TEST_ENC",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_TEST_ENC",
+   "parent": null
+  },
+  {
+   "id": "KFG_TEST_FETCH_PARSE",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_TEST_FETCH_PARSE",
+   "parent": null
+  },
+  {
+   "id": "KFG_TEST_GTFS_RT",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_TEST_GTFS_RT",
+   "parent": null
+  },
+  {
+   "id": "KFG_TEST_METRICS",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_TEST_METRICS",
+   "parent": null
+  },
+  {
+   "id": "KFG_TIME_RANGE",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_TIME_RANGE",
+   "parent": null
+  },
+  {
+   "id": "KFG_TIME_RANGE_LIST",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_TIME_RANGE_LIST",
+   "parent": null
+  },
+  {
+   "id": "KFG_TRIP_DESCRIPTOR",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_TRIP_DESCRIPTOR",
+   "parent": null
+  },
+  {
+   "id": "KFG_TRIP_MAP",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_TRIP_MAP",
+   "parent": null
+  },
+  {
+   "id": "KFG_TRIP_UPDATE",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_TRIP_UPDATE",
+   "parent": null
+  },
+  {
+   "id": "KFG_VARCHAR_LIST",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_VARCHAR_LIST",
+   "parent": null
+  },
+  {
+   "id": "KFG_VEHICLE_DESCRIPTOR",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_VEHICLE_DESCRIPTOR",
+   "parent": null
+  },
+  {
+   "id": "KFG_VEHICLE_POSITION",
+   "kind": "object",
+   "type": "TYPE",
+   "label": "KFG_VEHICLE_POSITION",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_CONFIG_SAFE",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_CONFIG_SAFE",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_DEP_DELAY_OBS",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_DEP_DELAY_OBS",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_LAST_FETCH",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_LAST_FETCH",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_PARSE_BACKLOG",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_PARSE_BACKLOG",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_QUALITY_GAPS",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_QUALITY_GAPS",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_QUALITY_HOURLY",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_QUALITY_HOURLY",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_QUALITY_OBS_HOURLY",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_QUALITY_OBS_HOURLY",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_SCHEDULED_TRIPS",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_SCHEDULED_TRIPS",
+   "parent": null
+  },
+  {
+   "id": "KFG_VW_UPTIME",
+   "kind": "object",
+   "type": "VIEW",
+   "label": "KFG_VW_UPTIME",
+   "parent": null
+  },
+  {
+   "id": "KFG_WEATHER_HOUR",
+   "kind": "object",
+   "type": "TABLE",
+   "label": "KFG_WEATHER_HOUR",
+   "parent": null
+  },
+  {
+   "id": "KFG_ZIP",
+   "kind": "object",
+   "type": "PACKAGE",
+   "label": "KFG_ZIP",
+   "parent": null
+  },
+  {
+   "id": "apex:aiAgent kfg-asszisztens / tool hianyzo-jaratok",
+   "kind": "apex",
+   "type": "tool",
+   "label": "hianyzo_jaratok",
+   "parent": null
+  },
+  {
+   "id": "apex:aiAgent kfg-asszisztens / tool idojaras-hatas",
+   "kind": "apex",
+   "type": "tool",
+   "label": "idojaras_hatas",
+   "parent": null
+  },
+  {
+   "id": "apex:aiAgent kfg-asszisztens / tool keses-adatok",
+   "kind": "apex",
+   "type": "tool",
+   "label": "keses_adatok",
+   "parent": null
+  },
+  {
+   "id": "apex:aiAgent kfg-asszisztens / tool kovetesi-adatok",
+   "kind": "apex",
+   "type": "tool",
+   "label": "kovetesi_adatok",
+   "parent": null
+  },
+  {
+   "id": "apex:lov vonalak",
+   "kind": "apex",
+   "type": "lov",
+   "label": "VONALAK",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region halozat-gauge / series halozat",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{HALOZATI_PONTSZAM_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region kpik",
+   "kind": "apex",
+   "type": "region",
+   "label": "Mai számok",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region napi-digest",
+   "kind": "apex",
+   "type": "region",
+   "label": "Reggeli összefoglaló",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region pontszam-chart / series pontszam",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{PONTSZAM_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region riasztasok",
+   "kind": "apex",
+   "type": "region",
+   "label": "Riasztások",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region trend-chart / series trend",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{HALOZATI_PONTSZAM_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 1 / region vonal-tablazat",
+   "kind": "apex",
+   "type": "region",
+   "label": "Vonali adatok ma",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region headway-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Követési idő",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region megallo-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Megállónkénti késés",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region nap-chart",
+   "kind": "apex",
+   "type": "region",
+   "label": "Napi alakulás",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region nap-chart / series keses",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{MEDIAN_KESES_PERC_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region ora-chart / series keses",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{MEDIAN_KESES_PERC_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region tegnap-chart / series ma",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{MA_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 2 / region tegnap-chart / series tegnap",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{TEGNAP_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 3 / region api-status",
+   "kind": "apex",
+   "type": "region",
+   "label": "Külső API-k állapota",
+   "parent": null
+  },
+  {
+   "id": "apex:page 3 / region fetch-ora",
+   "kind": "apex",
+   "type": "region",
+   "label": "Lekérdezések óránként",
+   "parent": null
+  },
+  {
+   "id": "apex:page 3 / region folyamatossag",
+   "kind": "apex",
+   "type": "region",
+   "label": "Folyamatossági bizonyíték",
+   "parent": null
+  },
+  {
+   "id": "apex:page 3 / region lyukak",
+   "kind": "apex",
+   "type": "region",
+   "label": "Lyukak",
+   "parent": null
+  },
+  {
+   "id": "apex:page 3 / region megfigyeles-ora",
+   "kind": "apex",
+   "type": "region",
+   "label": "Megfigyelések óránként",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region alert-corr-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Zavarok vs késés",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region elorejelzes-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Előrejelzés",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region forecast-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Forecast pontosság",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region headway-chart / series cv",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{KOVETES_SZABALYTALANSAGA_CV_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region hianyzo-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Hiányzó járatok",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region idojaras-report",
+   "kind": "apex",
+   "type": "region",
+   "label": "Eső vs késés",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region napi-chart / series hatos",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{4ES_BETETJARAT_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region napi-chart / series negyes",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{46_VILLAMOS_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region napok-chart / series napok",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{PONTSZAM_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region rangsor",
+   "kind": "apex",
+   "type": "region",
+   "label": "Megbízhatósági rangsor",
+   "parent": null
+  },
+  {
+   "id": "apex:page 4 / region top3",
+   "kind": "apex",
+   "type": "region",
+   "label": "Top 3 és bottom 3",
+   "parent": null
+  },
+  {
+   "id": "apex:page 5 / region terkep",
+   "kind": "apex",
+   "type": "region",
+   "label": "Késéstérkép",
+   "parent": null
+  },
+  {
+   "id": "apex:page 6 / region naptar",
+   "kind": "apex",
+   "type": "region",
+   "label": "Pontszám naptár",
+   "parent": null
+  },
+  {
+   "id": "apex:page 8 / region headway-osszehasonlitas",
+   "kind": "apex",
+   "type": "region",
+   "label": "Követési szabálytalanság összevetés",
+   "parent": null
+  },
+  {
+   "id": "apex:page 8 / region ora-chart / series vonal_a",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{A_VONAL_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 8 / region ora-chart / series vonal_b",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{B_VONAL_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 8 / region osszehasonlitas-tablazat",
+   "kind": "apex",
+   "type": "region",
+   "label": "Napi összevetés",
+   "parent": null
+  },
+  {
+   "id": "apex:page 9 / region forecast",
+   "kind": "apex",
+   "type": "region",
+   "label": "3 napos forecast pontosság",
+   "parent": null
+  },
+  {
+   "id": "apex:page 9 / region headway",
+   "kind": "apex",
+   "type": "region",
+   "label": "3 napos headway",
+   "parent": null
+  },
+  {
+   "id": "apex:page 9 / region hianyzo",
+   "kind": "apex",
+   "type": "region",
+   "label": "3 napos hiányzó járatok",
+   "parent": null
+  },
+  {
+   "id": "apex:page 9 / region orai / series orai_atlag",
+   "kind": "apex",
+   "type": "series",
+   "label": "&{MEDIAN_KESES_PERC_1}.",
+   "parent": null
+  },
+  {
+   "id": "apex:page 9 / region rangsor",
+   "kind": "apex",
+   "type": "region",
+   "label": "3 napos rangsor",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_BUILD_FULL",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_BUILD_FULL",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_BUILD_METRICS",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_BUILD_METRICS",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_DIGEST",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_DIGEST",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_FETCH_RT",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_FETCH_RT",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_FETCH_STATIC",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_FETCH_STATIC",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_FETCH_WEATHER",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_FETCH_WEATHER",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_PARSE_RT",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_PARSE_RT",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_PROBE_APIS",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_PROBE_APIS",
+   "parent": null
+  },
+  {
+   "id": "job:KFG_WATCHDOG",
+   "kind": "job",
+   "type": "JOB",
+   "label": "KFG_WATCHDOG",
+   "parent": null
+  }
+ ],
+ "edges": [
+  {
+   "src": "KFG_ALERT",
+   "dst": "KFG_ENTITY_SELECTOR_LIST",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_ALERT",
+   "dst": "KFG_TIME_RANGE_LIST",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_CONF",
+   "dst": "KFG_CONFIG",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_CONF",
+   "dst": "KFG_CONFIG",
+   "kind": "uses",
+   "detail": "line 44"
+  },
+  {
+   "src": "KFG_ENTITY_SELECTOR",
+   "dst": "KFG_TRIP_DESCRIPTOR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_ENTITY_SELECTOR_LIST",
+   "dst": "KFG_ENTITY_SELECTOR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_FEED_ENTITY",
+   "dst": "KFG_ALERT",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_FEED_ENTITY",
+   "dst": "KFG_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_FEED_ENTITY",
+   "dst": "KFG_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_FEED_ENTITY_LIST",
+   "dst": "KFG_FEED_ENTITY",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_API_STATUS",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_API_STATUS",
+   "kind": "uses",
+   "detail": "line 378"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_CONF",
+   "kind": "calls",
+   "detail": "line 90"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_CONF",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_CONFIG",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_CONFIG",
+   "kind": "uses",
+   "detail": "line 10"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_GTFS_LOAD",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_GTFS_LOAD",
+   "kind": "uses",
+   "detail": "line 244"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_GTFS_RT",
+   "kind": "calls",
+   "detail": "line 71"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_GTFS_RT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_PARSE",
+   "kind": "calls",
+   "detail": "line 401"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_PARSE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_PROTO_FIELD_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 124"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_WEATHER_HOUR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_FETCH",
+   "dst": "KFG_WEATHER_HOUR",
+   "kind": "uses",
+   "detail": "line 297"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_ALERT",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_ENTITY_SELECTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_ENTITY_SELECTOR_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_FEED_ENTITY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_FEED_ENTITY_LIST",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_PROTO_FIELD",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_PROTO_FIELD_LIST",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_STOP_TIME_EVENT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_STOP_TIME_UPDATE_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_TIME_RANGE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_TIME_RANGE_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_TRIP_DESCRIPTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_VEHICLE_DESCRIPTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_RT",
+   "dst": "KFG_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "uses",
+   "detail": "line 371"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_CONFIG",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_CONFIG",
+   "kind": "uses",
+   "detail": "line 309"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_GTFS_LOAD",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_GTFS_LOAD",
+   "kind": "uses",
+   "detail": "line 402"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_METRICS",
+   "kind": "calls",
+   "detail": "line 392"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_METRICS",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 420"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_CALENDAR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_CALENDAR",
+   "kind": "uses",
+   "detail": "line 137"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_CALENDAR_DATES",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_CALENDAR_DATES",
+   "kind": "uses",
+   "detail": "line 149"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "uses",
+   "detail": "line 123"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_STOP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_STOP",
+   "kind": "uses",
+   "detail": "line 134"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_STOP_TIME",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_STOP_TIME",
+   "kind": "uses",
+   "detail": "line 400"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ST_TRIP",
+   "kind": "uses",
+   "detail": "line 128"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_VARCHAR_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ZIP",
+   "kind": "calls",
+   "detail": "line 320"
+  },
+  {
+   "src": "KFG_GTFS_STATIC",
+   "dst": "KFG_ZIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_FORECAST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_FORECAST",
+   "kind": "uses",
+   "detail": "line 395"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "uses",
+   "detail": "line 186"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_MISSING",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_MISSING",
+   "kind": "uses",
+   "detail": "line 602"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "uses",
+   "detail": "line 498"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "uses",
+   "detail": "line 497"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_SCHEDULED",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_SCHEDULED",
+   "kind": "uses",
+   "detail": "line 653"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_STOP_DAY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_AGG_STOP_DAY",
+   "kind": "uses",
+   "detail": "line 337"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ALERT_FEED",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ALERT_FEED",
+   "kind": "uses",
+   "detail": "line 488"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "uses",
+   "detail": "line 501"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_CONFIG",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_CONFIG",
+   "kind": "uses",
+   "detail": "line 643"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_DAILY_DIGEST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_DAILY_DIGEST",
+   "kind": "uses",
+   "detail": "line 613"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_NOTIFY",
+   "kind": "calls",
+   "detail": "line 516"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_NOTIFY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_PRED_NEXT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_PRED_NEXT",
+   "kind": "uses",
+   "detail": "line 540"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_ALERT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_ALERT",
+   "kind": "uses",
+   "detail": "line 605"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_ALERT_ENTITY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_ALERT_ENTITY",
+   "kind": "uses",
+   "detail": "line 140"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 155"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "uses",
+   "detail": "line 415"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "uses",
+   "detail": "line 309"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "uses",
+   "detail": "line 403"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_CALENDAR_DATES",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_CALENDAR_DATES",
+   "kind": "uses",
+   "detail": "line 271"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "uses",
+   "detail": "line 509"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_STOP_TIME",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_STOP_TIME",
+   "kind": "uses",
+   "detail": "line 275"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_ST_TRIP",
+   "kind": "uses",
+   "detail": "line 269"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_TRIP_MAP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_TRIP_MAP",
+   "kind": "uses",
+   "detail": "line 466"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_VW_DEP_DELAY_OBS",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_METRICS",
+   "dst": "KFG_VW_DEP_DELAY_OBS",
+   "kind": "uses",
+   "detail": "line 71"
+  },
+  {
+   "src": "KFG_NOTIFY",
+   "dst": "KFG_CONFIG",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_NOTIFY",
+   "dst": "KFG_CONFIG",
+   "kind": "uses",
+   "detail": "line 21"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_ALERT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "uses",
+   "detail": "line 19"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_ENTITY_SELECTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_ENTITY_SELECTOR_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_FEED_ENTITY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_FEED_ENTITY_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_FETCH",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_GTFS_RT",
+   "kind": "calls",
+   "detail": "line 107"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_GTFS_RT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_GTFS_STATIC",
+   "kind": "calls",
+   "detail": "line 102"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_GTFS_STATIC",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_ALERT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_ALERT",
+   "kind": "uses",
+   "detail": "line 231"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_ALERT_ENTITY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_ALERT_ENTITY",
+   "kind": "uses",
+   "detail": "line 246"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 73"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "uses",
+   "detail": "line 164"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "uses",
+   "detail": "line 142"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "uses",
+   "detail": "line 203"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_STOP_TIME_EVENT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_STOP_TIME_UPDATE_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_ST_TRIP",
+   "kind": "uses",
+   "detail": "line 29"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_TRIP_DESCRIPTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_VARCHAR_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_VEHICLE_DESCRIPTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PARSE",
+   "dst": "KFG_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_PROTO_FIELD_LIST",
+   "dst": "KFG_PROTO_FIELD",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_STOP_TIME_UPDATE",
+   "dst": "KFG_STOP_TIME_EVENT",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_STOP_TIME_UPDATE_LIST",
+   "dst": "KFG_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "uses",
+   "detail": "line 49"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "uses",
+   "detail": "line 140"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "uses",
+   "detail": "line 12"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_METRICS",
+   "kind": "calls",
+   "detail": "line 45"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_METRICS",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_PRED_NEXT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_PRED_NEXT",
+   "kind": "uses",
+   "detail": "line 146"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 58"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "uses",
+   "detail": "line 101"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "uses",
+   "detail": "line 34"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "uses",
+   "detail": "line 9"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_ST_TRIP",
+   "kind": "uses",
+   "detail": "line 11"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_TEST",
+   "kind": "calls",
+   "detail": "line 54"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_TEST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_TRIP_MAP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_ANAL",
+   "dst": "KFG_TRIP_MAP",
+   "kind": "uses",
+   "detail": "line 100"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "uses",
+   "detail": "line 13"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_PARSE",
+   "kind": "calls",
+   "detail": "line 76"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_PARSE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 72"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "uses",
+   "detail": "line 103"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "uses",
+   "detail": "line 104"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "uses",
+   "detail": "line 10"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_ST_TRIP",
+   "kind": "uses",
+   "detail": "line 11"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_TEST",
+   "kind": "calls",
+   "detail": "line 70"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_TEST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_TEST_ENC",
+   "kind": "calls",
+   "detail": "line 31"
+  },
+  {
+   "src": "KFG_TEST_FETCH_PARSE",
+   "dst": "KFG_TEST_ENC",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_FEED_ENTITY",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_FEED_ENTITY_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_GTFS_RT",
+   "kind": "calls",
+   "detail": "line 66"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_GTFS_RT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_PROTO_FIELD_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_STOP_TIME_EVENT",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_STOP_TIME_UPDATE_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_TEST",
+   "kind": "calls",
+   "detail": "line 74"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_TEST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_TEST_ENC",
+   "kind": "calls",
+   "detail": "line 49"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_TEST_ENC",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_TRIP_DESCRIPTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_VEHICLE_DESCRIPTOR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_GTFS_RT",
+   "dst": "KFG_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "uses",
+   "detail": "line 50"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "uses",
+   "detail": "line 82"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_GTFS_STATIC",
+   "kind": "calls",
+   "detail": "line 20"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_GTFS_STATIC",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_METRICS",
+   "kind": "calls",
+   "detail": "line 46"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_METRICS",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_RT_RAW",
+   "kind": "uses",
+   "detail": "line 33"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "uses",
+   "detail": "line 79"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "uses",
+   "detail": "line 91"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "uses",
+   "detail": "line 84"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_ST_TRIP",
+   "kind": "uses",
+   "detail": "line 83"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_TEST",
+   "kind": "calls",
+   "detail": "line 19"
+  },
+  {
+   "src": "KFG_TEST_METRICS",
+   "dst": "KFG_TEST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "KFG_TIME_RANGE_LIST",
+   "dst": "KFG_TIME_RANGE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_TRIP_UPDATE",
+   "dst": "KFG_STOP_TIME_UPDATE_LIST",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_TRIP_UPDATE",
+   "dst": "KFG_TRIP_DESCRIPTOR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_TRIP_UPDATE",
+   "dst": "KFG_VEHICLE_DESCRIPTOR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VEHICLE_POSITION",
+   "dst": "KFG_POSITION",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VEHICLE_POSITION",
+   "dst": "KFG_TRIP_DESCRIPTOR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VEHICLE_POSITION",
+   "dst": "KFG_VEHICLE_DESCRIPTOR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_CONFIG_SAFE",
+   "dst": "KFG_CONFIG",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_DEP_DELAY_OBS",
+   "dst": "KFG_RT_STOP_TIME_UPDATE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_DEP_DELAY_OBS",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_DEP_DELAY_OBS",
+   "dst": "KFG_ST_STOP_TIME",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_DEP_DELAY_OBS",
+   "dst": "KFG_TRIP_MAP",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_LAST_FETCH",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_PARSE_BACKLOG",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_QUALITY_GAPS",
+   "dst": "KFG_VW_QUALITY_HOURLY",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_QUALITY_HOURLY",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_QUALITY_OBS_HOURLY",
+   "dst": "KFG_RT_TRIP_UPDATE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_QUALITY_OBS_HOURLY",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_SCHEDULED_TRIPS",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_SCHEDULED_TRIPS",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_SCHEDULED_TRIPS",
+   "dst": "KFG_ST_TRIP",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_UPTIME",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_VW_UPTIME",
+   "dst": "KFG_RT_RAW",
+   "kind": "depends",
+   "detail": ""
+  },
+  {
+   "src": "KFG_ZIP",
+   "dst": "KFG_VARCHAR_LIST",
+   "kind": "depends",
+   "detail": "body"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool hianyzo-jaratok",
+   "dst": "KFG_AGG_MISSING",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:25"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool hianyzo-jaratok",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:27"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool idojaras-hatas",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:52"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool idojaras-hatas",
+   "dst": "KFG_WEATHER_HOUR",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:50"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool keses-adatok",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:73"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool keses-adatok",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:74"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool kovetesi-adatok",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:103"
+  },
+  {
+   "src": "apex:aiAgent kfg-asszisztens / tool kovetesi-adatok",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "shared-components/ai-agents/kfg-asszisztens.apx:105"
+  },
+  {
+   "src": "apex:lov vonalak",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "shared-components/lovs/vonalak.apx:9"
+  },
+  {
+   "src": "apex:lov vonalak",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "shared-components/lovs/vonalak.apx:10"
+  },
+  {
+   "src": "apex:page 1 / region halozat-gauge / series halozat",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:76"
+  },
+  {
+   "src": "apex:page 1 / region halozat-gauge / series halozat",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:78"
+  },
+  {
+   "src": "apex:page 1 / region kpik",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:103"
+  },
+  {
+   "src": "apex:page 1 / region kpik",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:105"
+  },
+  {
+   "src": "apex:page 1 / region kpik",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:145"
+  },
+  {
+   "src": "apex:page 1 / region kpik",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:118"
+  },
+  {
+   "src": "apex:page 1 / region kpik",
+   "dst": "KFG_VW_QUALITY_HOURLY",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:139"
+  },
+  {
+   "src": "apex:page 1 / region kpik",
+   "dst": "KFG_VW_UPTIME",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:161"
+  },
+  {
+   "src": "apex:page 1 / region napi-digest",
+   "dst": "KFG_DAILY_DIGEST",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:200"
+  },
+  {
+   "src": "apex:page 1 / region pontszam-chart / series pontszam",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:273"
+  },
+  {
+   "src": "apex:page 1 / region pontszam-chart / series pontszam",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:276"
+  },
+  {
+   "src": "apex:page 1 / region pontszam-chart / series pontszam",
+   "dst": "KFG_METRICS",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:272"
+  },
+  {
+   "src": "apex:page 1 / region pontszam-chart / series pontszam",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:274"
+  },
+  {
+   "src": "apex:page 1 / region riasztasok",
+   "dst": "KFG_ALERT_FEED",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:316"
+  },
+  {
+   "src": "apex:page 1 / region riasztasok",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:317"
+  },
+  {
+   "src": "apex:page 1 / region trend-chart / series trend",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:447"
+  },
+  {
+   "src": "apex:page 1 / region trend-chart / series trend",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:448"
+  },
+  {
+   "src": "apex:page 1 / region vonal-tablazat",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:490"
+  },
+  {
+   "src": "apex:page 1 / region vonal-tablazat",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:493"
+  },
+  {
+   "src": "apex:page 1 / region vonal-tablazat",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00001-home.apx:491"
+  },
+  {
+   "src": "apex:page 2 / region headway-report",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:28"
+  },
+  {
+   "src": "apex:page 2 / region headway-report",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:29"
+  },
+  {
+   "src": "apex:page 2 / region megallo-report",
+   "dst": "KFG_AGG_STOP_DAY",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:149"
+  },
+  {
+   "src": "apex:page 2 / region megallo-report",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:151"
+  },
+  {
+   "src": "apex:page 2 / region megallo-report",
+   "dst": "KFG_ST_STOP",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:150"
+  },
+  {
+   "src": "apex:page 2 / region nap-chart",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:269"
+  },
+  {
+   "src": "apex:page 2 / region nap-chart / series keses",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:304"
+  },
+  {
+   "src": "apex:page 2 / region ora-chart / series keses",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:363"
+  },
+  {
+   "src": "apex:page 2 / region ora-chart / series keses",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:364"
+  },
+  {
+   "src": "apex:page 2 / region tegnap-chart / series ma",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:436"
+  },
+  {
+   "src": "apex:page 2 / region tegnap-chart / series tegnap",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00002-vonal.apx:460"
+  },
+  {
+   "src": "apex:page 3 / region api-status",
+   "dst": "KFG_API_STATUS",
+   "kind": "apex",
+   "detail": "pages/p00003-adatminoseg.apx:65"
+  },
+  {
+   "src": "apex:page 3 / region api-status",
+   "dst": "KFG_RT_RAW",
+   "kind": "apex",
+   "detail": "pages/p00003-adatminoseg.apx:33"
+  },
+  {
+   "src": "apex:page 3 / region fetch-ora",
+   "dst": "KFG_VW_QUALITY_HOURLY",
+   "kind": "apex",
+   "detail": "pages/p00003-adatminoseg.apx:127"
+  },
+  {
+   "src": "apex:page 3 / region folyamatossag",
+   "dst": "KFG_VW_UPTIME",
+   "kind": "apex",
+   "detail": "pages/p00003-adatminoseg.apx:270"
+  },
+  {
+   "src": "apex:page 3 / region lyukak",
+   "dst": "KFG_VW_QUALITY_GAPS",
+   "kind": "apex",
+   "detail": "pages/p00003-adatminoseg.apx:343"
+  },
+  {
+   "src": "apex:page 3 / region megfigyeles-ora",
+   "dst": "KFG_VW_QUALITY_OBS_HOURLY",
+   "kind": "apex",
+   "detail": "pages/p00003-adatminoseg.apx:445"
+  },
+  {
+   "src": "apex:page 4 / region alert-corr-report",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:33"
+  },
+  {
+   "src": "apex:page 4 / region alert-corr-report",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:35"
+  },
+  {
+   "src": "apex:page 4 / region alert-corr-report",
+   "dst": "KFG_RT_ALERT",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:27"
+  },
+  {
+   "src": "apex:page 4 / region alert-corr-report",
+   "dst": "KFG_RT_ALERT_ENTITY",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:26"
+  },
+  {
+   "src": "apex:page 4 / region elorejelzes-report",
+   "dst": "KFG_PRED_NEXT",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:123"
+  },
+  {
+   "src": "apex:page 4 / region elorejelzes-report",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:124"
+  },
+  {
+   "src": "apex:page 4 / region forecast-report",
+   "dst": "KFG_AGG_FORECAST",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:213"
+  },
+  {
+   "src": "apex:page 4 / region forecast-report",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:214"
+  },
+  {
+   "src": "apex:page 4 / region headway-chart / series cv",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:352"
+  },
+  {
+   "src": "apex:page 4 / region headway-chart / series cv",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:353"
+  },
+  {
+   "src": "apex:page 4 / region hianyzo-report",
+   "dst": "KFG_AGG_MISSING",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:395"
+  },
+  {
+   "src": "apex:page 4 / region hianyzo-report",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:398"
+  },
+  {
+   "src": "apex:page 4 / region hianyzo-report",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:396"
+  },
+  {
+   "src": "apex:page 4 / region idojaras-report",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:512"
+  },
+  {
+   "src": "apex:page 4 / region idojaras-report",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:514"
+  },
+  {
+   "src": "apex:page 4 / region idojaras-report",
+   "dst": "KFG_WEATHER_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:513"
+  },
+  {
+   "src": "apex:page 4 / region napi-chart / series hatos",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:642"
+  },
+  {
+   "src": "apex:page 4 / region napi-chart / series hatos",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:643"
+  },
+  {
+   "src": "apex:page 4 / region napi-chart / series negyes",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:667"
+  },
+  {
+   "src": "apex:page 4 / region napi-chart / series negyes",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:668"
+  },
+  {
+   "src": "apex:page 4 / region napok-chart / series napok",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:732"
+  },
+  {
+   "src": "apex:page 4 / region napok-chart / series napok",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:735"
+  },
+  {
+   "src": "apex:page 4 / region napok-chart / series napok",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:733"
+  },
+  {
+   "src": "apex:page 4 / region rangsor",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:776"
+  },
+  {
+   "src": "apex:page 4 / region rangsor",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:779"
+  },
+  {
+   "src": "apex:page 4 / region rangsor",
+   "dst": "KFG_METRICS",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:772"
+  },
+  {
+   "src": "apex:page 4 / region rangsor",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:777"
+  },
+  {
+   "src": "apex:page 4 / region top3",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:909"
+  },
+  {
+   "src": "apex:page 4 / region top3",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00004-elemzes.apx:911"
+  },
+  {
+   "src": "apex:page 5 / region terkep",
+   "dst": "KFG_AGG_STOP_DAY",
+   "kind": "apex",
+   "detail": "pages/p00005-terkep.apx:117"
+  },
+  {
+   "src": "apex:page 5 / region terkep",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00005-terkep.apx:121"
+  },
+  {
+   "src": "apex:page 5 / region terkep",
+   "dst": "KFG_RT_VEHICLE_POSITION",
+   "kind": "apex",
+   "detail": "pages/p00005-terkep.apx:82"
+  },
+  {
+   "src": "apex:page 5 / region terkep",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00005-terkep.apx:83"
+  },
+  {
+   "src": "apex:page 5 / region terkep",
+   "dst": "KFG_ST_STOP",
+   "kind": "apex",
+   "detail": "pages/p00005-terkep.apx:118"
+  },
+  {
+   "src": "apex:page 6 / region naptar",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00006-naptar.apx:30"
+  },
+  {
+   "src": "apex:page 6 / region naptar",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00006-naptar.apx:32"
+  },
+  {
+   "src": "apex:page 6 / region naptar",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00006-naptar.apx:31"
+  },
+  {
+   "src": "apex:page 8 / region headway-osszehasonlitas",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "apex",
+   "detail": "pages/p00008-osszehasonlitas.apx:31"
+  },
+  {
+   "src": "apex:page 8 / region headway-osszehasonlitas",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00008-osszehasonlitas.apx:39"
+  },
+  {
+   "src": "apex:page 8 / region ora-chart / series vonal_a",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00008-osszehasonlitas.apx:148"
+  },
+  {
+   "src": "apex:page 8 / region ora-chart / series vonal_b",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00008-osszehasonlitas.apx:175"
+  },
+  {
+   "src": "apex:page 8 / region osszehasonlitas-tablazat",
+   "dst": "KFG_AGG_MISSING",
+   "kind": "apex",
+   "detail": "pages/p00008-osszehasonlitas.apx:218"
+  },
+  {
+   "src": "apex:page 8 / region osszehasonlitas-tablazat",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00008-osszehasonlitas.apx:216"
+  },
+  {
+   "src": "apex:page 9 / region forecast",
+   "dst": "KFG_AGG_FORECAST",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:45"
+  },
+  {
+   "src": "apex:page 9 / region forecast",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:46"
+  },
+  {
+   "src": "apex:page 9 / region headway",
+   "dst": "KFG_AGG_HEADWAY",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:144"
+  },
+  {
+   "src": "apex:page 9 / region headway",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:145"
+  },
+  {
+   "src": "apex:page 9 / region hianyzo",
+   "dst": "KFG_AGG_MISSING",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:243"
+  },
+  {
+   "src": "apex:page 9 / region hianyzo",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:244"
+  },
+  {
+   "src": "apex:page 9 / region orai / series orai_atlag",
+   "dst": "KFG_AGG_ROUTE_HOUR",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:363"
+  },
+  {
+   "src": "apex:page 9 / region orai / series orai_atlag",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:364"
+  },
+  {
+   "src": "apex:page 9 / region rangsor",
+   "dst": "KFG_AGG_ROUTE_DAY",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:403"
+  },
+  {
+   "src": "apex:page 9 / region rangsor",
+   "dst": "KFG_CHOSEN_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:405"
+  },
+  {
+   "src": "apex:page 9 / region rangsor",
+   "dst": "KFG_ST_ROUTE",
+   "kind": "apex",
+   "detail": "pages/p00009-haromnap.apx:404"
+  },
+  {
+   "src": "job:KFG_BUILD_FULL",
+   "dst": "KFG_METRICS",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_BUILD_METRICS",
+   "dst": "KFG_METRICS",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_DIGEST",
+   "dst": "KFG_METRICS",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_FETCH_RT",
+   "dst": "KFG_FETCH",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_FETCH_STATIC",
+   "dst": "KFG_FETCH",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_FETCH_WEATHER",
+   "dst": "KFG_FETCH",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_PARSE_RT",
+   "dst": "KFG_FETCH",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_PROBE_APIS",
+   "dst": "KFG_FETCH",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_WATCHDOG",
+   "dst": "KFG_FETCH",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  },
+  {
+   "src": "job:KFG_WATCHDOG",
+   "dst": "KFG_RT_RAW",
+   "kind": "job",
+   "detail": "PLSQL_BLOCK"
+  }
+ ],
+ "external": {
+  "KFG_ALERT": [
+   "SYS.STANDARD"
+  ],
+  "KFG_CONF": [
+   "PUBLIC.DUAL",
+   "SYS.DBMS_STANDARD",
+   "SYS.STANDARD"
+  ],
+  "KFG_ENTITY_SELECTOR": [
+   "SYS.STANDARD"
+  ],
+  "KFG_ENTITY_SELECTOR_LIST": [
+   "SYS.STANDARD"
+  ],
+  "KFG_FEED_ENTITY": [
+   "SYS.STANDARD"
+  ],
+  "KFG_FEED_ENTITY_LIST": [
+   "SYS.STANDARD"
+  ],
+  "KFG_FETCH": [
+   "PUBLIC.DBMS_CRYPTO",
+   "PUBLIC.DBMS_LOB",
+   "PUBLIC.DBMS_UTILITY",
+   "PUBLIC.UTL_HTTP",
+   "PUBLIC.UTL_RAW",
+   "SYS.DBMS_CRYPTO",
+   "SYS.DBMS_LOB",
+   "SYS.STANDARD"
+  ],
+  "KFG_GTFS_RT": [
+   "PUBLIC.DBMS_LOB",
+   "PUBLIC.UTL_I18N",
+   "PUBLIC.UTL_RAW",
+   "SYS.DBMS_STANDARD",
+   "SYS.PLITBLM",
+   "SYS.STANDARD"
+  ],
+  "KFG_GTFS_STATIC": [
+   "PUBLIC.DBMS_CRYPTO",
+   "PUBLIC.DBMS_LOB",
+   "PUBLIC.DBMS_OUTPUT",
+   "SYS.DBMS_CRYPTO",
+   "SYS.DBMS_STANDARD",
+   "SYS.PLITBLM",
+   "SYS.STANDARD"
+  ],
+  "KFG_METRICS": [
+   "PUBLIC.DUAL",
+   "SYS.PLITBLM",
+   "SYS.STANDARD"
+  ],
+  "KFG_NOTIFY": [
+   "PUBLIC.UTL_HTTP",
+   "SYS.DBMS_STANDARD",
+   "SYS.STANDARD"
+  ],
+  "KFG_PARSE": [
+   "SYS.PLITBLM",
+   "SYS.STANDARD"
+  ],
+  "KFG_POSITION": [
+   "SYS.STANDARD"
+  ],
+  "KFG_PROTO_FIELD": [
+   "SYS.STANDARD"
+  ],
+  "KFG_PROTO_FIELD_LIST": [
+   "SYS.STANDARD"
+  ],
+  "KFG_STOP_TIME_EVENT": [
+   "SYS.STANDARD"
+  ],
+  "KFG_STOP_TIME_UPDATE": [
+   "SYS.STANDARD"
+  ],
+  "KFG_STOP_TIME_UPDATE_LIST": [
+   "SYS.STANDARD"
+  ],
+  "KFG_TEST": [
+   "PUBLIC.DBMS_OUTPUT",
+   "SYS.DBMS_STANDARD",
+   "SYS.STANDARD"
+  ],
+  "KFG_TEST_ANAL": [
+   "PUBLIC.DBMS_OUTPUT",
+   "SYS.STANDARD"
+  ],
+  "KFG_TEST_ENC": [
+   "PUBLIC.DBMS_LOB",
+   "PUBLIC.UTL_I18N",
+   "PUBLIC.UTL_RAW",
+   "SYS.DBMS_STANDARD",
+   "SYS.STANDARD"
+  ],
+  "KFG_TEST_FETCH_PARSE": [
+   "PUBLIC.DBMS_LOB",
+   "PUBLIC.DBMS_OUTPUT",
+   "SYS.DBMS_LOB",
+   "SYS.STANDARD"
+  ],
+  "KFG_TEST_GTFS_RT": [
+   "PUBLIC.DBMS_OUTPUT",
+   "SYS.PLITBLM",
+   "SYS.STANDARD"
+  ],
+  "KFG_TEST_METRICS": [
+   "PUBLIC.DBMS_OUTPUT",
+   "SYS.STANDARD"
+  ],
+  "KFG_TIME_RANGE": [
+   "SYS.STANDARD"
+  ],
+  "KFG_TIME_RANGE_LIST": [
+   "SYS.STANDARD"
+  ],
+  "KFG_TRIP_DESCRIPTOR": [
+   "SYS.STANDARD"
+  ],
+  "KFG_TRIP_UPDATE": [
+   "SYS.STANDARD"
+  ],
+  "KFG_VARCHAR_LIST": [
+   "SYS.STANDARD"
+  ],
+  "KFG_VEHICLE_DESCRIPTOR": [
+   "SYS.STANDARD"
+  ],
+  "KFG_VEHICLE_POSITION": [
+   "SYS.STANDARD"
+  ],
+  "KFG_VW_UPTIME": [
+   "PUBLIC.DUAL"
+  ],
+  "KFG_ZIP": [
+   "PUBLIC.APEX_ZIP",
+   "PUBLIC.DBMS_LOB",
+   "PUBLIC.UTL_RAW",
+   "SYS.DBMS_STANDARD",
+   "SYS.PLITBLM",
+   "SYS.STANDARD"
+  ]
+ }
+}

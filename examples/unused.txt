@@ -1,0 +1,19 @@
+Candidates (verify before removing: dynamic SQL and other schemas are not visible):
+
+  PACKAGE    KFG_TEST_ANAL                                 no reference from code, views, APEX or jobs
+  PACKAGE    KFG_TEST_FETCH_PARSE                          no reference from code, views, APEX or jobs
+  PACKAGE    KFG_TEST_GTFS_RT                              no reference from code, views, APEX or jobs
+  PACKAGE    KFG_TEST_METRICS                              no reference from code, views, APEX or jobs
+  VIEW       KFG_VW_CONFIG_SAFE                            no reference from code, views, APEX or jobs
+  VIEW       KFG_VW_LAST_FETCH                             no reference from code, views, APEX or jobs
+  VIEW       KFG_VW_PARSE_BACKLOG                          no reference from code, views, APEX or jobs
+  VIEW       KFG_VW_SCHEDULED_TRIPS                        no reference from code, views, APEX or jobs
+  PROCEDURE  KFG_CONF.SET_API_KEY                          subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_CONF.SET_VALUE                            subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_TEST.ASSERT_NOT_NULL                      subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_TEST.SUMMARY                              subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_TEST_ANAL.RUN                             subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_TEST_FETCH_PARSE.RUN                      subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_TEST_GTFS_RT.RUN                          subprogram not called inside the schema, APEX or jobs
+  PROCEDURE  KFG_TEST_METRICS.RUN                          subprogram not called inside the schema, APEX or jobs
+  FUNCTION   KFG_ZIP.FILE_LIST                             subprogram not called inside the schema, APEX or jobs

@@ -1,0 +1,27 @@
+page 2 (
+    name: Orders
+    region open-orders (
+        name: Open orders
+        type: classicReport
+        source {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select o.id, c.name -- from customers is in a comment
+                  from v_open_orders o
+                  join customers c on c.id = o.customer_id
+                 where o.status = 'ORDERS'
+                   and o.id = :P2_ORDERS
+                ```
+        }
+    )
+    process place (
+        name: Place order
+        source {
+            plsqlCode:
+                ```plsql
+                shop.order_api.place_order;
+                ```
+        }
+    )
+)

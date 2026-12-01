@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependencies of schema KFG</title>
+<style>
+ body{font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:1200px;padding:0 1rem;color:#1b1b1b}
+ table{border-collapse:collapse;width:100%;font-size:13px}
+ th,td{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left}
+ th{background:#f4f4f4;position:sticky;top:0} .cols{display:flex;gap:3rem} pre.mermaid{overflow:auto}
+</style></head><body>
+<h1>Dependencies of schema KFG</h1>
+<div class="cols"><div><h2>Nodes</h2><ul><li>PACKAGE: 14</li><li>TABLE: 28</li><li>TYPE: 18</li><li>VIEW: 9</li><li>apex: 46</li><li>job: 9</li></ul></div><div><h2>Edges</h2><ul><li>apex: 101</li><li>calls: 19</li><li>depends: 171</li><li>job: 10</li><li>uses: 72</li></ul></div></div>
+<h2>Database objects</h2>
+<p>APEX components and scheduler jobs are listed in the edge table below.</p>
+<pre class="mermaid">flowchart LR
+    n_KFG_AGG_FORECAST[(&quot;KFG_AGG_FORECAST&quot;)]:::table
+    n_KFG_AGG_HEADWAY[(&quot;KFG_AGG_HEADWAY&quot;)]:::table
+    n_KFG_AGG_MISSING[(&quot;KFG_AGG_MISSING&quot;)]:::table
+    n_KFG_AGG_ROUTE_DAY[(&quot;KFG_AGG_ROUTE_DAY&quot;)]:::table
+    n_KFG_AGG_ROUTE_HOUR[(&quot;KFG_AGG_ROUTE_HOUR&quot;)]:::table
+    n_KFG_AGG_SCHEDULED[(&quot;KFG_AGG_SCHEDULED&quot;)]:::table
+    n_KFG_AGG_STOP_DAY[(&quot;KFG_AGG_STOP_DAY&quot;)]:::table
+    n_KFG_ALERT[&quot;KFG_ALERT&quot;]:::type
+    n_KFG_ALERT_FEED[(&quot;KFG_ALERT_FEED&quot;)]:::table
+    n_KFG_API_STATUS[(&quot;KFG_API_STATUS&quot;)]:::table
+    n_KFG_CHOSEN_ROUTE[(&quot;KFG_CHOSEN_ROUTE&quot;)]:::table
+    n_KFG_CONF[&quot;KFG_CONF&quot;]:::package
+    n_KFG_CONFIG[(&quot;KFG_CONFIG&quot;)]:::table
+    n_KFG_DAILY_DIGEST[(&quot;KFG_DAILY_DIGEST&quot;)]:::table
+    n_KFG_ENTITY_SELECTOR[&quot;KFG_ENTITY_SELECTOR&quot;]:::type
+    n_KFG_ENTITY_SELECTOR_LIST[&quot;KFG_ENTITY_SELECTOR_LIST&quot;]:::type
+    n_KFG_FEED_ENTITY[&quot;KFG_FEED_ENTITY&quot;]:::type
+    n_KFG_FEED_ENTITY_LIST[&quot;KFG_FEED_ENTITY_LIST&quot;]:::type
+    n_KFG_FETCH[&quot;KFG_FETCH&quot;]:::package
+    n_KFG_GTFS_LOAD[(&quot;KFG_GTFS_LOAD&quot;)]:::table
+    n_KFG_GTFS_RT[&quot;KFG_GTFS_RT&quot;]:::package
+    n_KFG_GTFS_STATIC[&quot;KFG_GTFS_STATIC&quot;]:::package
+    n_KFG_METRICS[&quot;KFG_METRICS&quot;]:::package
+    n_KFG_NOTIFY[&quot;KFG_NOTIFY&quot;]:::package
+    n_KFG_PARSE[&quot;KFG_PARSE&quot;]:::package
+    n_KFG_POSITION[&quot;KFG_POSITION&quot;]:::type
+    n_KFG_PRED_NEXT[(&quot;KFG_PRED_NEXT&quot;)]:::table
+    n_KFG_PROTO_FIELD[&quot;KFG_PROTO_FIELD&quot;]:::type
+    n_KFG_PROTO_FIELD_LIST[&quot;KFG_PROTO_FIELD_LIST&quot;]:::type
+    n_KFG_RT_ALERT[(&quot;KFG_RT_ALERT&quot;)]:::table
+    n_KFG_RT_ALERT_ENTITY[(&quot;KFG_RT_ALERT_ENTITY&quot;)]:::table
+    n_KFG_RT_RAW[(&quot;KFG_RT_RAW&quot;)]:::table
+    n_KFG_RT_STOP_TIME_UPDATE[(&quot;KFG_RT_STOP_TIME_UPDATE&quot;)]:::table
+    n_KFG_RT_TRIP_UPDATE[(&quot;KFG_RT_TRIP_UPDATE&quot;)]:::table
+    n_KFG_RT_VEHICLE_POSITION[(&quot;KFG_RT_VEHICLE_POSITION&quot;)]:::table
+    n_KFG_STOP_TIME_EVENT[&quot;KFG_STOP_TIME_EVENT&quot;]:::type
+    n_KFG_STOP_TIME_UPDATE[&quot;KFG_STOP_TIME_UPDATE&quot;]:::type
+    n_KFG_STOP_TIME_UPDATE_LIST[&quot;KFG_STOP_TIME_UPDATE_LIST&quot;]:::type
+    n_KFG_ST_CALENDAR[(&quot;KFG_ST_CALENDAR&quot;)]:::table
+    n_KFG_ST_CALENDAR_DATES[(&quot;KFG_ST_CALENDAR_DATES&quot;)]:::table
+    n_KFG_ST_ROUTE[(&quot;KFG_ST_ROUTE&quot;)]:::table
+    n_KFG_ST_STOP[(&quot;KFG_ST_STOP&quot;)]:::table
+    n_KFG_ST_STOP_TIME[(&quot;KFG_ST_STOP_TIME&quot;)]:::table
+    n_KFG_ST_TRIP[(&quot;KFG_ST_TRIP&quot;)]:::table
+    n_KFG_TEST[&quot;KFG_TEST&quot;]:::package
+    n_KFG_TEST_ANAL[&quot;KFG_TEST_ANAL&quot;]:::package
+    n_KFG_TEST_ENC[&quot;KFG_TEST_ENC&quot;]:::package
+    n_KFG_TEST_FETCH_PARSE[&quot;KFG_TEST_FETCH_PARSE&quot;]:::package
+    n_KFG_TEST_GTFS_RT[&quot;KFG_TEST_GTFS_RT&quot;]:::package
+    n_KFG_TEST_METRICS[&quot;KFG_TEST_METRICS&quot;]:::package
+    n_KFG_TIME_RANGE[&quot;KFG_TIME_RANGE&quot;]:::type
+    n_KFG_TIME_RANGE_LIST[&quot;KFG_TIME_RANGE_LIST&quot;]:::type
+    n_KFG_TRIP_DESCRIPTOR[&quot;KFG_TRIP_DESCRIPTOR&quot;]:::type
+    n_KFG_TRIP_MAP[(&quot;KFG_TRIP_MAP&quot;)]:::table
+    n_KFG_TRIP_UPDATE[&quot;KFG_TRIP_UPDATE&quot;]:::type
+    n_KFG_VARCHAR_LIST[&quot;KFG_VARCHAR_LIST&quot;]:::type
+    n_KFG_VEHICLE_DESCRIPTOR[&quot;KFG_VEHICLE_DESCRIPTOR&quot;]:::type
+    n_KFG_VEHICLE_POSITION[&quot;KFG_VEHICLE_POSITION&quot;]:::type
+    n_KFG_VW_CONFIG_SAFE[&quot;KFG_VW_CONFIG_SAFE&quot;]:::view
+    n_KFG_VW_DEP_DELAY_OBS[&quot;KFG_VW_DEP_DELAY_OBS&quot;]:::view
+    n_KFG_VW_LAST_FETCH[&quot;KFG_VW_LAST_FETCH&quot;]:::view
+    n_KFG_VW_PARSE_BACKLOG[&quot;KFG_VW_PARSE_BACKLOG&quot;]:::view
+    n_KFG_VW_QUALITY_GAPS[&quot;KFG_VW_QUALITY_GAPS&quot;]:::view
+    n_KFG_VW_QUALITY_HOURLY[&quot;KFG_VW_QUALITY_HOURLY&quot;]:::view
+    n_KFG_VW_QUALITY_OBS_HOURLY[&quot;KFG_VW_QUALITY_OBS_HOURLY&quot;]:::view
+    n_KFG_VW_SCHEDULED_TRIPS[&quot;KFG_VW_SCHEDULED_TRIPS&quot;]:::view
+    n_KFG_VW_UPTIME[&quot;KFG_VW_UPTIME&quot;]:::view
+    n_KFG_WEATHER_HOUR[(&quot;KFG_WEATHER_HOUR&quot;)]:::table
+    n_KFG_ZIP[&quot;KFG_ZIP&quot;]:::package
+    n_KFG_ALERT --&gt; n_KFG_ENTITY_SELECTOR_LIST
+    n_KFG_ALERT --&gt; n_KFG_TIME_RANGE_LIST
+    n_KFG_CONF --&gt; n_KFG_CONFIG
+    n_KFG_ENTITY_SELECTOR --&gt; n_KFG_TRIP_DESCRIPTOR
+    n_KFG_ENTITY_SELECTOR_LIST --&gt; n_KFG_ENTITY_SELECTOR
+    n_KFG_FEED_ENTITY --&gt; n_KFG_ALERT
+    n_KFG_FEED_ENTITY --&gt; n_KFG_TRIP_UPDATE
+    n_KFG_FEED_ENTITY --&gt; n_KFG_VEHICLE_POSITION
+    n_KFG_FEED_ENTITY_LIST --&gt; n_KFG_FEED_ENTITY
+    n_KFG_FETCH --&gt; n_KFG_API_STATUS
+    n_KFG_FETCH --&gt; n_KFG_CONF
+    n_KFG_FETCH --&gt; n_KFG_CONFIG
+    n_KFG_FETCH --&gt; n_KFG_GTFS_LOAD
+    n_KFG_FETCH --&gt; n_KFG_GTFS_RT
+    n_KFG_FETCH --&gt; n_KFG_PARSE
+    n_KFG_FETCH --&gt; n_KFG_PROTO_FIELD_LIST
+    n_KFG_FETCH --&gt; n_KFG_RT_RAW
+    n_KFG_FETCH --&gt; n_KFG_WEATHER_HOUR
+    n_KFG_GTFS_RT --&gt; n_KFG_ALERT
+    n_KFG_GTFS_RT --&gt; n_KFG_ENTITY_SELECTOR
+    n_KFG_GTFS_RT --&gt; n_KFG_ENTITY_SELECTOR_LIST
+    n_KFG_GTFS_RT --&gt; n_KFG_FEED_ENTITY
+    n_KFG_GTFS_RT --&gt; n_KFG_FEED_ENTITY_LIST
+    n_KFG_GTFS_RT --&gt; n_KFG_POSITION
+    n_KFG_GTFS_RT --&gt; n_KFG_PROTO_FIELD
+    n_KFG_GTFS_RT --&gt; n_KFG_PROTO_FIELD_LIST
+    n_KFG_GTFS_RT --&gt; n_KFG_STOP_TIME_EVENT
+    n_KFG_GTFS_RT --&gt; n_KFG_STOP_TIME_UPDATE
+    n_KFG_GTFS_RT --&gt; n_KFG_STOP_TIME_UPDATE_LIST
+    n_KFG_GTFS_RT --&gt; n_KFG_TIME_RANGE
+    n_KFG_GTFS_RT --&gt; n_KFG_TIME_RANGE_LIST
+    n_KFG_GTFS_RT --&gt; n_KFG_TRIP_DESCRIPTOR
+    n_KFG_GTFS_RT --&gt; n_KFG_TRIP_UPDATE
+    n_KFG_GTFS_RT --&gt; n_KFG_VEHICLE_DESCRIPTOR
+    n_KFG_GTFS_RT --&gt; n_KFG_VEHICLE_POSITION
+    n_KFG_GTFS_STATIC --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_GTFS_STATIC --&gt; n_KFG_CONFIG
+    n_KFG_GTFS_STATIC --&gt; n_KFG_GTFS_LOAD
+    n_KFG_GTFS_STATIC --&gt; n_KFG_METRICS
+    n_KFG_GTFS_STATIC --&gt; n_KFG_RT_RAW
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ST_CALENDAR
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ST_CALENDAR_DATES
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ST_ROUTE
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ST_STOP
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ST_STOP_TIME
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ST_TRIP
+    n_KFG_GTFS_STATIC --&gt; n_KFG_VARCHAR_LIST
+    n_KFG_GTFS_STATIC --&gt; n_KFG_ZIP
+    n_KFG_METRICS --&gt; n_KFG_AGG_FORECAST
+    n_KFG_METRICS --&gt; n_KFG_AGG_HEADWAY
+    n_KFG_METRICS --&gt; n_KFG_AGG_MISSING
+    n_KFG_METRICS --&gt; n_KFG_AGG_ROUTE_DAY
+    n_KFG_METRICS --&gt; n_KFG_AGG_ROUTE_HOUR
+    n_KFG_METRICS --&gt; n_KFG_AGG_SCHEDULED
+    n_KFG_METRICS --&gt; n_KFG_AGG_STOP_DAY
+    n_KFG_METRICS --&gt; n_KFG_ALERT_FEED
+    n_KFG_METRICS --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_METRICS --&gt; n_KFG_CONFIG
+    n_KFG_METRICS --&gt; n_KFG_DAILY_DIGEST
+    n_KFG_METRICS --&gt; n_KFG_NOTIFY
+    n_KFG_METRICS --&gt; n_KFG_PRED_NEXT
+    n_KFG_METRICS --&gt; n_KFG_RT_ALERT
+    n_KFG_METRICS --&gt; n_KFG_RT_ALERT_ENTITY
+    n_KFG_METRICS --&gt; n_KFG_RT_RAW
+    n_KFG_METRICS --&gt; n_KFG_RT_STOP_TIME_UPDATE
+    n_KFG_METRICS --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_METRICS --&gt; n_KFG_RT_VEHICLE_POSITION
+    n_KFG_METRICS --&gt; n_KFG_ST_CALENDAR_DATES
+    n_KFG_METRICS --&gt; n_KFG_ST_ROUTE
+    n_KFG_METRICS --&gt; n_KFG_ST_STOP_TIME
+    n_KFG_METRICS --&gt; n_KFG_ST_TRIP
+    n_KFG_METRICS --&gt; n_KFG_TRIP_MAP
+    n_KFG_METRICS --&gt; n_KFG_VW_DEP_DELAY_OBS
+    n_KFG_NOTIFY --&gt; n_KFG_CONFIG
+    n_KFG_PARSE --&gt; n_KFG_ALERT
+    n_KFG_PARSE --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_PARSE --&gt; n_KFG_ENTITY_SELECTOR
+    n_KFG_PARSE --&gt; n_KFG_ENTITY_SELECTOR_LIST
+    n_KFG_PARSE --&gt; n_KFG_FEED_ENTITY
+    n_KFG_PARSE --&gt; n_KFG_FEED_ENTITY_LIST
+    n_KFG_PARSE --&gt; n_KFG_FETCH
+    n_KFG_PARSE --&gt; n_KFG_GTFS_RT
+    n_KFG_PARSE --&gt; n_KFG_GTFS_STATIC
+    n_KFG_PARSE --&gt; n_KFG_POSITION
+    n_KFG_PARSE --&gt; n_KFG_RT_ALERT
+    n_KFG_PARSE --&gt; n_KFG_RT_ALERT_ENTITY
+    n_KFG_PARSE --&gt; n_KFG_RT_RAW
+    n_KFG_PARSE --&gt; n_KFG_RT_STOP_TIME_UPDATE
+    n_KFG_PARSE --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_PARSE --&gt; n_KFG_RT_VEHICLE_POSITION
+    n_KFG_PARSE --&gt; n_KFG_STOP_TIME_EVENT
+    n_KFG_PARSE --&gt; n_KFG_STOP_TIME_UPDATE
+    n_KFG_PARSE --&gt; n_KFG_STOP_TIME_UPDATE_LIST
+    n_KFG_PARSE --&gt; n_KFG_ST_TRIP
+    n_KFG_PARSE --&gt; n_KFG_TRIP_DESCRIPTOR
+    n_KFG_PARSE --&gt; n_KFG_TRIP_UPDATE
+    n_KFG_PARSE --&gt; n_KFG_VARCHAR_LIST
+    n_KFG_PARSE --&gt; n_KFG_VEHICLE_DESCRIPTOR
+    n_KFG_PARSE --&gt; n_KFG_VEHICLE_POSITION
+    n_KFG_PROTO_FIELD_LIST --&gt; n_KFG_PROTO_FIELD
+    n_KFG_STOP_TIME_UPDATE --&gt; n_KFG_STOP_TIME_EVENT
+    n_KFG_STOP_TIME_UPDATE_LIST --&gt; n_KFG_STOP_TIME_UPDATE
+    n_KFG_TEST_ANAL --&gt; n_KFG_AGG_HEADWAY
+    n_KFG_TEST_ANAL --&gt; n_KFG_AGG_ROUTE_HOUR
+    n_KFG_TEST_ANAL --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_TEST_ANAL --&gt; n_KFG_METRICS
+    n_KFG_TEST_ANAL --&gt; n_KFG_PRED_NEXT
+    n_KFG_TEST_ANAL --&gt; n_KFG_RT_RAW
+    n_KFG_TEST_ANAL --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_TEST_ANAL --&gt; n_KFG_RT_VEHICLE_POSITION
+    n_KFG_TEST_ANAL --&gt; n_KFG_ST_ROUTE
+    n_KFG_TEST_ANAL --&gt; n_KFG_ST_TRIP
+    n_KFG_TEST_ANAL --&gt; n_KFG_TEST
+    n_KFG_TEST_ANAL --&gt; n_KFG_TRIP_MAP
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_PARSE
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_RT_RAW
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_RT_STOP_TIME_UPDATE
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_ST_ROUTE
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_ST_TRIP
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_TEST
+    n_KFG_TEST_FETCH_PARSE --&gt; n_KFG_TEST_ENC
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_FEED_ENTITY
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_FEED_ENTITY_LIST
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_GTFS_RT
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_POSITION
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_PROTO_FIELD_LIST
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_STOP_TIME_EVENT
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_STOP_TIME_UPDATE
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_STOP_TIME_UPDATE_LIST
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_TEST
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_TEST_ENC
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_TRIP_DESCRIPTOR
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_TRIP_UPDATE
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_VEHICLE_DESCRIPTOR
+    n_KFG_TEST_GTFS_RT --&gt; n_KFG_VEHICLE_POSITION
+    n_KFG_TEST_METRICS --&gt; n_KFG_AGG_ROUTE_HOUR
+    n_KFG_TEST_METRICS --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_TEST_METRICS --&gt; n_KFG_GTFS_STATIC
+    n_KFG_TEST_METRICS --&gt; n_KFG_METRICS
+    n_KFG_TEST_METRICS --&gt; n_KFG_RT_RAW
+    n_KFG_TEST_METRICS --&gt; n_KFG_RT_STOP_TIME_UPDATE
+    n_KFG_TEST_METRICS --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_TEST_METRICS --&gt; n_KFG_ST_ROUTE
+    n_KFG_TEST_METRICS --&gt; n_KFG_ST_TRIP
+    n_KFG_TEST_METRICS --&gt; n_KFG_TEST
+    n_KFG_TIME_RANGE_LIST --&gt; n_KFG_TIME_RANGE
+    n_KFG_TRIP_UPDATE --&gt; n_KFG_STOP_TIME_UPDATE_LIST
+    n_KFG_TRIP_UPDATE --&gt; n_KFG_TRIP_DESCRIPTOR
+    n_KFG_TRIP_UPDATE --&gt; n_KFG_VEHICLE_DESCRIPTOR
+    n_KFG_VEHICLE_POSITION --&gt; n_KFG_POSITION
+    n_KFG_VEHICLE_POSITION --&gt; n_KFG_TRIP_DESCRIPTOR
+    n_KFG_VEHICLE_POSITION --&gt; n_KFG_VEHICLE_DESCRIPTOR
+    n_KFG_VW_CONFIG_SAFE --&gt; n_KFG_CONFIG
+    n_KFG_VW_DEP_DELAY_OBS --&gt; n_KFG_RT_STOP_TIME_UPDATE
+    n_KFG_VW_DEP_DELAY_OBS --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_VW_DEP_DELAY_OBS --&gt; n_KFG_ST_STOP_TIME
+    n_KFG_VW_DEP_DELAY_OBS --&gt; n_KFG_TRIP_MAP
+    n_KFG_VW_LAST_FETCH --&gt; n_KFG_RT_RAW
+    n_KFG_VW_PARSE_BACKLOG --&gt; n_KFG_RT_RAW
+    n_KFG_VW_QUALITY_GAPS --&gt; n_KFG_VW_QUALITY_HOURLY
+    n_KFG_VW_QUALITY_HOURLY --&gt; n_KFG_RT_RAW
+    n_KFG_VW_QUALITY_OBS_HOURLY --&gt; n_KFG_RT_TRIP_UPDATE
+    n_KFG_VW_QUALITY_OBS_HOURLY --&gt; n_KFG_RT_VEHICLE_POSITION
+    n_KFG_VW_SCHEDULED_TRIPS --&gt; n_KFG_CHOSEN_ROUTE
+    n_KFG_VW_SCHEDULED_TRIPS --&gt; n_KFG_ST_ROUTE
+    n_KFG_VW_SCHEDULED_TRIPS --&gt; n_KFG_ST_TRIP
+    n_KFG_VW_UPTIME --&gt; n_KFG_AGG_ROUTE_HOUR
+    n_KFG_VW_UPTIME --&gt; n_KFG_RT_RAW
+    n_KFG_ZIP --&gt; n_KFG_VARCHAR_LIST
+    classDef table fill:#e8f1fb,stroke:#1d4f91,color:#111
+    classDef view fill:#eaf6ec,stroke:#1f6b33,color:#111
+    classDef package fill:#fdf1e3,stroke:#8a4b08,color:#111
+    classDef type fill:#f3ecfa,stroke:#5b2d86,color:#111
+    classDef sequence fill:#f1f1f1,stroke:#444444,color:#111
+    classDef job fill:#fdeaea,stroke:#8f1d1d,color:#111
+    classDef apex fill:#e7f6f7,stroke:#0f5f66,color:#111
+</pre>
+<h2>All edges</h2>
+<table><thead><tr><th scope="col">From</th><th scope="col">Kind</th><th scope="col">To</th>
+<th scope="col">Where</th></tr></thead><tbody><tr><td>KFG_ALERT</td><td>depends</td><td>KFG_ENTITY_SELECTOR_LIST</td><td></td></tr><tr><td>KFG_ALERT</td><td>depends</td><td>KFG_TIME_RANGE_LIST</td><td></td></tr><tr><td>KFG_CONF</td><td>depends</td><td>KFG_CONFIG</td><td>body</td></tr><tr><td>KFG_CONF</td><td>uses</td><td>KFG_CONFIG</td><td>line 44</td></tr><tr><td>KFG_ENTITY_SELECTOR</td><td>depends</td><td>KFG_TRIP_DESCRIPTOR</td><td></td></tr><tr><td>KFG_ENTITY_SELECTOR_LIST</td><td>depends</td><td>KFG_ENTITY_SELECTOR</td><td></td></tr><tr><td>KFG_FEED_ENTITY</td><td>depends</td><td>KFG_ALERT</td><td></td></tr><tr><td>KFG_FEED_ENTITY</td><td>depends</td><td>KFG_TRIP_UPDATE</td><td></td></tr><tr><td>KFG_FEED_ENTITY</td><td>depends</td><td>KFG_VEHICLE_POSITION</td><td></td></tr><tr><td>KFG_FEED_ENTITY_LIST</td><td>depends</td><td>KFG_FEED_ENTITY</td><td></td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_API_STATUS</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>uses</td><td>KFG_API_STATUS</td><td>line 378</td></tr><tr><td>KFG_FETCH</td><td>calls</td><td>KFG_CONF</td><td>line 90</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_CONF</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_CONFIG</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>uses</td><td>KFG_CONFIG</td><td>line 10</td></tr><tr><td>KFG_FETCH</td><td>uses</td><td>KFG_GTFS_LOAD</td><td>line 244</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_GTFS_LOAD</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_GTFS_RT</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>calls</td><td>KFG_GTFS_RT</td><td>line 71</td></tr><tr><td>KFG_FETCH</td><td>calls</td><td>KFG_PARSE</td><td>line 401</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_PARSE</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_PROTO_FIELD_LIST</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>uses</td><td>KFG_RT_RAW</td><td>line 111</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>depends</td><td>KFG_WEATHER_HOUR</td><td>body</td></tr><tr><td>KFG_FETCH</td><td>uses</td><td>KFG_WEATHER_HOUR</td><td>line 297</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_ALERT</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_ENTITY_SELECTOR</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_ENTITY_SELECTOR_LIST</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_FEED_ENTITY</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_FEED_ENTITY_LIST</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_POSITION</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_PROTO_FIELD</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_PROTO_FIELD_LIST</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_STOP_TIME_EVENT</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_STOP_TIME_UPDATE</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_STOP_TIME_UPDATE_LIST</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_TIME_RANGE</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_TIME_RANGE_LIST</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_TRIP_DESCRIPTOR</td><td>body</td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_TRIP_UPDATE</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_VEHICLE_DESCRIPTOR</td><td></td></tr><tr><td>KFG_GTFS_RT</td><td>depends</td><td>KFG_VEHICLE_POSITION</td><td></td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_CHOSEN_ROUTE</td><td>line 371</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_CONFIG</td><td>line 309</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_CONFIG</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_GTFS_LOAD</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_GTFS_LOAD</td><td>line 402</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_METRICS</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>calls</td><td>KFG_METRICS</td><td>line 392</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_RT_RAW</td><td>line 420</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_ST_CALENDAR</td><td>line 137</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ST_CALENDAR</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ST_CALENDAR_DATES</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_ST_CALENDAR_DATES</td><td>line 149</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ST_ROUTE</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_ST_ROUTE</td><td>line 123</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ST_STOP</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_ST_STOP</td><td>line 134</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_ST_STOP_TIME</td><td>line 352</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ST_STOP_TIME</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>uses</td><td>KFG_ST_TRIP</td><td>line 128</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ST_TRIP</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_VARCHAR_LIST</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>depends</td><td>KFG_ZIP</td><td>body</td></tr><tr><td>KFG_GTFS_STATIC</td><td>calls</td><td>KFG_ZIP</td><td>line 322</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_FORECAST</td><td>line 399</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_FORECAST</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_HEADWAY</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_HEADWAY</td><td>line 186</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_MISSING</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_MISSING</td><td>line 602</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_ROUTE_DAY</td><td>line 498</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_ROUTE_DAY</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_ROUTE_HOUR</td><td>line 497</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_ROUTE_HOUR</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_SCHEDULED</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_SCHEDULED</td><td>line 653</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_AGG_STOP_DAY</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_AGG_STOP_DAY</td><td>line 340</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_ALERT_FEED</td><td>line 508</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_ALERT_FEED</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_CHOSEN_ROUTE</td><td>line 501</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_CONFIG</td><td>line 643</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_CONFIG</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_DAILY_DIGEST</td><td>line 613</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_DAILY_DIGEST</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>calls</td><td>KFG_NOTIFY</td><td>line 516</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_NOTIFY</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_PRED_NEXT</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_PRED_NEXT</td><td>line 542</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_RT_ALERT</td><td>line 605</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_RT_ALERT</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_RT_ALERT_ENTITY</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_RT_ALERT_ENTITY</td><td>line 140</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_RT_RAW</td><td>line 150</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>line 415</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_RT_TRIP_UPDATE</td><td>line 309</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_RT_VEHICLE_POSITION</td><td>line 403</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_RT_VEHICLE_POSITION</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_ST_CALENDAR_DATES</td><td>line 271</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_ST_CALENDAR_DATES</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_ST_ROUTE</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_ST_ROUTE</td><td>line 509</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_ST_STOP_TIME</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_ST_STOP_TIME</td><td>line 275</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_ST_TRIP</td><td>line 269</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_ST_TRIP</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_TRIP_MAP</td><td>line 466</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_TRIP_MAP</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>depends</td><td>KFG_VW_DEP_DELAY_OBS</td><td>body</td></tr><tr><td>KFG_METRICS</td><td>uses</td><td>KFG_VW_DEP_DELAY_OBS</td><td>line 71</td></tr><tr><td>KFG_NOTIFY</td><td>uses</td><td>KFG_CONFIG</td><td>line 21</td></tr><tr><td>KFG_NOTIFY</td><td>depends</td><td>KFG_CONFIG</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_ALERT</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_CHOSEN_ROUTE</td><td>line 19</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_ENTITY_SELECTOR</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_ENTITY_SELECTOR_LIST</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_FEED_ENTITY</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_FEED_ENTITY_LIST</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_FETCH</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_GTFS_RT</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>calls</td><td>KFG_GTFS_RT</td><td>line 107</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_GTFS_STATIC</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>calls</td><td>KFG_GTFS_STATIC</td><td>line 102</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_POSITION</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_RT_ALERT</td><td>line 231</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_RT_ALERT</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_RT_ALERT_ENTITY</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_RT_ALERT_ENTITY</td><td>line 246</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_RT_RAW</td><td>line 93</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>line 164</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_RT_TRIP_UPDATE</td><td>line 142</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_RT_VEHICLE_POSITION</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_RT_VEHICLE_POSITION</td><td>line 203</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_STOP_TIME_EVENT</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_STOP_TIME_UPDATE</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_STOP_TIME_UPDATE_LIST</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>uses</td><td>KFG_ST_TRIP</td><td>line 24</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_ST_TRIP</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_TRIP_DESCRIPTOR</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_VARCHAR_LIST</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_VEHICLE_DESCRIPTOR</td><td>body</td></tr><tr><td>KFG_PARSE</td><td>depends</td><td>KFG_VEHICLE_POSITION</td><td>body</td></tr><tr><td>KFG_PROTO_FIELD_LIST</td><td>depends</td><td>KFG_PROTO_FIELD</td><td></td></tr><tr><td>KFG_STOP_TIME_UPDATE</td><td>depends</td><td>KFG_STOP_TIME_EVENT</td><td></td></tr><tr><td>KFG_STOP_TIME_UPDATE_LIST</td><td>depends</td><td>KFG_STOP_TIME_UPDATE</td><td></td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_AGG_HEADWAY</td><td>line 64</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_AGG_HEADWAY</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_AGG_ROUTE_HOUR</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_AGG_ROUTE_HOUR</td><td>line 147</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_CHOSEN_ROUTE</td><td>line 12</td></tr><tr><td>KFG_TEST_ANAL</td><td>calls</td><td>KFG_METRICS</td><td>line 45</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_METRICS</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_PRED_NEXT</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_PRED_NEXT</td><td>line 133</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_RT_RAW</td><td>line 66</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_RT_TRIP_UPDATE</td><td>line 85</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_RT_VEHICLE_POSITION</td><td>line 57</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_RT_VEHICLE_POSITION</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_ST_ROUTE</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_ST_ROUTE</td><td>line 9</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_ST_TRIP</td><td>line 10</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_ST_TRIP</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_TEST</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>calls</td><td>KFG_TEST</td><td>line 54</td></tr><tr><td>KFG_TEST_ANAL</td><td>depends</td><td>KFG_TRIP_MAP</td><td>body</td></tr><tr><td>KFG_TEST_ANAL</td><td>uses</td><td>KFG_TRIP_MAP</td><td>line 89</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>uses</td><td>KFG_CHOSEN_ROUTE</td><td>line 13</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>calls</td><td>KFG_PARSE</td><td>line 76</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_PARSE</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>uses</td><td>KFG_RT_RAW</td><td>line 54</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>uses</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>line 103</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>uses</td><td>KFG_RT_TRIP_UPDATE</td><td>line 63</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>uses</td><td>KFG_ST_ROUTE</td><td>line 9</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_ST_ROUTE</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_ST_TRIP</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>uses</td><td>KFG_ST_TRIP</td><td>line 11</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_TEST</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>calls</td><td>KFG_TEST</td><td>line 70</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>depends</td><td>KFG_TEST_ENC</td><td>body</td></tr><tr><td>KFG_TEST_FETCH_PARSE</td><td>calls</td><td>KFG_TEST_ENC</td><td>line 36</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_FEED_ENTITY</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_FEED_ENTITY_LIST</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>calls</td><td>KFG_GTFS_RT</td><td>line 66</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_GTFS_RT</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_POSITION</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_PROTO_FIELD_LIST</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_STOP_TIME_EVENT</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_STOP_TIME_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_STOP_TIME_UPDATE_LIST</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_TEST</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>calls</td><td>KFG_TEST</td><td>line 74</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>calls</td><td>KFG_TEST_ENC</td><td>line 49</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_TEST_ENC</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_TRIP_DESCRIPTOR</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_VEHICLE_DESCRIPTOR</td><td>body</td></tr><tr><td>KFG_TEST_GTFS_RT</td><td>depends</td><td>KFG_VEHICLE_POSITION</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_AGG_ROUTE_HOUR</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_AGG_ROUTE_HOUR</td><td>line 78</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_CHOSEN_ROUTE</td><td>line 96</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>calls</td><td>KFG_GTFS_STATIC</td><td>line 22</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_GTFS_STATIC</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_METRICS</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>calls</td><td>KFG_METRICS</td><td>line 46</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_RT_RAW</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_RT_RAW</td><td>line 92</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>line 90</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_RT_STOP_TIME_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_RT_TRIP_UPDATE</td><td>line 80</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_ST_ROUTE</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_ST_ROUTE</td><td>line 84</td></tr><tr><td>KFG_TEST_METRICS</td><td>uses</td><td>KFG_ST_TRIP</td><td>line 30</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_ST_TRIP</td><td>body</td></tr><tr><td>KFG_TEST_METRICS</td><td>calls</td><td>KFG_TEST</td><td>line 59</td></tr><tr><td>KFG_TEST_METRICS</td><td>depends</td><td>KFG_TEST</td><td>body</td></tr><tr><td>KFG_TIME_RANGE_LIST</td><td>depends</td><td>KFG_TIME_RANGE</td><td></td></tr><tr><td>KFG_TRIP_UPDATE</td><td>depends</td><td>KFG_STOP_TIME_UPDATE_LIST</td><td></td></tr><tr><td>KFG_TRIP_UPDATE</td><td>depends</td><td>KFG_TRIP_DESCRIPTOR</td><td></td></tr><tr><td>KFG_TRIP_UPDATE</td><td>depends</td><td>KFG_VEHICLE_DESCRIPTOR</td><td></td></tr><tr><td>KFG_VEHICLE_POSITION</td><td>depends</td><td>KFG_POSITION</td><td></td></tr><tr><td>KFG_VEHICLE_POSITION</td><td>depends</td><td>KFG_TRIP_DESCRIPTOR</td><td></td></tr><tr><td>KFG_VEHICLE_POSITION</td><td>depends</td><td>KFG_VEHICLE_DESCRIPTOR</td><td></td></tr><tr><td>KFG_VW_CONFIG_SAFE</td><td>depends</td><td>KFG_CONFIG</td><td></td></tr><tr><td>KFG_VW_DEP_DELAY_OBS</td><td>depends</td><td>KFG_RT_STOP_TIME_UPDATE</td><td></td></tr><tr><td>KFG_VW_DEP_DELAY_OBS</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td></td></tr><tr><td>KFG_VW_DEP_DELAY_OBS</td><td>depends</td><td>KFG_ST_STOP_TIME</td><td></td></tr><tr><td>KFG_VW_DEP_DELAY_OBS</td><td>depends</td><td>KFG_TRIP_MAP</td><td></td></tr><tr><td>KFG_VW_LAST_FETCH</td><td>depends</td><td>KFG_RT_RAW</td><td></td></tr><tr><td>KFG_VW_PARSE_BACKLOG</td><td>depends</td><td>KFG_RT_RAW</td><td></td></tr><tr><td>KFG_VW_QUALITY_GAPS</td><td>depends</td><td>KFG_VW_QUALITY_HOURLY</td><td></td></tr><tr><td>KFG_VW_QUALITY_HOURLY</td><td>depends</td><td>KFG_RT_RAW</td><td></td></tr><tr><td>KFG_VW_QUALITY_OBS_HOURLY</td><td>depends</td><td>KFG_RT_TRIP_UPDATE</td><td></td></tr><tr><td>KFG_VW_QUALITY_OBS_HOURLY</td><td>depends</td><td>KFG_RT_VEHICLE_POSITION</td><td></td></tr><tr><td>KFG_VW_SCHEDULED_TRIPS</td><td>depends</td><td>KFG_CHOSEN_ROUTE</td><td></td></tr><tr><td>KFG_VW_SCHEDULED_TRIPS</td><td>depends</td><td>KFG_ST_ROUTE</td><td></td></tr><tr><td>KFG_VW_SCHEDULED_TRIPS</td><td>depends</td><td>KFG_ST_TRIP</td><td></td></tr><tr><td>KFG_VW_UPTIME</td><td>depends</td><td>KFG_AGG_ROUTE_HOUR</td><td></td></tr><tr><td>KFG_VW_UPTIME</td><td>depends</td><td>KFG_RT_RAW</td><td></td></tr><tr><td>KFG_ZIP</td><td>depends</td><td>KFG_VARCHAR_LIST</td><td>body</td></tr><tr><td>hianyzo_jaratok</td><td>apex</td><td>KFG_AGG_MISSING</td><td>shared-components/ai-agents/kfg-asszisztens.apx:25</td></tr><tr><td>hianyzo_jaratok</td><td>apex</td><td>KFG_ST_ROUTE</td><td>shared-components/ai-agents/kfg-asszisztens.apx:27</td></tr><tr><td>idojaras_hatas</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>shared-components/ai-agents/kfg-asszisztens.apx:52</td></tr><tr><td>idojaras_hatas</td><td>apex</td><td>KFG_WEATHER_HOUR</td><td>shared-components/ai-agents/kfg-asszisztens.apx:50</td></tr><tr><td>keses_adatok</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>shared-components/ai-agents/kfg-asszisztens.apx:73</td></tr><tr><td>keses_adatok</td><td>apex</td><td>KFG_ST_ROUTE</td><td>shared-components/ai-agents/kfg-asszisztens.apx:74</td></tr><tr><td>kovetesi_adatok</td><td>apex</td><td>KFG_AGG_HEADWAY</td><td>shared-components/ai-agents/kfg-asszisztens.apx:103</td></tr><tr><td>kovetesi_adatok</td><td>apex</td><td>KFG_ST_ROUTE</td><td>shared-components/ai-agents/kfg-asszisztens.apx:105</td></tr><tr><td>VONALAK</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>shared-components/lovs/vonalak.apx:9</td></tr><tr><td>VONALAK</td><td>apex</td><td>KFG_ST_ROUTE</td><td>shared-components/lovs/vonalak.apx:10</td></tr><tr><td>&amp;{HALOZATI_PONTSZAM_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00001-home.apx:76</td></tr><tr><td>&amp;{HALOZATI_PONTSZAM_1}.</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00001-home.apx:78</td></tr><tr><td>Mai számok</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00001-home.apx:103</td></tr><tr><td>Mai számok</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00001-home.apx:105</td></tr><tr><td>Mai számok</td><td>apex</td><td>KFG_RT_VEHICLE_POSITION</td><td>pages/p00001-home.apx:145</td></tr><tr><td>Mai számok</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00001-home.apx:118</td></tr><tr><td>Mai számok</td><td>apex</td><td>KFG_VW_QUALITY_HOURLY</td><td>pages/p00001-home.apx:139</td></tr><tr><td>Mai számok</td><td>apex</td><td>KFG_VW_UPTIME</td><td>pages/p00001-home.apx:161</td></tr><tr><td>Reggeli összefoglaló</td><td>apex</td><td>KFG_DAILY_DIGEST</td><td>pages/p00001-home.apx:200</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00001-home.apx:273</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00001-home.apx:276</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_METRICS</td><td>pages/p00001-home.apx:272</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00001-home.apx:274</td></tr><tr><td>Riasztások</td><td>apex</td><td>KFG_ALERT_FEED</td><td>pages/p00001-home.apx:316</td></tr><tr><td>Riasztások</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00001-home.apx:317</td></tr><tr><td>&amp;{HALOZATI_PONTSZAM_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00001-home.apx:447</td></tr><tr><td>&amp;{HALOZATI_PONTSZAM_1}.</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00001-home.apx:448</td></tr><tr><td>Vonali adatok ma</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00001-home.apx:490</td></tr><tr><td>Vonali adatok ma</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00001-home.apx:493</td></tr><tr><td>Vonali adatok ma</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00001-home.apx:491</td></tr><tr><td>Követési idő</td><td>apex</td><td>KFG_AGG_HEADWAY</td><td>pages/p00002-vonal.apx:28</td></tr><tr><td>Követési idő</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00002-vonal.apx:29</td></tr><tr><td>Megállónkénti késés</td><td>apex</td><td>KFG_AGG_STOP_DAY</td><td>pages/p00002-vonal.apx:149</td></tr><tr><td>Megállónkénti késés</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00002-vonal.apx:151</td></tr><tr><td>Megállónkénti késés</td><td>apex</td><td>KFG_ST_STOP</td><td>pages/p00002-vonal.apx:150</td></tr><tr><td>Napi alakulás</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00002-vonal.apx:269</td></tr><tr><td>&amp;{MEDIAN_KESES_PERC_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00002-vonal.apx:304</td></tr><tr><td>&amp;{MEDIAN_KESES_PERC_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00002-vonal.apx:363</td></tr><tr><td>&amp;{MEDIAN_KESES_PERC_1}.</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00002-vonal.apx:364</td></tr><tr><td>&amp;{MA_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00002-vonal.apx:436</td></tr><tr><td>&amp;{TEGNAP_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00002-vonal.apx:460</td></tr><tr><td>Külső API-k állapota</td><td>apex</td><td>KFG_API_STATUS</td><td>pages/p00003-adatminoseg.apx:65</td></tr><tr><td>Külső API-k állapota</td><td>apex</td><td>KFG_RT_RAW</td><td>pages/p00003-adatminoseg.apx:44</td></tr><tr><td>Lekérdezések óránként</td><td>apex</td><td>KFG_VW_QUALITY_HOURLY</td><td>pages/p00003-adatminoseg.apx:127</td></tr><tr><td>Folyamatossági bizonyíték</td><td>apex</td><td>KFG_VW_UPTIME</td><td>pages/p00003-adatminoseg.apx:270</td></tr><tr><td>Lyukak</td><td>apex</td><td>KFG_VW_QUALITY_GAPS</td><td>pages/p00003-adatminoseg.apx:343</td></tr><tr><td>Megfigyelések óránként</td><td>apex</td><td>KFG_VW_QUALITY_OBS_HOURLY</td><td>pages/p00003-adatminoseg.apx:445</td></tr><tr><td>Zavarok vs késés</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00004-elemzes.apx:33</td></tr><tr><td>Zavarok vs késés</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00004-elemzes.apx:35</td></tr><tr><td>Zavarok vs késés</td><td>apex</td><td>KFG_RT_ALERT</td><td>pages/p00004-elemzes.apx:27</td></tr><tr><td>Zavarok vs késés</td><td>apex</td><td>KFG_RT_ALERT_ENTITY</td><td>pages/p00004-elemzes.apx:26</td></tr><tr><td>Előrejelzés</td><td>apex</td><td>KFG_PRED_NEXT</td><td>pages/p00004-elemzes.apx:123</td></tr><tr><td>Előrejelzés</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:124</td></tr><tr><td>Forecast pontosság</td><td>apex</td><td>KFG_AGG_FORECAST</td><td>pages/p00004-elemzes.apx:213</td></tr><tr><td>Forecast pontosság</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:214</td></tr><tr><td>&amp;{KOVETES_SZABALYTALANSAGA_CV_1}.</td><td>apex</td><td>KFG_AGG_HEADWAY</td><td>pages/p00004-elemzes.apx:352</td></tr><tr><td>&amp;{KOVETES_SZABALYTALANSAGA_CV_1}.</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:353</td></tr><tr><td>Hiányzó járatok</td><td>apex</td><td>KFG_AGG_MISSING</td><td>pages/p00004-elemzes.apx:395</td></tr><tr><td>Hiányzó járatok</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00004-elemzes.apx:398</td></tr><tr><td>Hiányzó járatok</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:396</td></tr><tr><td>Eső vs késés</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00004-elemzes.apx:512</td></tr><tr><td>Eső vs késés</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00004-elemzes.apx:514</td></tr><tr><td>Eső vs késés</td><td>apex</td><td>KFG_WEATHER_HOUR</td><td>pages/p00004-elemzes.apx:513</td></tr><tr><td>&amp;{4ES_BETETJARAT_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00004-elemzes.apx:642</td></tr><tr><td>&amp;{4ES_BETETJARAT_1}.</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:643</td></tr><tr><td>&amp;{46_VILLAMOS_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00004-elemzes.apx:667</td></tr><tr><td>&amp;{46_VILLAMOS_1}.</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:668</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00004-elemzes.apx:732</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00004-elemzes.apx:735</td></tr><tr><td>&amp;{PONTSZAM_1}.</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:733</td></tr><tr><td>Megbízhatósági rangsor</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00004-elemzes.apx:776</td></tr><tr><td>Megbízhatósági rangsor</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00004-elemzes.apx:779</td></tr><tr><td>Megbízhatósági rangsor</td><td>apex</td><td>KFG_METRICS</td><td>pages/p00004-elemzes.apx:772</td></tr><tr><td>Megbízhatósági rangsor</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:777</td></tr><tr><td>Top 3 és bottom 3</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00004-elemzes.apx:909</td></tr><tr><td>Top 3 és bottom 3</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00004-elemzes.apx:911</td></tr><tr><td>Késéstérkép</td><td>apex</td><td>KFG_AGG_STOP_DAY</td><td>pages/p00005-terkep.apx:117</td></tr><tr><td>Késéstérkép</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00005-terkep.apx:121</td></tr><tr><td>Késéstérkép</td><td>apex</td><td>KFG_RT_VEHICLE_POSITION</td><td>pages/p00005-terkep.apx:82</td></tr><tr><td>Késéstérkép</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00005-terkep.apx:83</td></tr><tr><td>Késéstérkép</td><td>apex</td><td>KFG_ST_STOP</td><td>pages/p00005-terkep.apx:118</td></tr><tr><td>Pontszám naptár</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00006-naptar.apx:30</td></tr><tr><td>Pontszám naptár</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00006-naptar.apx:32</td></tr><tr><td>Pontszám naptár</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00006-naptar.apx:31</td></tr><tr><td>Követési szabálytalanság összevetés</td><td>apex</td><td>KFG_AGG_HEADWAY</td><td>pages/p00008-osszehasonlitas.apx:31</td></tr><tr><td>Követési szabálytalanság összevetés</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00008-osszehasonlitas.apx:39</td></tr><tr><td>&amp;{A_VONAL_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00008-osszehasonlitas.apx:148</td></tr><tr><td>&amp;{B_VONAL_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00008-osszehasonlitas.apx:175</td></tr><tr><td>Napi összevetés</td><td>apex</td><td>KFG_AGG_MISSING</td><td>pages/p00008-osszehasonlitas.apx:219</td></tr><tr><td>Napi összevetés</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00008-osszehasonlitas.apx:216</td></tr><tr><td>3 napos forecast pontosság</td><td>apex</td><td>KFG_AGG_FORECAST</td><td>pages/p00009-haromnap.apx:45</td></tr><tr><td>3 napos forecast pontosság</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00009-haromnap.apx:46</td></tr><tr><td>3 napos headway</td><td>apex</td><td>KFG_AGG_HEADWAY</td><td>pages/p00009-haromnap.apx:144</td></tr><tr><td>3 napos headway</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00009-haromnap.apx:145</td></tr><tr><td>3 napos hiányzó járatok</td><td>apex</td><td>KFG_AGG_MISSING</td><td>pages/p00009-haromnap.apx:243</td></tr><tr><td>3 napos hiányzó járatok</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00009-haromnap.apx:244</td></tr><tr><td>&amp;{MEDIAN_KESES_PERC_1}.</td><td>apex</td><td>KFG_AGG_ROUTE_HOUR</td><td>pages/p00009-haromnap.apx:363</td></tr><tr><td>&amp;{MEDIAN_KESES_PERC_1}.</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00009-haromnap.apx:364</td></tr><tr><td>3 napos rangsor</td><td>apex</td><td>KFG_AGG_ROUTE_DAY</td><td>pages/p00009-haromnap.apx:403</td></tr><tr><td>3 napos rangsor</td><td>apex</td><td>KFG_CHOSEN_ROUTE</td><td>pages/p00009-haromnap.apx:405</td></tr><tr><td>3 napos rangsor</td><td>apex</td><td>KFG_ST_ROUTE</td><td>pages/p00009-haromnap.apx:404</td></tr><tr><td>KFG_BUILD_FULL</td><td>job</td><td>KFG_METRICS</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_BUILD_METRICS</td><td>job</td><td>KFG_METRICS</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_DIGEST</td><td>job</td><td>KFG_METRICS</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_FETCH_RT</td><td>job</td><td>KFG_FETCH</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_FETCH_STATIC</td><td>job</td><td>KFG_FETCH</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_FETCH_WEATHER</td><td>job</td><td>KFG_FETCH</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_PARSE_RT</td><td>job</td><td>KFG_FETCH</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_PROBE_APIS</td><td>job</td><td>KFG_FETCH</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_WATCHDOG</td><td>job</td><td>KFG_FETCH</td><td>PLSQL_BLOCK</td></tr><tr><td>KFG_WATCHDOG</td><td>job</td><td>KFG_RT_RAW</td><td>PLSQL_BLOCK</td></tr></tbody></table>
+<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+m.initialize({startOnLoad:true,maxTextSize:500000,flowchart:{useMaxWidth:false}});</script>
+</body></html>
