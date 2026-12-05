@@ -1,0 +1,519 @@
+page 3 (
+    name: Adatminőség
+    alias: MINOSEG
+    title: "&{ADATMINOSEG_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region api-status (
+        name: Külső API-k állapota
+        title: "&{HASZNALT_KULSO_SZOLGALTATASOK_MUKODOKEPESSEGE_1}."
+        type: cards
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select 1 as sorszam, apex_lang.message('BKK_GTFS_RT_GYUJTO_') as cim,
+                       case when bad_n = 0 and ok_n > 0 then apex_lang.message('MUKODIK_')
+                            when ok_n > 0 then apex_lang.message('RESZLEGES_HIBA_')
+                            else '✗ hiba' end as ertek,
+                       case when bad_n = 0 and ok_n > 0 then apex_lang.message('MUKODIK_')
+                            when ok_n > 0 then apex_lang.message('RESZLEGES_HIBA_') else '✗ hiba' end
+                       || ' · ' || ok_n || ' ' || apex_lang.message('KFG_LBL_OK_CALLS') || ' ' || bad_n || ' ' || apex_lang.message('HIBAS_HIVAS_AZ_ELMULT_24_ORABAN_') as felirat
+                from (
+                  select sum(case when http_status = 200 then 1 else 0 end) as ok_n,
+                         sum(case when http_status <> 200 then 1 else 0 end) as bad_n
+                  from kfg_rt_raw
+                  where feed_type in ('TRIP_UPDATES','VEHICLE_POSITIONS','ALERTS')
+                    and fetched_at > cast(sys_extract_utc(systimestamp) as timestamp) - interval '24' hour
+                )
+                union all
+                select 2, apex_lang.message('KFG_LBL_STATIC_SCHED'),
+                       case when max(fetched_at) > cast(sys_extract_utc(systimestamp) as timestamp) - interval '36' hour
+                            then apex_lang.message('MUKODIK_') else apex_lang.message('REGI_') end,
+                       case when max(fetched_at) > cast(sys_extract_utc(systimestamp) as timestamp) - interval '36' hour
+                            then apex_lang.message('MUKODIK_') else apex_lang.message('REGI_') end
+                       || ' ' || apex_lang.message('UTOLSO_SIKERES_LETOLTES_') || ' ' || to_char(from_tz(cast(max(fetched_at) as timestamp), 'UTC') at time zone 'Europe/Budapest', 'mm-dd hh24:mi')
+                from kfg_rt_raw
+                where feed_type = 'GTFS_ZIP' and http_status = 200
+                union all
+                select p.sorszam, p.cim,
+                       case when p.ok_n > 0 and p.bad_n = 0 then apex_lang.message('MUKODIK_')
+                            when p.ok_n > 0 then apex_lang.message('RESZLEGES_HIBA_')
+                            else '✗ hiba' end,
+                       case when p.ok_n > 0 and p.bad_n = 0 then apex_lang.message('MUKODIK_')
+                            when p.ok_n > 0 then apex_lang.message('RESZLEGES_HIBA_') else '✗ hiba' end
+                       || ' · ' || p.ok_n || ' ' || apex_lang.message('KFG_LBL_OK_CALLS') || ' ' || p.bad_n || ' ' || apex_lang.message('SIKERTELEN_PROBA_UTOLSO_')
+                       || to_char(from_tz(p.last_ok, 'UTC') at time zone 'Europe/Budapest', 'hh24:mi')
+                       || ' · ' || p.latency || ' ms'
+                from (
+                  select case service when 'GROQ' then 3 when 'NTFY' then 4 else 5 end as sorszam,
+                         case service when 'GROQ' then apex_lang.message('KFG_LBL_GROQ')
+                                      when 'NTFY' then apex_lang.message('NTFY_SH_PUSH_ERTESITES_')
+                                      else apex_lang.message('OPEN_METEO_IDOJARAS_') end as cim,
+                         sum(case when ok_flag = 1 then 1 else 0 end) as ok_n,
+                         sum(case when ok_flag = 0 then 1 else 0 end) as bad_n,
+                         max(case when ok_flag = 1 then checked_at end) as last_ok,
+                         max(latency_ms) as latency
+                  from kfg_api_status
+                  where checked_at > cast(sys_extract_utc(systimestamp) as timestamp) - interval '24' hour
+                  group by service
+                ) p
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 17
+            slot: body
+        }
+        appearance {
+            template: @/cards-container
+            templateOptions: [
+                #DEFAULT#
+                t-CardsRegion--styleB
+            ]
+        }
+        card {
+            cssClasses: a-CardView--noUI
+        }
+        title {
+            column: CIM
+        }
+        subtitle {
+            column: FELIRAT
+        }
+    )
+
+    region bevezeto (
+        name: Minőség bevezető
+        title: "&{MINOSEG_BEVEZETO_1}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_9}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region fetch-ora (
+        name: Lekérdezések óránként
+        title: "&{LEKERDEZESEK_ES_SIKERESSEG_ORANKENT_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ora_budapest as ORA,
+                       feed_type as FEED,
+                       lekerdezesek as LEKERDEZESEK,
+                       sikeresek as SIKERES,
+                       hibasak as HIBAS,
+                       percek_lefedve as PERC_LEFEDVE,
+                       atlag_meret_b as ATLAG_MERET
+                from kfg_vw_quality_hourly
+                order by ora desc, feed_type
+                fetch first 100 rows only
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        reportLayout {
+            numberOfRows: 100
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column ATLAG_MERET (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: "&{ATLAGOS_MERET_B_1}."
+            }
+            layout {
+                sequence: 7
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column FEED (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{FEED}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column HIBAS (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{HIBAS_1}."
+            }
+            layout {
+                sequence: 5
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column LEKERDEZESEK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{LEKERDEZESEK_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{ORA_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column PERC_LEFEDVE (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: "&{PERC_LEFEDVE_1}."
+            }
+            layout {
+                sequence: 6
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column SIKERES (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{SIKERES_1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region folyamatossag (
+        name: Folyamatossági bizonyíték
+        title: "&{MEGSZAKITAS_NELKULI_ADATROGZITES_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select nap || ' ' || apex_lang.message('KFG_LBL_DAY') || ' ' || ora || ' ' || apex_lang.message('ORA_') || perc || ' ' || apex_lang.message('KFG_LBL_PERC') || ' ' ||
+                       masodperc || ' mp ' || ezredmasodperc || ' ' || apex_lang.message('EZREDMASODPERC_') as ELTELT_MEGSZAKITAS_NELKUL,
+                       to_char(from_tz(run_start, 'UTC') at time zone 'Europe/Budapest',
+                               'yyyy-mm-dd hh24:mi:ss') as KEZDETE_BUDAPESTI_IDO,
+                       masodperc || ' mp ' || ezredmasodperc || ' ' || apex_lang.message('EZREDMASODPERC_') as RESZLETEZVE
+                from kfg_vw_uptime
+                ```
+        }
+        layout {
+            sequence: 15
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_36}."
+        }
+        reportLayout {
+            numberOfRows: 5
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column ELTELT_MEGSZAKITAS_NELKUL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{ELTELT_IDO_MEGSZAKITAS_NELKUL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column KEZDETE_BUDAPESTI_IDO (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{A_SZAKASZ_KEZDETE_BUDAPESTI_IDO_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+        column RESZLETEZVE (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{MASODPERC_EZREDMASODPERC_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+    )
+
+    region lyukak (
+        name: Lyukak
+        title: "&{GYANUS_ORAK_KEVES_SIKERES_LEKERDEZES_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ora_budapest as ORA,
+                       feed_type as FEED,
+                       sikeresek as SIKERES,
+                       percek_lefedve as PERC_LEFEDVE
+                from kfg_vw_quality_gaps
+                order by ora desc
+                fetch first 50 rows only
+                ```
+        }
+        layout {
+            sequence: 60
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_37}."
+        }
+        reportLayout {
+            numberOfRows: 50
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column FEED (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{FEED}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{ORA_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column PERC_LEFEDVE (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{PERC_LEFEDVE_1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column SIKERES (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{SIKERES_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region megfigyeles-ora (
+        name: Megfigyelések óránként
+        title: "&{LATOTT_JARMUVEK_ES_JARATOK_ORANKENT_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select ora_budapest as ORA,
+                       mi as TIPUS,
+                       db as DARAB
+                from kfg_vw_quality_obs_hourly
+                order by ora desc, mi
+                fetch first 100 rows only
+                ```
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        reportLayout {
+            numberOfRows: 100
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column DARAB (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{DARAB_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{ORA_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column TIPUS (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{TIPUS_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+)
+

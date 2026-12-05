@@ -1,0 +1,588 @@
+page 2 (
+    name: Vonal részletesen
+    alias: VONAL
+    title: "&{VONAL_RESZLETESEN_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region headway-report (
+        name: Követési idő
+        title: "&{JARMUKOVETES_SZABALYOSSAGA_15_PERCES_ABLAKOK_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select to_char(from_tz(cast(h.slot as timestamp), 'UTC') at time zone 'Europe/Budapest', 'hh24:mi') as ABLAK,
+                       round(h.headway_avg_s / 60, 1) as ATLAG_KOVETES_PERC,
+                       round(h.cv, 2) as CV,
+                       round(h.extra_wait_s) as PLUSZ_VARAKOZAS_S,
+                       h.events_count as MEGFIGYELESEK
+                from kfg_agg_headway h
+                where h.route_id = coalesce(:P2_VONAL, (select route_id from kfg_chosen_route where route_short_name = '4-6'))
+                  and h.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                order by h.slot desc
+                fetch first 12 rows only
+                ```
+            pageItemsToSubmit: P2_VONAL
+        }
+        layout {
+            sequence: 45
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_35}."
+        }
+        reportLayout {
+            numberOfRows: 12
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column ABLAK (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{IDOABLAK_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ATLAG_KOVETES_PERC (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{ATLAGOS_KOVETES_PERC_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column CV (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{CV_SZABALYTALANSAG_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGFIGYELESEK (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELESEK_1}."
+            }
+            layout {
+                sequence: 5
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column PLUSZ_VARAKOZAS_S (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{PLUSZ_VARAKOZAS_MP_1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region megallo-report (
+        name: Megállónkénti késés
+        title: "&{HOL_KESNEK_A_JARATOK_MA_MEGALLONKENT_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select st.stop_name as MEGALLO,
+                       a.obs_count as MEGFIGYELESEK,
+                       round(a.avg_keses_s/60, 1) as ATLAG_KES_PERC,
+                       round(a.median_keses_s/60, 1) as MEDIAN_KES_PERC,
+                       round(a.pct_gt5, 1) as PCT_GT5
+                from kfg_agg_stop_day a
+                join kfg_st_stop st on st.stop_id = a.stop_id
+                where a.route_id = coalesce(:P2_VONAL, (select route_id from kfg_chosen_route where route_short_name = '4-6'))
+                  and a.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                order by 3 desc
+                fetch first 30 rows only
+                ```
+            pageItemsToSubmit: P2_VONAL
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_32}."
+        }
+        reportLayout {
+            numberOfRows: 30
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column ATLAG_KES_PERC (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{ATLAGOS_KESES_PERC_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEDIAN_KES_PERC (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MEDIAN_KESES_PERC_1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGALLO (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{MEGALLO_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGFIGYELESEK (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELESEK_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column PCT_GT5 (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{5_PERC__1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region nap-chart (
+        name: Napi alakulás
+        title: "&{MEDIAN_KESES_NAPOK_SZERINT_AZ_OSSZEGYUJTOTT_NAPOK_1}."
+        type: chart
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select to_char(trunc(d.nap), 'mm-dd') as nap,
+                       round(d.median_delay_s / 60, 1) as keses_perc,
+                       round(d.score, 1) as pontszam
+                from kfg_agg_route_day d
+                where d.route_id = :P2_VONAL
+                order by trunc(d.nap)
+                ```
+            pageItemsToSubmit: P2_VONAL
+        }
+        layout {
+            sequence: 37
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_33}."
+        }
+        chart {
+            type: line
+        }
+
+        series keses (
+            name: "&{MEDIAN_KESES_PERC_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select to_char(trunc(d.nap), 'mm-dd') as nap,
+                           round(d.median_delay_s / 60, 1) as keses_perc
+                    from kfg_agg_route_day d
+                    where d.route_id = :P2_VONAL
+                    order by trunc(d.nap)
+                    ```
+            }
+            columnMapping {
+                label: NAP
+                value: KESES_PERC
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{NAP_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{MEDIAN_KESES_PERC_1}."
+        )
+
+    )
+
+    region ora-chart (
+        name: Óránkénti késés
+        title: "&{INDULASI_KESES_AZ_ORA_FOLYAMAN_PERC_MEDIAN_MA_1}."
+        type: chart
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        security {
+            escapeSpecialChars: false
+        }
+        chart {
+            type: line
+        }
+        legend {
+            show: false
+        }
+
+        series keses (
+            name: "&{MEDIAN_KESES_PERC_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora,
+                           round(a.median_dep_delay/60, 1) as keses_perc
+                    from kfg_agg_route_hour a
+                    where a.route_id = coalesce(:P2_VONAL, (select route_id from kfg_chosen_route where route_short_name = '4-6'))
+                      and a.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                    order by a.ora
+                    ```
+            }
+            columnMapping {
+                label: ORA
+                value: KESES_PERC
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{ORA_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{MEDIAN_KESES_PERC_1}."
+            value {
+                min: 0
+            }
+        )
+
+    )
+
+    region szuro (
+        name: Szűrő
+        title: "&{VALASSZ_VONALAT_1}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region tegnap-chart (
+        name: Ma vs tegnap
+        title: "&{ORANKENTI_MEDIAN_KESES_MA_VS_TEGNAP_PERC_1}."
+        type: chart
+        layout {
+            sequence: 39
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_34}."
+        }
+        chart {
+            type: line
+        }
+
+        series ma (
+            name: "&{MA_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora, round(avg(a.median_dep_delay)/60, 1) as keses
+                    from kfg_agg_route_hour a
+                    where trunc(a.nap) = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                      and a.route_id = :P2_VONAL
+                    group by a.ora
+                    order by a.ora
+                    ```
+                pageItemsToSubmit: P2_VONAL
+            }
+            columnMapping {
+                label: ORA
+                value: KESES
+            }
+        )
+
+        series tegnap (
+            name: "&{TEGNAP_1}."
+            execution {
+                sequence: 20
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora, round(avg(a.median_dep_delay)/60, 1) as keses
+                    from kfg_agg_route_hour a
+                    where trunc(a.nap) = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) - 1
+                      and a.route_id = :P2_VONAL
+                    group by a.ora
+                    order by a.ora
+                    ```
+                pageItemsToSubmit: P2_VONAL
+            }
+            columnMapping {
+                label: ORA
+                value: KESES
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{ORA_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{MEDIAN_KESES_PERC_1}."
+        )
+
+    )
+
+    pageItem P2_VONAL (
+        type: selectList
+        label {
+            label: "&{VONAL_1}."
+            alignment: right
+        }
+        lov {
+            type: sharedComponent
+            lov: @vonalak
+        }
+        layout {
+            sequence: 10
+            region: @szuro
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue: select route_id from kfg_chosen_route where route_short_name = '4-6'
+        }
+    )
+
+    dynamicAction vonal-valtas (
+        name: Vonal váltás - frissítés
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: P2_VONAL
+        }
+
+        action frissit-headway (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @headway-report
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action frissit-megallo (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @megallo-report
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+        action frissit-nap (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @nap-chart
+            }
+            execution {
+                sequence: 40
+                fireOnInit: false
+            }
+        )
+
+        action frissit-ora (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @ora-chart
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action frissit-tegnap (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @tegnap-chart
+            }
+            execution {
+                sequence: 50
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

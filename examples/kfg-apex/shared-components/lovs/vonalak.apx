@@ -1,0 +1,18 @@
+lov vonalak (
+    name: VONALAK
+    source {
+        type: sqlQuery
+        sqlQuery:
+            ```sql
+            select r.route_short_name d,
+                   c.route_id r
+            from kfg_chosen_route c
+            join kfg_st_route r on r.route_id = c.route_id
+            order by to_number(regexp_substr(r.route_short_name, '^\d+')), r.route_short_name
+            ```
+    }
+    columnMapping {
+        return: R
+        display: D
+    }
+)

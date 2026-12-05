@@ -1,0 +1,5 @@
+authentication kfg-nyilvanos (
+    name: KFG Nylvános (No Auth)
+    type: noAuth
+)
+

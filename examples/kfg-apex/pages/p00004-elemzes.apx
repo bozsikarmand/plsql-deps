@@ -1,0 +1,1006 @@
+page 4 (
+    name: Elemzés
+    alias: ELEMZES
+    title: "&{ELEMZES_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region alert-corr-report (
+        name: Zavarok vs késés
+        title: "&{BKK_ZAVAROK_ES_A_KESES_KAPCSOLATA_ORAI_OSSZEVETES_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with zavar_orak as (
+                  select distinct trunc(cast(from_tz(al.observed_at, 'UTC') at time zone 'Europe/Budapest' as date)) as nap,
+                         to_number(to_char(from_tz(al.observed_at, 'UTC') at time zone 'Europe/Budapest', 'hh24')) as ora
+                  from kfg_rt_alert_entity ae
+                  join kfg_rt_alert al on al.alert_row_id = ae.alert_row_id
+                  where ae.affects_chosen = 1
+                )
+                select case when z.nap is null then apex_lang.message('ZAVAR_NELKULI_ORA_') else apex_lang.message('ZAVAROS_ORA_') end as ALLAPOT,
+                       round(avg(a.pct_dep_gt5), 1) as ATLAG_GT5_PCT,
+                       count(*) as ORA_MEGFIGYELESEK
+                from kfg_agg_route_hour a
+                left join zavar_orak z on z.nap = a.nap and z.ora = a.ora
+                where a.route_id in (select route_id from kfg_chosen_route)
+                group by case when z.nap is null then apex_lang.message('ZAVAR_NELKULI_ORA_') else apex_lang.message('ZAVAROS_ORA_') end
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 54
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_41}."
+        }
+        reportLayout {
+            numberOfRows: 10
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_zavarok
+        }
+
+        column ALLAPOT (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{ORA_TIPUSA_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ATLAG_GT5_PCT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{ATLAGOS_5_PERC__1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA_MEGFIGYELESEK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{ORAMEGFIGYELESEK_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region elorejelzes-report (
+        name: Előrejelzés
+        title: "&{ELOREJELZES_A_KOVETKEZO_ORARA_VARHATO_PONTSZAM_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.route_short_name as VONAL,
+                       p.pred_score as VART_PONTSZAM,
+                       p.days_used as ELOZETT_NAPOK
+                from kfg_pred_next p
+                join kfg_st_route r on r.route_id = p.route_id
+                order by p.pred_score desc
+                ```
+        }
+        layout {
+            sequence: 52
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_39}."
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_elorejelzes
+        }
+
+        column ELOZETT_NAPOK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{ELOZMENY_NAP_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column VART_PONTSZAM (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{VART_PONTSZAM_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region forecast-report (
+        name: Forecast pontosság
+        title: "&{BECSLESI_HIBA_BECSULT_TENYLEGES_INDULAS_ORANKENT_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.route_short_name as VONAL,
+                       f.ora as ORA,
+                       round(f.med_abs_err_s) as MED_HIBA_S,
+                       f.within_1min_pct as EGY_PERCEN_BELUL_PCT,
+                       f.obs_count as MEGFIGYELESEK
+                from kfg_agg_forecast f
+                join kfg_st_route r on r.route_id = f.route_id
+                where f.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                order by f.med_abs_err_s desc
+                fetch first 20 rows only
+                ```
+        }
+        layout {
+            sequence: 62
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            headerText: "&{PLUG_HEADER_1}!RAW."
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column EGY_PERCEN_BELUL_PCT (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{1_PERCEN_BELUL__1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MED_HIBA_S (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{MEDIAN_HIBA_MP_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGFIGYELESEK (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELESEK_1}."
+            }
+            layout {
+                sequence: 5
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{ORA_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region headway-chart (
+        name: 4-6 követési idő
+        title: "&{TITLE_9}."
+        type: chart
+        layout {
+            sequence: 55
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        security {
+            escapeSpecialChars: false
+        }
+        chart {
+            type: line
+        }
+
+        series cv (
+            name: "&{KOVETES_SZABALYTALANSAGA_CV_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select to_char(from_tz(cast(h.slot as timestamp), 'UTC') at time zone 'Europe/Budapest', 'hh24:mi') as slot,
+                           avg(h.cv) as cv
+                    from kfg_agg_headway h
+                    join kfg_st_route r on r.route_id = h.route_id
+                    where r.route_short_name = '4-6'
+                      and h.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                    group by h.slot
+                    order by h.slot
+                    ```
+            }
+            columnMapping {
+                label: SLOT
+                value: CV
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{IDOABLAK_15_PERC_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{CV_SZORASATLAG_1}."
+            value {
+                min: 0
+            }
+        )
+
+    )
+
+    region hianyzo-report (
+        name: Hiányzó járatok
+        title: "&{TERVEZETT_VS_MEGFIGYELT_JARATOK_MA_ORANKENT_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.route_short_name as VONAL,
+                       m.ora as ORA,
+                       m.scheduled_trips as TERVEZETT,
+                       m.observed_trips as MEGFIGYELT,
+                       m.missing_trips as HIANYZIK
+                from kfg_agg_missing m
+                join kfg_st_route r on r.route_id = m.route_id
+                where m.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                  and m.route_id in (select route_id from kfg_chosen_route)
+                order by r.route_short_name, m.ora
+                ```
+        }
+        layout {
+            sequence: 57
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        reportLayout {
+            numberOfRows: 50
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column HIANYZIK (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{HIANYZIK_1}."
+            }
+            layout {
+                sequence: 5
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGFIGYELT (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELT_1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{ORA_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column TERVEZETT (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{TERVEZETT_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region idojaras-report (
+        name: Eső vs késés
+        title: "&{CSAPADEK_HATASA_A_PONTOSSAGRA_ORAI_OSSZEVETES_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select case when w.precip_mm = 0 then 'nem esett'
+                            when w.precip_mm < 1 then 'gyenge (0-1 mm)'
+                            else apex_lang.message('CSAPADEKOS_1_MM_FELETT_') end as CSAPADEK,
+                       round(avg(a.pct_dep_gt5), 1) as ATLAG_GT5_PCT,
+                       count(*) as ORA_MEGFIGYELESEK
+                from kfg_agg_route_hour a
+                join kfg_weather_hour w on w.nap = a.nap and w.ora = a.ora
+                where a.route_id in (select route_id from kfg_chosen_route)
+                group by case when w.precip_mm = 0 then 'nem esett'
+                              when w.precip_mm < 1 then 'gyenge (0-1 mm)'
+                              else apex_lang.message('CSAPADEKOS_1_MM_FELETT_') end
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 53
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_40}."
+        }
+        reportLayout {
+            numberOfRows: 10
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_idojaras
+        }
+
+        column ATLAG_GT5_PCT (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{ATLAGOS_5_PERC__1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column CSAPADEK (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{CSAPADEK_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column ORA_MEGFIGYELESEK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{ORAMEGFIGYELESEK_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region modszer (
+        name: Módszer
+        title: "&{MIT_ES_HOGYAN_MERUNK_1}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_10}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region napi-chart (
+        name: Pontosság az óra folyamán
+        title: "&{TITLE_8}."
+        type: chart
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        security {
+            escapeSpecialChars: false
+        }
+        chart {
+            type: line
+        }
+
+        series hatos (
+            name: "&{4ES_BETETJARAT_1}."
+            execution {
+                sequence: 20
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora,
+                           round(avg(a.median_dep_delay)/60, 1) as keses_perc
+                    from kfg_agg_route_hour a
+                    join kfg_st_route r on r.route_id = a.route_id
+                    where r.route_short_name = '4'
+                      and a.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                    group by a.ora
+                    order by a.ora
+                    ```
+            }
+            columnMapping {
+                label: ORA
+                value: KESES_PERC
+            }
+        )
+
+        series negyes (
+            name: "&{46_VILLAMOS_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora,
+                           round(avg(a.median_dep_delay)/60, 1) as keses_perc
+                    from kfg_agg_route_hour a
+                    join kfg_st_route r on r.route_id = a.route_id
+                    where r.route_short_name = '4-6'
+                      and a.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                    group by a.ora
+                    order by a.ora
+                    ```
+            }
+            columnMapping {
+                label: ORA
+                value: KESES_PERC
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{ORA_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{MEDIAN_KESES_PERC_1}."
+            value {
+                min: 0
+            }
+        )
+
+    )
+
+    region napok-chart (
+        name: Napok közötti összehasonlítás
+        title: "&{TITLE_10}."
+        type: chart
+        layout {
+            sequence: 59
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_42}."
+        }
+        security {
+            escapeSpecialChars: false
+        }
+        chart {
+            type: line
+        }
+
+        series napok (
+            name: "&{PONTSZAM_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select r.route_short_name || case when d.nap < trunc(sysdate) then apex_lang.message('ELOZO_NAP_') end as vonal,
+                           d.score as pontszam
+                    from kfg_agg_route_day d
+                    join kfg_st_route r on r.route_id = d.route_id
+                    where d.nap >= trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) - 2
+                      and d.route_id in (select route_id from kfg_chosen_route)
+                    order by d.nap, d.score desc
+                    ```
+            }
+            columnMapping {
+                label: VONAL
+                value: PONTSZAM
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{VONAL_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{PONTSZAM_1}."
+            value {
+                min: 0
+                max: 100
+            }
+        )
+
+    )
+
+    region rangsor (
+        name: Megbízhatósági rangsor
+        title: "&{VONALAK_RANGSORA_MA_RELIABILITY_PONTSZAM_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with s as (
+                    select r.route_short_name as vonal,
+                           kfg_metrics.reliability_score(a.route_id, a.nap) as pontszam,
+                           sum(a.obs_count) as megfigyelesek,
+                           round(avg(a.median_dep_delay)/60, 1) as median_perc,
+                           round(avg(a.pct_dep_gt5), 1) as pct_gt5
+                    from kfg_agg_route_hour a
+                    join kfg_st_route r on r.route_id = a.route_id
+                    where a.nap = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                      and a.route_id in (select route_id from kfg_chosen_route)
+                    group by r.route_short_name, a.route_id, a.nap
+                )
+                select vonal as VONAL,
+                       pontszam as PONTSZAM,
+                       megfigyelesek as MEGFIGYELESEK,
+                       median_perc as MEDIAN_PERC,
+                       pct_gt5 as PCT_GT5
+                from s
+                order by pontszam desc
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            headerText: "&{PLUG_HEADER_1}!RAW."
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        download {
+            csvExportEnabled: true
+            linkText: "&{DOWNLOAD}."
+            filename: kesesfigyelo_export
+        }
+
+        column MEDIAN_PERC (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MEDIAN_KESES_PERC_1}."
+            }
+            layout {
+                sequence: 4
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGFIGYELESEK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELESEK_DB_1}."
+            }
+            layout {
+                sequence: 3
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column PCT_GT5 (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{5_PERC__1}."
+            }
+            layout {
+                sequence: 5
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column PONTSZAM (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{PONTSZAM_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region top3 (
+        name: Top 3 és bottom 3
+        title: "&{TITLE_7}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with ma as (
+                  select trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) as nap from dual
+                ),
+                r as (
+                  select r.route_short_name as vonal,
+                         round(avg(d.score), 1) as pontszam,
+                         round(avg(d.median_delay_s)/60, 1) as median_perc,
+                         sum(d.obs_count) as megfigyeles,
+                         row_number() over (order by avg(d.score) desc) as helyezes,
+                         count(*) over () as osszes
+                  from kfg_agg_route_day d
+                  join ma on trunc(d.nap) = ma.nap
+                  join kfg_st_route r on r.route_id = d.route_id
+                  group by r.route_short_name
+                    having avg(d.score) is not null
+                )
+                select case when helyezes <= 3 then 'Top ' || helyezes
+                            else 'Bottom ' || (osszes - helyezes + 1) end as CSOPORT,
+                       vonal as VONAL,
+                       pontszam as PONTSZAM,
+                       median_perc as MEDIAN_PERC,
+                       megfigyeles as MEGFIGYELES
+                from r
+                where helyezes <= 3 or helyezes > osszes - 3
+                order by pontszam desc nulls last
+                ```
+        }
+        layout {
+            sequence: 15
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_38}."
+        }
+        reportLayout {
+            numberOfRows: 6
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column CSOPORT (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{CSOPORT_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEDIAN_PERC (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MEDIAN_KESES_PERC_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column MEGFIGYELES (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELES_DB_1}."
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column PONTSZAM (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{PONTSZAM_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+    )
+
+)
+

@@ -1,0 +1,78 @@
+page 10 (
+    name: Language
+    alias: LANG
+    title: "&{KFG_LBL_LANGUAGE_SWITCH}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        authentication: public
+        pageAccessProtection: unrestricted
+    }
+
+    process set-language (
+        name: Set language
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                begin
+                  if :P10_LANG in ('hu', 'en') then
+                    apex_util.set_preference(
+                      p_preference => 'FSP_LANGUAGE_PREFERENCE',
+                      p_value      => :P10_LANG,
+                      p_user       => :APP_USER);
+                  end if;
+                  -- a derivalas munkamenet-INDITASKOR a felhasznaloi preferenciat
+                  -- olvassa (FLOW_PREFERENCE): csak azt allitjuk, es aztan a
+                  -- visszairanyitas UJ sessionnel (:0) tortenik - az uj session
+                  -- mar a preferencia szerinti nyelven indul (szintetikus
+                  -- teszttel bizonyitva); az item es set_session_lang nem eleg,
+                  -- mert a megszunt/meglevo session nem derival ujra
+                end;
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+    )
+
+    pageItem P10_LANG (
+        type: hidden
+        layout {
+            sequence: 10
+            region: @atiranyitas
+            slot: regionBody
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    pageItem P10_RETURN (
+        type: hidden
+        layout {
+            sequence: 20
+            region: @atiranyitas
+            slot: regionBody
+        }
+        sessionState {
+            storage: request
+        }
+    )
+
+    region atiranyitas (
+        name: Átirányítás
+        type: staticContent
+        source {
+            htmlCode: "&{KFG_LBL_LANGUAGE_SET}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+    )
+
+)

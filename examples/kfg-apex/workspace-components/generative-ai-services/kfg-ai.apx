@@ -1,0 +1,14 @@
+genAIService kfg-ai (
+    name: KFG AI (Groq)
+    provider: genericOpenaiApiCompatible
+    endpointUrl {
+        url: https://api.groq.com/openai/v1/chat/completions
+    }
+    authentication {
+        credentials: @kfg-groq-key
+    }
+    advanced {
+        modelName: openai/gpt-oss-120b
+        providerApi: chatCompletions
+    }
+)

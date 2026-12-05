@@ -1,0 +1,55 @@
+page 6 (
+    name: Naptár
+    alias: NAPTAR
+    title: "&{NAPI_PONTSZAMOK_NAPTARBAN_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region naptar (
+        name: Pontszám naptár
+        title: "&{VONALANKENTI_NAPI_PONTSZAM_KATTINTS_A_NAPRA_1}."
+        type: calendar
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select d.route_id || '-' || to_char(d.nap, 'yyyy-mm-dd') as id,
+                       d.nap as START_DATE,
+                       d.nap + 1 as END_DATE,
+                       r.route_short_name || ': ' || d.score || ' ' || apex_lang.message('KFG_LBL_POINT') as TITLE,
+                       case when d.score >= 90 then 'kfg-jol'
+                            when d.score >= 70 then 'kfg-kozepes'
+                            else 'kfg-rossz' end as css_class
+                from kfg_agg_route_day d
+                join kfg_st_route r on r.route_id = d.route_id
+                where d.route_id in (select route_id from kfg_chosen_route)
+                order by d.nap
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        settings {
+            displayColumn: TITLE
+            startDateColumn: START_DATE
+            endDateColumn: END_DATE
+        }
+    )
+
+)
+

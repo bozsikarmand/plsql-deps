@@ -1,0 +1,138 @@
+list navigation-menu (
+    name: Navigation Menu
+
+    entry attekinto (
+        label: "&{ATTEKINTO_1}."
+        icon {
+            imageIconCssClasses: fa-dashboard
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                page: 1
+            }
+        }
+    )
+
+    entry elemzes (
+        label: "&{ELEMZES_1}."
+        icon {
+            imageIconCssClasses: fa-chart-line
+        }
+        layout {
+            sequence: 30
+        }
+        link {
+            target: {
+                page: 4
+            }
+        }
+    )
+
+    entry funkciok (
+        label: "&{FUNKCIOK_1}."
+        icon {
+            imageIconCssClasses: fa-list-ul
+        }
+        layout {
+            sequence: 50
+        }
+        link {
+            target: {
+                page: 7
+            }
+        }
+    )
+
+    entry haromnap (
+        label: "&{3_NAP_EGYBEN_1}."
+        icon {
+            imageIconCssClasses: fa-calendar-check
+        }
+        layout {
+            sequence: 45
+        }
+        link {
+            target: {
+                page: 9
+            }
+        }
+    )
+
+    entry minoseg (
+        label: "&{ADATMINOSEG_1}."
+        icon {
+            imageIconCssClasses: fa-heartbeat
+        }
+        layout {
+            sequence: 40
+        }
+        link {
+            target: {
+                page: 3
+            }
+        }
+    )
+
+    entry naptar (
+        label: "&{NAPTAR_1}."
+        icon {
+            imageIconCssClasses: fa-calendar
+        }
+        layout {
+            sequence: 27
+        }
+        link {
+            target: {
+                page: 6
+            }
+        }
+    )
+
+    entry osszehasonlitas (
+        label: "&{OSSZEHASONLITAS_1}."
+        icon {
+            imageIconCssClasses: fa-balance-scale
+        }
+        layout {
+            sequence: 25
+        }
+        link {
+            target: {
+                page: 8
+            }
+        }
+    )
+
+    entry terkep (
+        label: "&{TERKEP_1}."
+        icon {
+            imageIconCssClasses: fa-map
+        }
+        layout {
+            sequence: 25
+        }
+        link {
+            target: {
+                page: 5
+            }
+        }
+    )
+
+    entry vonal (
+        label: "&{VONAL_RESZLETESEN_1}."
+        icon {
+            imageIconCssClasses: fa-bus
+        }
+        layout {
+            sequence: 20
+        }
+        link {
+            target: {
+                page: 2
+            }
+        }
+    )
+)

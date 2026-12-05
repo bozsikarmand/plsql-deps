@@ -1,0 +1,119 @@
+list navigation-bar (
+    name: Navigation Bar
+
+    entry app-user (
+        label: &APP_USER.
+        icon {
+            imageIconCssClasses: fa-user
+        }
+        layout {
+            sequence: 10
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+        userDefinedAttributes {
+            2: has-username
+        }
+    )
+
+    entry push-ertesites (
+        label: "&{PUSHERTESITES_BEKAPCSOLASA_1}."
+        icon {
+            imageIconCssClasses: fa-bell
+        }
+        layout {
+            sequence: 5
+        }
+        link {
+            target: {
+                type: url
+                url: https://ntfy.sh/kesesfigyelo-armands
+            }
+        }
+    )
+
+entry nyelv (
+        label: "&{KFG_LBL_LANGUAGE}."
+        icon {
+            imageIconCssClasses: fa-language
+        }
+        layout {
+            sequence: 6
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+    )
+
+    entry nyelv-hu (
+        label: 🇭🇺 Magyar
+        layout {
+            sequence: 10
+            parentEntry: @nyelv
+        }
+        link {
+            target: {
+                type: url
+                url: f?p=&APP_ID.:10:&APP_SESSION.::::P10_LANG,P10_RETURN:hu,&APP_PAGE_ID.
+            }
+        }
+    )
+
+    entry nyelv-en (
+        label: 🇬🇧 English
+        layout {
+            sequence: 20
+            parentEntry: @nyelv
+        }
+        link {
+            target: {
+                type: url
+                url: f?p=&APP_ID.:10:&APP_SESSION.::::P10_LANG,P10_RETURN:en,&APP_PAGE_ID.
+            }
+        }
+    )
+
+    entry sign-out (
+        label: "&{KIJELENTKEZES_1}."
+        icon {
+            imageIconCssClasses: fa-sign-out
+        }
+        layout {
+            sequence: 30
+            parentEntry: @app-user
+        }
+        link {
+            target: {
+                type: url
+                url: &LOGOUT_URL.
+            }
+        }
+        serverSideCondition {
+            type: userIsAuthenticated
+        }
+    )
+
+    entry tema-valaszto (
+        label: "&{SOTET_TEMA_1}."
+        icon {
+            imageIconCssClasses: fa-adjust
+        }
+        layout {
+            sequence: 7
+        }
+        link {
+            target: {
+                type: url
+                url: #
+            }
+        }
+    )
+
+)

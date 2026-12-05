@@ -17,7 +17,7 @@ The examples in [`examples/`](examples/) come from the schema of [kesesfigyelo-a
 What is affected if the stops table `KFG_ST_STOP` changes:
 
 ```text
-$ plsql-deps impact KFG_ST_STOP --snapshot examples/kfg-snapshot.json --apex ../kesesfigyelo-apex/apex
+$ plsql-deps impact KFG_ST_STOP --snapshot examples/kfg-snapshot.json --apex examples/kfg-apex
 Changing KFG_ST_STOP affects 13 units:
 
 Database objects:
@@ -74,6 +74,14 @@ flowchart LR
     classDef job fill:#e7f6f7,stroke:#0f5f66,color:#111
 ```
 
+All example commands run from a fresh clone without a database: [`examples/kfg-snapshot.json`](examples/kfg-snapshot.json) is the dictionary snapshot and [`examples/kfg-apex/`](examples/kfg-apex/) is a copy of the application's `.apx` export (pages and shared components; translated text messages and binary files left out), taken from kesesfigyelo-apex commit `f06c7a7`.
+
+```bash
+uv sync
+uv run plsql-deps impact KFG_ST_STOP --snapshot examples/kfg-snapshot.json --apex examples/kfg-apex
+uv run plsql-deps graph --snapshot examples/kfg-snapshot.json --apex examples/kfg-apex --format html -o report.html
+```
+
 Generated files: [full graph (Mermaid)](examples/kfg-graph.mmd), [DOT](examples/kfg-graph.dot), [JSON](examples/kfg-graph.json), [HTML report](examples/kfg-graph.html), [unused candidates](examples/unused.txt), [snapshot](examples/kfg-snapshot.json).
 
 ## How it works
@@ -105,7 +113,7 @@ create user plsql_deps identified by "..." ;
 grant create session, select_catalog_role to plsql_deps;
 ```
 
-Connection settings come from `PLSQL_DEPS_USER`, `PLSQL_DEPS_PASSWORD` and `PLSQL_DEPS_DSN` (for example `localhost:1521/FREEPDB1`), or from `~/.config/plsql-deps/.env`. Without access to the `DBA_*` views it falls back to `ALL_*`.
+Connection settings come from `PLSQL_DEPS_USER`, `PLSQL_DEPS_PASSWORD` and `PLSQL_DEPS_DSN` (for example `localhost:1521/FREEPDB1`), or from a `.env` file in the current directory or `~/.config/plsql-deps/.env` (template: [`.env.example`](.env.example)). Environment variables take precedence. Without access to the `DBA_*` views it falls back to `ALL_*`.
 
 **2. PL/Scope data** (for subprogram-level results), compiled once by the schema owner:
 
@@ -143,7 +151,7 @@ uv run pytest -m integration   # against a live Oracle Free container with the d
 uv run ruff check . && uv run mypy
 ```
 
-The local demo database is the Oracle AI Database 26ai Free container image (release 23.26) with the kesesfigyelo-apex schema installed.
+The local demo database is the Oracle AI Database 26ai Free container image (release 23.26) with the kesesfigyelo-apex schema installed. kesesfigyelo-apex ships a Docker Compose setup for this (`./run.sh up && ./run.sh install`, database on `localhost:1531/FREEPDB1`); create the read-only account from step 1 there, recompile the KFG schema with PL/Scope (step 2), fill in `.env` and run `uv run pytest -m integration`.
 
 ## About
 

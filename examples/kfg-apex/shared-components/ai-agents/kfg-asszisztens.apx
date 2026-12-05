@@ -1,0 +1,112 @@
+aiAgent kfg-asszisztens (
+    name: Késésfigyelő asszisztens
+    genAI {
+        service: @kfg-ai
+        systemPrompt: "&{SYSTEM_PROMPT}."
+        welcomeMessage: "&{WELCOME_MESSAGE_1}."
+    }
+
+    tool hianyzo-jaratok (
+        name: hianyzo_jaratok
+        type: retrieveData
+        executionPoint: augmentSystemPrompt
+        settings {
+            sqlQuery:
+                ```sql
+                with ma as (
+                  select trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) as nap from dual
+                )
+                select json_arrayagg(
+                         json_object('vonal' value r.route_short_name,
+                                     'tervezett' value sum(m.scheduled_trips),
+                                     'lathato' value sum(m.observed_trips),
+                                     'hianyzo' value sum(m.missing_trips))
+                         order by sum(m.missing_trips) desc)
+                from kfg_agg_missing m
+                join ma on m.nap = ma.nap
+                join kfg_st_route r on r.route_id = m.route_id
+                group by r.route_short_name
+                ```
+        }
+    )
+
+    tool idojaras-hatas (
+        name: idojaras_hatas
+        type: retrieveData
+        executionPoint: augmentSystemPrompt
+        settings {
+            sqlQuery:
+                ```sql
+                with ma as (
+                  select trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) as nap from dual
+                )
+                select json_arrayagg(
+                         json_object('ora' value w.ora,
+                                     'csapadek_mm' value w.precip_mm,
+                                     'homerséklet_c' value w.temp_c,
+                                     'atlagos_gt5_pct' value round(avg(a.pct_dep_gt5), 1),
+                                     'megfigyeles' value sum(a.obs_count))
+                         order by w.ora)
+                from kfg_weather_hour w
+                join ma on w.nap = ma.nap
+                join kfg_agg_route_hour a on a.nap = w.nap and a.ora = w.ora
+                group by w.ora, w.precip_mm, w.temp_c
+                ```
+        }
+    )
+
+    tool keses-adatok (
+        name: keses_adatok
+        type: retrieveData
+        executionPoint: augmentSystemPrompt
+        settings {
+            sqlQuery:
+                ```sql
+                with s as (
+                    select r2.route_short_name as v,
+                           to_char(a.nap, 'yyyy-mm-dd') as nap,
+                           round(avg(a.median_dep_delay)/60, 1) as m,
+                           round(avg(a.pct_dep_gt5), 1) as g,
+                           sum(a.obs_count) as o,
+                           round(100 - least(avg(a.avg_dep_delay), 600) / 600 * 50
+                                 - avg(a.pct_dep_gt5) / 100 * 50, 1) as r
+                    from kfg_agg_route_hour a
+                    join kfg_st_route r2 on r2.route_id = a.route_id
+                    where a.nap >= trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) - 2
+                    group by r2.route_short_name, a.route_id, a.nap
+                )
+                select json_arrayagg(
+                         json_object('v' value v, 'nap' value nap, 'm' value m,
+                                     'g' value g, 'o' value o, 'r' value r)
+                         order by nap, r desc nulls last)
+                from s
+                ```
+        }
+    )
+
+    tool kovetesi-adatok (
+        name: kovetesi_adatok
+        type: retrieveData
+        executionPoint: augmentSystemPrompt
+        settings {
+            sqlQuery:
+                ```sql
+                with ma as (
+                  select trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) as nap from dual
+                )
+                select json_arrayagg(
+                         json_object('vonal' value r.route_short_name,
+                                     'max_cv' value round(max(h.cv), 3),
+                                     'atlagos_plusz_varakozas_perc' value round(avg(h.extra_wait_s)/60, 2),
+                                     'esemenyek' value sum(h.events_count))
+                         order by max(h.cv) desc)
+                from kfg_agg_headway h
+                join ma on h.nap = ma.nap
+                join kfg_st_route r on r.route_id = h.route_id
+                group by r.route_short_name
+                ```
+        }
+    )
+
+)
+

@@ -1,0 +1,7 @@
+appItem FSP_LANGUAGE_PREFERENCE (
+    name: FSP_LANGUAGE_PREFERENCE
+    scope: app
+    sessionStateDataType: varchar
+    sessionStateProtection: unrestricted
+    escapeSpecialChars: false
+)

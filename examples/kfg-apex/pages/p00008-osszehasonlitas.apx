@@ -1,0 +1,431 @@
+page 8 (
+    name: Összehasonlítás
+    alias: OSSZEHASONLITAS
+    title: "&{VONALAK_OSSZEHASONLITASA_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region headway-osszehasonlitas (
+        name: Követési szabálytalanság összevetés
+        title: "&{TITLE_12}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with ma as (
+                  select trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) as nap from dual
+                ),
+                h as (
+                  select h.route_id,
+                         round(avg(h.extra_wait_s)/60, 2) as plusz_perc,
+                         round(max(h.cv), 3) as max_cv,
+                         sum(h.events_count) as esemenyek
+                  from kfg_agg_headway h join ma on trunc(h.nap) = ma.nap
+                  group by h.route_id
+                )
+                select r.route_short_name as VONAL,
+                       h.plusz_perc as TOBBLETVARAKOZAS_PERC,
+                       h.max_cv as MAX_CV,
+                       h.esemenyek as ESEMENYEK
+                from h
+                join kfg_st_route r on r.route_id = h.route_id
+                where h.route_id in (:P8_VONAL_A, :P8_VONAL_B)
+                order by h.max_cv desc
+                ```
+            pageItemsToSubmit: [
+                P8_VONAL_A
+                P8_VONAL_B
+            ]
+        }
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_44}."
+        }
+        reportLayout {
+            numberOfRows: 5
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column ESEMENYEK (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{ESEMENYEK_DB_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column MAX_CV (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{MAX_CV_TORLODAS_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column TOBBLETVARAKOZAS_PERC (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{TOBBLETVARAKOZAS_PERCUTAS_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region ora-chart (
+        name: Óránkénti késés összevetés
+        title: "&{INDULASI_KESES_ORANKENT_MA_PERC_MEDIAN_A_VS_B_1}."
+        type: chart
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        chart {
+            type: line
+        }
+
+        series vonal_a (
+            name: "&{A_VONAL_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora, round(avg(a.median_dep_delay)/60, 1) as keses
+                    from kfg_agg_route_hour a
+                    where trunc(a.nap) = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                      and a.route_id = :P8_VONAL_A
+                    group by a.ora
+                    order by a.ora
+                    ```
+                pageItemsToSubmit: [
+                    P8_VONAL_A
+                    P8_VONAL_B
+                ]
+            }
+            columnMapping {
+                label: ORA
+                value: KESES
+            }
+        )
+
+        series vonal_b (
+            name: "&{B_VONAL_1}."
+            execution {
+                sequence: 20
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora, round(avg(a.median_dep_delay)/60, 1) as keses
+                    from kfg_agg_route_hour a
+                    where trunc(a.nap) = trunc(cast(systimestamp at time zone 'Europe/Budapest' as date))
+                      and a.route_id = :P8_VONAL_B
+                    group by a.ora
+                    order by a.ora
+                    ```
+                pageItemsToSubmit: [
+                    P8_VONAL_A
+                    P8_VONAL_B
+                ]
+            }
+            columnMapping {
+                label: ORA
+                value: KESES
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{ORA_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{MEDIAN_KESES_PERC_1}."
+        )
+
+    )
+
+    region osszehasonlitas-tablazat (
+        name: Napi összevetés
+        title: "&{MAI_NAPI_MUTATOK_A_VS_B_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                with ma as (
+                  select trunc(cast(systimestamp at time zone 'Europe/Budapest' as date)) as nap from dual
+                ),
+                a as (select * from kfg_agg_route_day d join ma on trunc(d.nap) = ma.nap where d.route_id = :P8_VONAL_A),
+                b as (select * from kfg_agg_route_day d join ma on trunc(d.nap) = ma.nap where d.route_id = :P8_VONAL_B),
+                am as (select coalesce(sum(missing_trips),0) as h from kfg_agg_missing m join ma on trunc(m.nap)=ma.nap where m.route_id = :P8_VONAL_A),
+                bm as (select coalesce(sum(missing_trips),0) as h from kfg_agg_missing m join ma on trunc(m.nap)=ma.nap where m.route_id = :P8_VONAL_B)
+                select 1 as sorszam, apex_lang.message('ATLAGOS_MEDIAN_KESES_PERC_') as metrika,
+                       to_char((select round(avg(median_delay_s)/60,1) from a)) as a_ertek,
+                       to_char((select round(avg(median_delay_s)/60,1) from b)) as b_ertek from dual
+                union all
+                select 2, apex_lang.message('P90_KESES_PERC_'),
+                       to_char((select round(avg(p90_delay_s)/60,1) from a)),
+                       to_char((select round(avg(p90_delay_s)/60,1) from b)) from dual
+                union all
+                select 3, apex_lang.message('S5_PERC_KESES_ARANYA_'),
+                       to_char((select round(avg(pct_gt5),1) from a)),
+                       to_char((select round(avg(pct_gt5),1) from b)) from dual
+                union all
+                select 4, apex_lang.message('MEGBIZHATOSAGI_PONTSZAM_'),
+                       to_char((select round(avg(score),1) from a)),
+                       to_char((select round(avg(score),1) from b)) from dual
+                union all
+                select 5, apex_lang.message('HIANYZO_JARATOK_DB_'),
+                       to_char((select h from am)),
+                       to_char((select h from bm)) from dual
+                union all
+                select 6, apex_lang.message('MEGFIGYELESEK_DB_'),
+                       to_char((select sum(obs_count) from a)),
+                       to_char((select sum(obs_count) from b)) from dual
+                order by 1
+                ```
+            pageItemsToSubmit: [
+                P8_VONAL_A
+                P8_VONAL_B
+            ]
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_43}."
+        }
+        reportLayout {
+            numberOfRows: 10
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column A_ERTEK (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{A_VONAL_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column B_ERTEK (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{B_VONAL_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column METRIKA (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{MUTATO_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region szuro (
+        name: Szűrő
+        title: "&{VALASSZ_KET_VONALAT_AZ_OSSZEVETESHEZ_1}."
+        type: staticContent
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P8_VONAL_A (
+        type: selectList
+        label {
+            label: "&{A_VONAL_1}."
+            alignment: right
+        }
+        lov {
+            type: sharedComponent
+            lov: @vonalak
+        }
+        layout {
+            sequence: 10
+            region: @szuro
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue: select route_id from kfg_chosen_route where route_short_name = '4-6'
+        }
+    )
+
+    pageItem P8_VONAL_B (
+        type: selectList
+        label {
+            label: "&{B_VONAL_1}."
+            alignment: right
+        }
+        lov {
+            type: sharedComponent
+            lov: @vonalak
+        }
+        layout {
+            sequence: 20
+            region: @szuro
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+        }
+        advanced {
+            warnOnUnsavedChanges: ignore
+        }
+        default {
+            type: sqlQuerySingleValue
+            sqlQuerySingleValue: select route_id from kfg_chosen_route where route_short_name = '1'
+        }
+    )
+
+    dynamicAction vonal-valtas (
+        name: Vonalváltás - frissítés
+        execution {
+            sequence: 10
+        }
+        when {
+            selectionType: items
+            items: [
+                P8_VONAL_A
+                P8_VONAL_B
+            ]
+        }
+
+        action frissit-headway (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @headway-osszehasonlitas
+            }
+            execution {
+                sequence: 30
+                fireOnInit: false
+            }
+        )
+
+        action frissit-mind (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @ora-chart
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action frissit-tablazat (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @osszehasonlitas-tablazat
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)
+

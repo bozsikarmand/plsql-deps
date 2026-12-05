@@ -1,0 +1,62 @@
+app KESFIG (
+    name: Késésfigyelő
+    logo {
+        type: imageAndText
+        imageUrl: #APP_FILES#icons/app-icon-32.png
+        text: "&{KFG_APP_NAME}."
+    }
+    navigation {
+        homeUrl: {
+            page: 1
+        }
+        loginUrl: {
+            page: LOGIN
+        }
+    }
+    navigationMenu {
+        listTemplate: @/side-navigation-menu
+        templateOptions: [
+            #DEFAULT#
+            js-defaultCollapsed
+            js-navCollapsed--hidden
+            t-TreeNav--styleA
+        ]
+        list: @navigation-menu
+    }
+    navigationBar {
+        list: @navigation-bar
+        listTemplate: @/navigation-bar
+        templateOptions: #DEFAULT#
+    }
+    userInterface {
+        currentTheme: @universal-theme
+        globalPage: 0
+        addBuiltWithApexToFooter: false
+    }
+    appFormatMasks {
+        date: DS
+        timestamp: DS
+        timestampTimeZone: DS
+    }
+    javaScript {
+        fileUrls: #APP_FILES#js/kfg-theme.js?v=#APP_VERSION#
+    }
+    authentication {
+        scheme: @kfg-nyilvanos
+    }
+    sessionStateProtection {
+        checksumSalt: 7A1C04E2B8F34D659C0E1F2A3B4C5D6E7F8091A2B3C4D5E6F708192A3B4C5D6E
+    }
+    globalization {
+        primaryLanguage: hu
+        translationMethod: textMessages
+        languageDerivedFrom: appPreference
+    }
+    progressiveWebApp {
+        installable: true
+        themeColor: #0f766e
+        appShortName: Késésfigyelő
+        manifestIconUrl: #APP_FILES#icons/app-icon-192.png
+    }
+)
+

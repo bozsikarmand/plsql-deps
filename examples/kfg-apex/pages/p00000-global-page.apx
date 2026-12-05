@@ -1,0 +1,57 @@
+page 0 (
+    name: Global Page
+
+
+    region ai-fab (
+        name: AI asszisztens gomb
+        title: "&{AI_ASSZISZTENS_GOMB_1}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_8}!RAW."
+        }
+        layout {
+            sequence: 70
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes
+            templateOptions: [
+                #DEFAULT#
+                t-Region--noPadding
+                t-Region--noUI
+            ]
+        }
+    )
+
+
+    dynamicAction ai-fab-klikk (
+        name: AI asszisztens megnyitása
+        execution {
+            sequence: 40
+        }
+        when {
+            event: click
+            selectionType: jQuerySelector
+            jquerySelector: .kfg-ai-fab
+        }
+
+        action ai-megnyit (
+            action: showAiAssistant
+            genAI {
+                agent: @kfg-asszisztens
+            }
+            appearance {
+                title: "&{KESESFIGYELO_AI_ASSZISZTENS_1}."
+            }
+            quickActions {
+                message1: "&{MELYIK_VONAL_A_LEGPONTOSABB_MA_1}."
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+)

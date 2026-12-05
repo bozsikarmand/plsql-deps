@@ -1,0 +1,512 @@
+page 9 (
+    name: Három nap egyben
+    alias: HAROMNAP
+    title: "&{A_TELJES_GYUJTESI_IDOSZAK_EGYBEN_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region bevezeto (
+        name: Három nap bevezető
+        title: "&{HAROM_NAP_BEVEZETO_1}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_13}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region forecast (
+        name: 3 napos forecast pontosság
+        title: "&{TITLE_13}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.route_short_name as VONAL,
+                       count(distinct trunc(f.nap)) as NAPOK,
+                       round(avg(f.med_abs_err_s), 1) as MEDIAN_HIBA_MP,
+                       round(avg(f.within_1min_pct), 1) as PERCEN_BELUL_PCT,
+                       sum(f.obs_count) as MEGFIGYELES
+                from kfg_agg_forecast f
+                join kfg_st_route r on r.route_id = f.route_id
+                group by r.route_short_name
+                order by median_hiba_mp
+                ```
+        }
+        layout {
+            sequence: 60
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_49}."
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column MEDIAN_HIBA_MP (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{MEDIAN_HIBA_MP_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column MEGFIGYELES (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELES_DB_1}."
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column NAPOK (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{NAPOK_DB_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+        column PERCEN_BELUL_PCT (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{1_PERCEN_BELUL__1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region headway (
+        name: 3 napos headway
+        title: "&{KOVETESI_SZABALYTALANSAG_A_TELJES_IDOSZAK_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.route_short_name as VONAL,
+                       count(distinct trunc(h.nap)) as NAPOK,
+                       round(avg(h.extra_wait_s)/60, 2) as TOBBLET_PERC,
+                       round(max(h.cv), 3) as MAX_CV,
+                       sum(h.events_count) as ESEMENYEK
+                from kfg_agg_headway h
+                join kfg_st_route r on r.route_id = h.route_id
+                group by r.route_short_name
+                order by max_cv desc
+                ```
+        }
+        layout {
+            sequence: 50
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_48}."
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column ESEMENYEK (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{ESEMENYEK_DB_1}."
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column MAX_CV (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MAX_CV_TORLODAS_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column NAPOK (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{NAPOK_DB_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+        column TOBBLET_PERC (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{TOBBLETVARAKOZAS_PERCUTAS_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+    region hianyzo (
+        name: 3 napos hiányzó járatok
+        title: "&{HIANYZO_JARATOK_NAPOK_SZERINT_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select to_char(trunc(m.nap), 'yyyy-mm-dd') as NAP,
+                       r.route_short_name as VONAL,
+                       sum(m.scheduled_trips) as TERVEZETT,
+                       sum(m.observed_trips) as LATHATO,
+                       sum(m.missing_trips) as HIANYZO
+                from kfg_agg_missing m
+                join kfg_st_route r on r.route_id = m.route_id
+                group by trunc(m.nap), r.route_short_name
+                order by nap desc, hianyzo desc
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_46}."
+        }
+        reportLayout {
+            numberOfRows: 60
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column HIANYZO (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{HIANYZO_1}."
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column LATHATO (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{LATOTT_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column NAP (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{NAP_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column TERVEZETT (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{TERVEZETT_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+    )
+
+    region orai (
+        name: 3 napos napszaki alakulás
+        title: "&{PONTOSSAG_A_NAP_FOLYAMAN_ATLAG_A_TELJES_IDOSZAKON_1}."
+        type: chart
+        layout {
+            sequence: 40
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_47}."
+        }
+        chart {
+            type: line
+        }
+
+        series orai_atlag (
+            name: "&{MEDIAN_KESES_PERC_1}."
+            execution {
+                sequence: 10
+            }
+            source {
+                type: sqlQuery
+                sqlQuery:
+                    ```sql
+                    select a.ora as ora, round(avg(a.median_dep_delay)/60, 1) as keses
+                    from kfg_agg_route_hour a
+                    where a.route_id in (select route_id from kfg_chosen_route)
+                    group by a.ora
+                    order by a.ora
+                    ```
+            }
+            columnMapping {
+                label: ORA
+                value: KESES
+            }
+        )
+
+        axis x (
+            name: x
+            title: "&{ORA_1}."
+        )
+
+        axis y (
+            name: y
+            title: "&{MEDIAN_KESES_PERC_1}."
+        )
+
+    )
+
+    region rangsor (
+        name: 3 napos rangsor
+        title: "&{VONALANKENTI_RANGSOR_A_TELJES_IDOSZAK_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select r.route_short_name as VONAL,
+                       count(distinct trunc(d.nap)) as NAPOK,
+                       round(avg(d.median_delay_s)/60, 1) as MEDIAN_PERC,
+                       round(avg(d.p90_delay_s)/60, 1) as P90_PERC,
+                       round(avg(d.pct_gt5), 1) as PCT_GT5,
+                       round(avg(d.score), 1) as PONTSZAM,
+                       sum(d.obs_count) as MEGFIGYELES
+                from kfg_agg_route_day d
+                join kfg_st_route r on r.route_id = d.route_id
+                where d.route_id in (select route_id from kfg_chosen_route)
+                group by r.route_short_name
+                order by pontszam desc
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_45}."
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column MEDIAN_PERC (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{MEDIAN_KESES_PERC_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column MEGFIGYELES (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: "&{MEGFIGYELES_DB_1}."
+            }
+            layout {
+                sequence: 7
+            }
+        )
+
+        column NAPOK (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{NAPOK_DB_1}."
+            }
+            layout {
+                sequence: 2
+            }
+        )
+
+        column P90_PERC (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{P90_KESES_PERC_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column PCT_GT5 (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: "&{5_PERC__1}."
+            }
+            layout {
+                sequence: 5
+            }
+        )
+
+        column PONTSZAM (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: "&{PONTSZAM_1}."
+            }
+            layout {
+                sequence: 6
+            }
+        )
+
+        column VONAL (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            heading {
+                heading: "&{VONAL_1}."
+            }
+            layout {
+                sequence: 1
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+    )
+
+)
+

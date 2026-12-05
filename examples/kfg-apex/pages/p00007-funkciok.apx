@@ -1,0 +1,285 @@
+page 7 (
+    name: Funkciók
+    alias: FUNKCIOK
+    title: "&{FUNKCIOK_ES_KESZULTSEG_1}."
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    security {
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region alapok (
+        name: Alapvető funkciók
+        title: "&{ALAPFUNKCIOK_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select rownum as sorszam, x.funkcio, x.statusz, x.megjegyzes
+                from (
+                  select apex_lang.message('PERCENKENTI_GTFS_RT_GYUJTO_TRIPUPDATES_VEHIC_') as funkcio,
+                         apex_lang.message('KESZ_') as statusz, apex_lang.message('DEDUPLIKALVA_HIBATURO_EGY_KIESES_NEM_ALLITJA_') as megjegyzes from dual
+                  union all
+                  select apex_lang.message('STATIKUS_MENETREND_GTFS_ZIP_NAPI_FRISSITESSE_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('A_MENETREND_VALTOZASAIT_KOVETI_A_TRIP_LEKEPE_') from dual
+                  union all
+                  select apex_lang.message('ADATMINOSEG_NEZET_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('ORANKENTI_SIKERES_LEKERDEZESEK_LATOTT_JARMUV_') from dual
+                  union all
+                  select apex_lang.message('MEGBIZHATOSAGI_MUTATOK_MODSZERTANI_INDOKLASS_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('MEDIAN_P90_5_PERC_ARANY_A_HANY_PERC_KESES_NE_') from dual
+                  union all
+                  select apex_lang.message('ELEMZESEK_ADATOKKAL_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('RANGSOR_NAPSZAKI_ALAKULAS_KESESHALMOZODAS_KO_') from dual
+                  union all
+                  select apex_lang.message('SAJAT_KERDES_MENNYIRE_PONTOS_A_FUTAR_KESESBE_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('BECSULT_VS_TENYLEGES_INDULAS_OSSZEPAROSITVA__') from dual
+                  union all
+                  select apex_lang.message('LAIKUSBARAT_WEBES_FELULET_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('MINDEN_GRAFIKONHOZ_EGY_MONDATOS_MAGYARAZAT_B_') from dual
+                  union all
+                  select apex_lang.message('S3_NAP_FELUGYELET_NELKULI_MEGSZAKITAS_NELKUL_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('MS_PONTOS_FOLYAMATOSSAGI_SZAMLALO_ES_LYUK_KI_') from dual
+                  union all
+                  select apex_lang.message('UJRAFUTTATHATOSAG_ES_REPRODUKALHATOSAG_'), apex_lang.message('KESZ_'),
+                         apex_lang.message('NYERS_FELDOLGOZOTT_SZETVALASZTAS_64_AUTOMATI_') from dual
+                ) x
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_25}."
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column FUNKCIO (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{FUNKCIO_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column MEGJEGYZES (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MEGJEGYZES_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+        column STATUSZ (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{STATUSZ_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+    )
+
+    region bevezeto (
+        name: Funkciók bevezető
+        title: "&{FUNKCIOK_BEVEZETO_1}."
+        type: staticContent
+        source {
+            htmlCode: "&{PLUG_SOURCE_12}!RAW."
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region extrak (
+        name: Extrák
+        title: "&{EXTRAK_ES_BOVITESEK_KESZULTSEGGEL_1}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select rownum as sorszam, x.extra, x.keszultseg, x.megjegyzes
+                from (
+                  select apex_lang.message('ELO_TERKEP_JARMUVEK_HELYZETE_MEGALLONKENTI_K_') as extra,
+                         apex_lang.message('KESZ_100_') as keszultseg, apex_lang.message('MAPLIBRE_ALAPU_RETEGEKKEL_KAPCSOLHATO_') as megjegyzes from dual
+                  union all
+                  select 'AI-asszisztens magyarul (Select AI)', apex_lang.message('KESZ_100_'),
+                         apex_lang.message('GROQ_LLM_4_SAJAT_ADATESZKOZZEL_NAPI_KESES_KO_') from dual
+                  union all
+                  select apex_lang.message('VONAL_OSSZEHASONLITO_OLDAL_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('KET_TETSZOLEGES_VONAL_ORANKENTI_KESES_GRAFIK_') from dual
+                  union all
+                  select apex_lang.message('NAPI_AUTOMATIKUS_OSSZEFOGLALO_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('REGGELENTE_KESZUL_A_TEGNAPI_NAP_ELEMZESE_KEZ_') from dual
+                  union all
+                  select apex_lang.message('VILAGOS_SOTET_TEMA_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('A_VALTO_LATOGATONKENT_MUKODIK_ES_MEGMARAD_A__') from dual
+                  union all
+                  select apex_lang.message('RIASZTASOK_PUSH_ERTESITESSEL_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('SZOKATLANUL_ROSSZ_TELJESITMENY_ESZLELESE_AZO_') from dual
+                  union all
+                  select apex_lang.message('FOLYAMATOSSAGI_BIZONYITEK_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('A_MEGSZAKITAS_NELKULI_ROGZITES_IDEJE_EZREDMA_') from dual
+                  union all
+                  select apex_lang.message('KULSO_API_K_EGESZSEGUGYI_KIJELZOJE_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('GROQ_NTFY_OPEN_METEO_15_PERCENKENTI_PROBAKKA_') from dual
+                  union all
+                  select apex_lang.message('IDOJARAS_ES_ZAVAR_KORRELACIO_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('CSAPADEK_VS_KESES_BKK_ALERTS_VS_KESES_AZ_ELE_') from dual
+                  union all
+                  select apex_lang.message('KOVETKEZO_ORA_PONTSZAM_ELOREJELZESE_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('SULYOZOTT_NAPI_ATLAG_MODELL_KFG_PRED_NEXT_') from dual
+                  union all
+                  select apex_lang.message('PWA_TELEPITHETO_ALKALMAZAS_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('ONALLO_ABLAK_SAJAT_IKON_TELEFONRA_IS_INSTALL_') from dual
+                  union all
+                  select apex_lang.message('NAPTAR_NEZET_VONALANKENTI_NAPI_PONTSZAMMAL_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('SZINKODOLT_NAPOK_KATTINTASRA_RESZLETEK_') from dual
+                  union all
+                  select apex_lang.message('CSV_EXPORT_MINDEN_TABLAZATHOZ_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('RIASZTASOK_MEGALLOK_RANGSOR_HIANYZO_JARATOK__') from dual
+                  union all
+                  select apex_lang.message('PROMOVIDEO_AI_B_ROLL_LAL_ES_MAGYAR_NARRACIOV_'), apex_lang.message('KESZ_100_'),
+                         apex_lang.message('REPRODUKALHATO_PIPELINE_A_REPOBAN_REPLICATE__') from dual
+                  union all
+                  select apex_lang.message('NATIV_WEB_PUSH_VAPID_'), '○ ' || apex_lang.message('KFG_LBL_PLANNED'),
+                         apex_lang.message('AZ_NTFY_S_KULCSNELKULI_PUSH_EDDIG_IS_MUKODIK_') from dual
+                  union all
+                  select apex_lang.message('OCI_E_MAIL_ERTESITES_'), '○ ' || apex_lang.message('KFG_LBL_PLANNED'),
+                         apex_lang.message('ALWAYS_FREE_KERETBEN_TERVEZETT_BOVITES_AZ_NT_') from dual
+                ) x
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 30
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+        headerAndFooter {
+            footerText: "&{PLUG_FOOTER_26}."
+        }
+        reportLayout {
+            numberOfRows: 20
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: #DEFAULT#
+        }
+
+        column EXTRA (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: "&{EXTRAK_1}."
+            }
+            layout {
+                sequence: 2
+            }
+            accessibility {
+                valueIdentifiesRow: true
+            }
+        )
+
+        column KESZULTSEG (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: "&{KESZULTSEG_1}."
+            }
+            layout {
+                sequence: 3
+            }
+        )
+
+        column MEGJEGYZES (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: "&{MEGJEGYZES_1}."
+            }
+            layout {
+                sequence: 4
+            }
+        )
+
+    region bovitesek-1-0-ota (
+        name: Az 1.0-s kiadás óta készült bővítések
+        title: "&{KFG_POST_TITLE}."
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                select rownum as sorszam, x.funkcio, x.statusz, x.megjegyzes
+                from (
+                  select apex_lang.message('KFG_POST_FEAT1') as funkcio,
+                         apex_lang.message('KESZ_') as statusz, apex_lang.message('KFG_POST_FEAT1_NOTE') as megjegyzes from dual
+                  union all
+                  select apex_lang.message('KFG_POST_FEAT2'), apex_lang.message('KESZ_'),
+                         apex_lang.message('KFG_POST_FEAT2_NOTE') from dual
+                  union all
+                  select apex_lang.message('KFG_POST_FEAT3'), apex_lang.message('KESZ_'),
+                         apex_lang.message('KFG_POST_FEAT3_NOTE') from dual
+                  union all
+                  select apex_lang.message('KFG_POST_FEAT4'), apex_lang.message('KESZ_'),
+                         apex_lang.message('KFG_POST_FEAT4_NOTE') from dual
+                ) x
+                order by 1
+                ```
+        }
+        layout {
+            sequence: 45
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+)
+)
