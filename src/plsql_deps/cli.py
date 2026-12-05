@@ -6,9 +6,9 @@
     plsql-deps unused   --snapshot kfg.json --apex ./apex
 
 Without --snapshot the commands read the database directly. Connection settings
-come from PLSQL_DEPS_USER, PLSQL_DEPS_PASSWORD and PLSQL_DEPS_DSN, or from
-~/.config/plsql-deps/.env. The account only needs read access to the
-dictionary (SELECT_CATALOG_ROLE); it never writes.
+come from PLSQL_DEPS_USER, PLSQL_DEPS_PASSWORD and PLSQL_DEPS_DSN, or from a
+.env file in the current directory or ~/.config/plsql-deps/.env. The account
+only needs read access to the dictionary (SELECT_CATALOG_ROLE); it never writes.
 """
 
 from __future__ import annotations
@@ -26,10 +26,16 @@ ENV_FILE = Path.home() / ".config" / "plsql-deps" / ".env"
 
 
 def _load_env() -> None:
-    if ENV_FILE.exists():
-        for line in ENV_FILE.read_text().splitlines():
+    """Fill missing settings from ./.env, then ~/.config/plsql-deps/.env.
+
+    Variables already set in the environment always win.
+    """
+    for env_file in (Path.cwd() / ".env", ENV_FILE):
+        if not env_file.is_file():
+            continue
+        for line in env_file.read_text().splitlines():
             key, sep, value = line.partition("=")
-            if sep and key.strip() and not key.startswith("#"):
+            if sep and key.strip() and not key.lstrip().startswith("#"):
                 os.environ.setdefault(key.strip(), value.strip())
 
 
@@ -41,7 +47,7 @@ def _connect() -> object:
         k for k in ("PLSQL_DEPS_USER", "PLSQL_DEPS_PASSWORD", "PLSQL_DEPS_DSN") if not os.environ.get(k)
     ]
     if missing:
-        sys.exit(f"Missing connection settings: {', '.join(missing)} (environment or {ENV_FILE})")
+        sys.exit(f"Missing connection settings: {', '.join(missing)} (environment, ./.env or {ENV_FILE})")
     return oracledb.connect(
         user=os.environ["PLSQL_DEPS_USER"],
         password=os.environ["PLSQL_DEPS_PASSWORD"],
