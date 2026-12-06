@@ -4,6 +4,7 @@
     plsql-deps graph    --snapshot kfg.json --apex ./apex --format mermaid
     plsql-deps impact   KFG_ST_STOP --snapshot kfg.json --apex ./apex
     plsql-deps unused   --snapshot kfg.json --apex ./apex
+    plsql-deps sqli     --source ./db --apex ./apex --format sarif
 
 Without --snapshot the commands read the database directly. Connection settings
 come from PLSQL_DEPS_USER, PLSQL_DEPS_PASSWORD and PLSQL_DEPS_DSN, or from a
@@ -18,7 +19,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import analysis, apex, render
+from . import analysis, apex, render, sqli
 from .graph import Graph, build, known_names
 from .snapshot import Snapshot, from_db
 
@@ -125,6 +126,52 @@ def cmd_unused(args: argparse.Namespace) -> None:
     _write(render.unused_text(analysis.unused(g)), args.output)
 
 
+def cmd_sqli(args: argparse.Namespace) -> None:
+    snap = _snapshot(args) if (args.snapshot or args.schema) else None
+    blocks = []
+    if args.apex:
+        blocks = [
+            (
+                f"apex:{b.component}" + (f" ({b.label})" if b.label else ""),
+                str(Path(args.apex) / b.file),
+                b.line,
+                b.code,
+            )
+            for b in apex.code_blocks(Path(args.apex))
+        ]
+    sources, specs = sqli.collect(
+        [(s.name, s.type, s.text) for s in snap.sources] if snap else [],
+        [Path(d) for d in args.source or []],
+        blocks,
+    )
+    if not sources:
+        sys.exit("Nothing to check: give --source DIR, --apex DIR, or a snapshot taken with source code.")
+    findings = sqli.run(sources, specs)
+    floor = sqli.SEVERITY[args.min_severity]
+    findings = [f for f in findings if sqli.SEVERITY[f.severity] >= floor]
+    if snap is not None:
+        g = _graph(args) if args.apex else build(snap, None)
+        for f in findings:
+            node = ".".join(f.subprogram.split(".")[:2])
+            if node not in g.nodes:
+                continue
+            entries = [
+                g.nodes[a.node].label if g.nodes[a.node].kind == "apex" else a.node
+                for a in analysis.impact(g, [node])
+                if g.nodes[a.node].kind in analysis.ENTRY_KINDS
+            ]
+            f.reachable_from = sorted(set(entries))
+    if args.format == "json":
+        text = sqli.to_json(findings)
+    elif args.format == "sarif":
+        text = sqli.to_sarif(findings)
+    else:
+        text = sqli.to_text(findings)
+    _write(text, args.output)
+    if args.fail_on and any(sqli.SEVERITY[f.severity] >= sqli.SEVERITY[args.fail_on] for f in findings):
+        sys.exit(1)
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="plsql-deps", description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="command", required=True)
@@ -162,6 +209,16 @@ def main(argv: list[str] | None = None) -> None:
     s = sub.add_parser("unused", help="objects and subprograms nothing references")
     common(s)
     s.set_defaults(func=cmd_unused)
+
+    s = sub.add_parser("sqli", help="SQL injection risks in dynamic SQL")
+    common(s)
+    s.add_argument(
+        "--source", action="append", help="directory or file of PL/SQL scripts (.sql, .pks, .pkb ...)"
+    )
+    s.add_argument("--format", choices=["text", "json", "sarif"], default="text")
+    s.add_argument("--min-severity", choices=["low", "medium", "high"], default="low")
+    s.add_argument("--fail-on", choices=["low", "medium", "high"], help="exit 1 if a finding is this severe")
+    s.set_defaults(func=cmd_sqli)
 
     args = p.parse_args(argv)
     args.func(args)

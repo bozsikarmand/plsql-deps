@@ -1,0 +1,36 @@
+page 10 (
+  name: Employee search
+  region employees (
+    name: Employees
+    source: (
+      ```sql
+      select empno, ename from employees
+      where ename like '%&P10_SEARCH.%'
+      ```
+    )
+  )
+  region dynamic-report (
+    name: Dynamic report
+    source: (
+      ```plsql
+      begin
+        return 'select * from employees where dept = ''' || :P10_DEPT || '''';
+      end;
+      ```
+    )
+  )
+  process apply-filter (
+    name: Apply filter
+    source: (
+      ```plsql
+      declare
+        l_sql varchar2(1000);
+      begin
+        l_sql := 'update employees set flagged = 1 where job = ''' || v('P10_JOB') || '''';
+        execute immediate l_sql;
+        execute immediate 'update employees set reviewed = 1 where empno = :e' using :P10_EMPNO;
+      end;
+      ```
+    )
+  )
+)

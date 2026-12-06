@@ -69,6 +69,15 @@ class Job:
     action: str
 
 
+@dataclass(frozen=True)
+class SourceText:
+    """Source code of one unit (DBA_SOURCE), for the dynamic SQL checks."""
+
+    name: str
+    type: str
+    text: str
+
+
 @dataclass
 class Snapshot:
     schema: str
@@ -76,6 +85,7 @@ class Snapshot:
     dependencies: list[Dependency] = field(default_factory=list)
     identifiers: list[Identifier] = field(default_factory=list)
     jobs: list[Job] = field(default_factory=list)
+    sources: list[SourceText] = field(default_factory=list)
     taken_at: str = ""
     source: str = ""
 
@@ -93,6 +103,7 @@ class Snapshot:
             dependencies=[Dependency(**x) for x in d.get("dependencies", [])],
             identifiers=[Identifier(**x) for x in d.get("identifiers", [])],
             jobs=[Job(**j) for j in d.get("jobs", [])],
+            sources=[SourceText(**x) for x in d.get("sources", [])],
             taken_at=d.get("taken_at", ""),
             source=d.get("source", ""),
         )
@@ -134,6 +145,13 @@ LEFT JOIN {v}_scheduler_programs p ON p.owner = j.program_owner AND p.program_na
 WHERE j.owner = :o ORDER BY j.job_name"""
 
 
+_SOURCE = """
+SELECT name, type, text FROM {v}_source
+WHERE owner = :o AND type IN ('PACKAGE', 'PACKAGE BODY', 'PROCEDURE', 'FUNCTION', 'TRIGGER', 'TYPE BODY')
+  AND name NOT LIKE 'BIN$%'
+ORDER BY name, type, line"""
+
+
 def _rows(cur: Any, sql: str, schema: str) -> list[tuple[Any, ...]]:
     cur.execute(sql, o=schema)
     return list(cur.fetchall())
@@ -163,6 +181,9 @@ def from_db(conn: Any, schema: str) -> Snapshot:
         jobs = _rows(cur, _JOBS.format(v=view), schema)
     except oracledb.DatabaseError:
         jobs = []
+    texts: dict[tuple[str, str], list[str]] = {}
+    for name, typ, text in _rows(cur, _SOURCE.format(v=view), schema):
+        texts.setdefault((name, typ), []).append(text or "")
 
     return Snapshot(
         schema=schema,
@@ -177,6 +198,7 @@ def from_db(conn: Any, schema: str) -> Snapshot:
             for o, ot, uid, ctx, t, line in stmts
         ],
         jobs=[Job(n, t or "", a or "") for n, t, a in jobs],
+        sources=[SourceText(n, t, "".join(lines)) for (n, t), lines in texts.items()],
         taken_at=datetime.now(UTC).isoformat(timespec="seconds"),
         source=f"{view}_* views",
     )

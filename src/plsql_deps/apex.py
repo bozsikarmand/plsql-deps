@@ -69,6 +69,85 @@ def _component(stack: list[tuple[int, str, str, str]]) -> tuple[str, str]:
     return path, named[-1][2]
 
 
+@dataclass(frozen=True)
+class CodeBlock:
+    component: str
+    label: str
+    file: str
+    line: int  # line of the first code line
+    lang: str  # sql | plsql
+    code: str
+
+
+def apx_blocks(path: Path, root: Path) -> list[CodeBlock]:
+    """Embedded code blocks of an .apx file, with the component they belong to."""
+    out: list[CodeBlock] = []
+    stack: list[tuple[int, str, str, str]] = []  # indent, kind, id, name
+    code: list[str] | None = None
+    code_start, lang = 0, "sql"
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    rel = str(path.relative_to(root))
+    for n, line in enumerate(lines, 1):
+        if code is not None:
+            if _FENCE_CLOSE.match(line):
+                comp, label = _component(stack)
+                out.append(CodeBlock(comp, label, rel, code_start + 1, lang, "\n".join(code)))
+                code = None
+            else:
+                code.append(line)
+            continue
+        if m := _FENCE_OPEN.match(line):
+            code, code_start, lang = [], n, m.group(1)
+            continue
+        if m := _OPEN.match(line):
+            stack.append((len(m.group(1)), m.group(2), m.group(3), ""))
+        elif (m := _CLOSE.match(line)) and stack and len(m.group(1)) == stack[-1][0]:
+            stack.pop()
+        elif (m := _NAME.match(line)) and stack and not stack[-1][3]:
+            indent, kind, ident, _ = stack[-1]
+            stack[-1] = (indent, kind, ident, m.group(1).strip('"'))
+    return out
+
+
+def split_blocks(path: Path, root: Path) -> list[CodeBlock]:
+    """Code of each create_* call in a classic split export."""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    rel = str(path.relative_to(root))
+    page = re.search(r"p_id=>(\d+)", text)
+    prefix = f"page {page.group(1)}" if "/pages/" in rel.replace("\\", "/") and page else rel
+    calls = [(m.start(), m.group(1)) for m in _SPLIT_COMPONENT.finditer(text)]
+    out: list[CodeBlock] = []
+    for i, (start, kind) in enumerate(calls):
+        end = calls[i + 1][0] if i + 1 < len(calls) else len(text)
+        chunk = text[start:end]
+        name = _SPLIT_ATTR_NAME.search(chunk)
+        body = "\n".join(re.findall(r"'((?:[^']|'')*)'", chunk)).replace("''", "'")
+        out.append(
+            CodeBlock(
+                f"{prefix} / {kind}",
+                name.group(1) if name else "",
+                rel,
+                text.count("\n", 0, start) + 1,
+                "plsql",
+                body,
+            )
+        )
+    return out
+
+
+def code_blocks(export_dir: Path) -> list[CodeBlock]:
+    """All embedded code of an export (.apx preferred over .sql, as in scan())."""
+    files = sorted(export_dir.rglob("*"))
+    has_apx = any(p.suffix == ".apx" for p in files)
+    out: list[CodeBlock] = []
+    for path in files:
+        if path.suffix == ".apx":
+            out += apx_blocks(path, export_dir)
+        elif path.suffix == ".sql" and not has_apx:
+            out += split_blocks(path, export_dir)
+    return out
+
+
 def scan_apx(
     path: Path, root: Path, schema: str, objects: set[str], members: dict[str, set[str]]
 ) -> list[ApexRef]:

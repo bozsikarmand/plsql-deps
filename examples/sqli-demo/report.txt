@@ -1,0 +1,41 @@
+10 dynamic SQL finding(s): 6 high, 2 medium, 2 low
+
+[HIGH] HR_REPORT.SEARCH_BY_NAME (examples/sqli-demo/db/hr_report.pkb:9)
+  EXECUTE IMMEDIATE: l_sql
+  - parameter: parameter p_name of hr_report.search_by_name (public: any caller)
+
+[HIGH] HR_REPORT.PURGE_TABLE (examples/sqli-demo/db/hr_report.pkb:24)
+  EXECUTE IMMEDIATE: 'truncate table ' || dbms_assert.noop(p_table)
+  - parameter: parameter p_table of hr_report.purge_table (DBMS_ASSERT.NOOP does not sanitise) (public: any caller)
+
+[HIGH] HR_REPORT.EXEC_PRIVATE (examples/sqli-demo/db/hr_report.pkb:77)
+  EXECUTE IMMEDIATE: p_stmt
+  - parameter: parameter p_stmt of hr_report.exec_private <- parameter p_where of hr_report.archive (public: any caller)
+
+[HIGH] apex:page 10 / process apply-filter (Apply filter) (examples/sqli-demo/apex/page-00010.apx:30)
+  EXECUTE IMMEDIATE: l_sql
+  - apex-item: APEX item P10_JOB
+
+[HIGH] apex:page 10 / region dynamic-report (Dynamic report) (examples/sqli-demo/apex/page-00010.apx:17)
+  function body returning SQL: 'select * from employees where dept = ''' || :p10_dept || ''''
+  - apex-item: APEX item P10_DEPT
+
+[HIGH] apex:page 10 / region employees (Employees) (examples/sqli-demo/apex/page-00010.apx:8)
+  substitution string in code: where ename like '%&P10_SEARCH.%'
+  - apex-item: &P10_SEARCH. is pasted into the code text; use the bind variable :P10_SEARCH
+
+[MEDIUM] HR_REPORT.COUNT_ROWS (examples/sqli-demo/db/hr_report.pkb:58)
+  EXECUTE IMMEDIATE: 'select count(*) from ' || t.table_name
+  - database: column t.table_name read from the database
+
+[MEDIUM] HR_REPORT.RUN_SAVED_QUERY (examples/sqli-demo/db/hr_report.pkb:70)
+  DBMS_SQL.PARSE: l_query
+  - database: l_query read from the database
+
+[LOW] HR_REPORT.HIRED_SINCE (examples/sqli-demo/db/hr_report.pkb:31)
+  EXECUTE IMMEDIATE: 'select count(*) from employees where hire_date > ''' || p_date || ''''
+  - date: date parameter p_date (NLS format)
+
+[LOW] HR_REPORT.REBUILD_INDEXES.RUN_DDL (examples/sqli-demo/db/hr_report.pkb:45)
+  EXECUTE IMMEDIATE: p_ddl
+  - parameter: parameter p_ddl of hr_report.rebuild_indexes.run_ddl; all 2 call sites pass constants

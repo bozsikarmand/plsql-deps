@@ -7,6 +7,7 @@ It answers three questions before a change goes out:
 - **What breaks if I change this?** `impact` lists every package subprogram, view, APEX page component and scheduler job that uses a table, a package or a single procedure, directly or through a chain of calls.
 - **What does this schema look like?** `graph` draws the dependencies as Mermaid, Graphviz DOT, JSON or a self-contained HTML report.
 - **What is no longer used?** `unused` lists objects and subprograms nothing references, as candidates for review.
+- **Can this dynamic SQL be injected?** `sqli` traces every string that is executed (`EXECUTE IMMEDIATE`, `OPEN ... FOR`, `DBMS_SQL.PARSE`, `APEX_EXEC`, APEX "function body returning SQL") back to where its parts come from, and reports which APEX page or scheduler job reaches it.
 
 The database already knows object-level dependencies. `plsql-deps` adds the two things it does not track: **which subprogram** calls or reads what (from PL/Scope), and **what the APEX application and the scheduler jobs reference** in their embedded SQL and PL/SQL.
 
@@ -84,6 +85,53 @@ uv run plsql-deps graph --snapshot examples/kfg-snapshot.json --apex examples/kf
 
 Generated files: [full graph (Mermaid)](examples/kfg-graph.mmd), [DOT](examples/kfg-graph.dot), [JSON](examples/kfg-graph.json), [HTML report](examples/kfg-graph.html), [unused candidates](examples/unused.txt), [snapshot](examples/kfg-snapshot.json).
 
+## SQL injection in dynamic SQL
+
+`sqli` reads PL/SQL source (script files, `DBA_SOURCE` through a snapshot, and the code embedded in an APEX export) and checks every place that runs a string as SQL or PL/SQL. Each part of the string is traced back through local variables and assignments:
+
+| Where the value comes from | Severity | Why |
+|---|---|---|
+| a parameter of a public subprogram | high | any caller decides the SQL text |
+| APEX session state: `:P1_X`, `V('P1_X')`, `&P1_X.` | high | the user types it |
+| a parameter of a private or nested subprogram | follows the callers | the call sites in the same unit are checked; if every caller passes a constant it drops to low |
+| a value read with `SELECT ... INTO`, `FETCH` or a cursor loop | medium | second-order injection: whoever can write that table can inject |
+| an object name from `USER_`/`ALL_`/`DBA_` views | low | quoted identifiers can still contain unexpected text |
+| a `DATE` or `TIMESTAMP` converted implicitly | low | lateral SQL injection through the session's NLS format |
+| a constant elsewhere or a function result it cannot follow | low | untraced, worth a look |
+
+Safe and not reported: literals, numbers, bind variables in `USING`, `DBMS_ASSERT.ENQUOTE_LITERAL`/`ENQUOTE_NAME`/`SIMPLE_SQL_NAME`/`QUALIFIED_SQL_NAME`/`SQL_OBJECT_NAME`/`SCHEMA_NAME`, `APEX_ESCAPE.ENQUOTE_LITERAL`/`ENQUOTE_NAME`, and `TO_CHAR` of a date with an explicit format. `DBMS_ASSERT.NOOP` is reported, because it checks nothing.
+
+[`examples/sqli-demo/`](examples/sqli-demo/) is a small package and APEX page with one case of each kind (the comments in [`hr_report.pkb`](examples/sqli-demo/db/hr_report.pkb) say what to expect):
+
+```text
+$ plsql-deps sqli --source examples/sqli-demo/db --apex examples/sqli-demo/apex
+10 dynamic SQL finding(s): 6 high, 2 medium, 2 low
+
+[HIGH] HR_REPORT.EXEC_PRIVATE (examples/sqli-demo/db/hr_report.pkb:77)
+  EXECUTE IMMEDIATE: p_stmt
+  - parameter: parameter p_stmt of hr_report.exec_private <- parameter p_where of hr_report.archive (public: any caller)
+
+[HIGH] apex:page 10 / region employees (Employees) (examples/sqli-demo/apex/page-00010.apx:8)
+  substitution string in code: where ename like '%&P10_SEARCH.%'
+  - apex-item: &P10_SEARCH. is pasted into the code text; use the bind variable :P10_SEARCH
+
+[LOW] HR_REPORT.REBUILD_INDEXES.RUN_DDL (examples/sqli-demo/db/hr_report.pkb:45)
+  EXECUTE IMMEDIATE: p_ddl
+  - parameter: parameter p_ddl of hr_report.rebuild_indexes.run_ddl; all 2 call sites pass constants
+...
+```
+
+Full output: [`report.txt`](examples/sqli-demo/report.txt), [`report.sarif`](examples/sqli-demo/report.sarif). With a snapshot, each finding also lists the APEX components and scheduler jobs that reach it through the call graph; on the Késésfigyelő schema the one finding is a nested batch-delete helper whose six call sites all pass constants, run by the `KFG_BUILD_METRICS` and `KFG_BUILD_FULL` jobs.
+
+In CI, `--fail-on high` makes the run fail and `--format sarif` produces a report that GitHub code scanning can show on pull requests:
+
+```yaml
+- run: uv run plsql-deps sqli --source db --apex apex --format sarif -o sqli.sarif
+- uses: github/codeql-action/upload-sarif@v4
+  with: { sarif_file: sqli.sarif }
+- run: uv run plsql-deps sqli --source db --apex apex --fail-on high
+```
+
 ## How it works
 
 | Source | What it gives | Edge kind |
@@ -133,13 +181,16 @@ uv run plsql-deps impact KFG_PARSE.PARSE_ONE --snapshot kfg.json   # one subprog
 uv run plsql-deps graph --snapshot kfg.json --apex ./apex --format html -o report.html
 uv run plsql-deps graph --snapshot kfg.json --focus KFG_ST_STOP --level subprogram --format mermaid
 uv run plsql-deps unused --snapshot kfg.json --apex ./apex
+uv run plsql-deps sqli --source ./db --apex ./apex                 # dynamic SQL, from files
+uv run plsql-deps sqli --snapshot kfg.json --apex ./apex           # ... from DBA_SOURCE, with reachability
 ```
 
 Every command also runs directly against the database with `--schema` instead of `--snapshot`. A snapshot makes the analysis repeatable, easy to diff over time and usable in CI without database access.
 
 ## Limitations
 
-- Dynamic SQL (`EXECUTE IMMEDIATE` with built strings) is invisible to both the dictionary and PL/Scope. The same is true for code in other schemas and in applications outside APEX. `unused` therefore lists candidates, not verdicts.
+- Dynamic SQL (`EXECUTE IMMEDIATE` with built strings) is invisible to both the dictionary and PL/Scope, so the graph does not see what it references. The same is true for code in other schemas and in applications outside APEX. `unused` therefore lists candidates, not verdicts.
+- `sqli` is a static check with a small PL/SQL reader, not a full parser or a data-flow engine. It follows values within one source unit (a package body, a script, an APEX code block); a parameter of a public subprogram is reported as high even if every real caller is safe, and values passed between packages are not followed. Treat findings as review items.
 - Objects in other schemas are recorded as external dependencies, not followed.
 - In the APEX export, references are found by name matching against the schema's objects; a column alias or a variable with the same name as a table would match too.
 

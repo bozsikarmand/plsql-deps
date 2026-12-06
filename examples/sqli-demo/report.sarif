@@ -1,0 +1,310 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "plsql-deps",
+     "version": "0.1.0",
+     "informationUri": "https://github.com/bozsikarmand/plsql-deps",
+     "rules": [
+      {
+       "id": "plsql-deps/dynamic-sql-injection",
+       "name": "DynamicSqlInjection",
+       "shortDescription": {
+        "text": "Untrusted value concatenated into dynamic SQL"
+       },
+       "fullDescription": {
+        "text": "A value from a parameter, APEX session state or the database is concatenated into a SQL or PL/SQL string that is then executed. Use bind variables (USING) or DBMS_ASSERT for identifiers."
+       },
+       "helpUri": "https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/dynamic-sql.html"
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "error",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in HR_REPORT.SEARCH_BY_NAME: parameter: parameter p_name of hr_report.search_by_name (public: any caller)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 9
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.SEARCH_BY_NAME"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "high",
+      "expression": "l_sql"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "error",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in HR_REPORT.PURGE_TABLE: parameter: parameter p_table of hr_report.purge_table (DBMS_ASSERT.NOOP does not sanitise) (public: any caller)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 24
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.PURGE_TABLE"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "high",
+      "expression": "'truncate table ' || dbms_assert.noop(p_table)"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "error",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in HR_REPORT.EXEC_PRIVATE: parameter: parameter p_stmt of hr_report.exec_private <- parameter p_where of hr_report.archive (public: any caller)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 77
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.EXEC_PRIVATE"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "high",
+      "expression": "p_stmt"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "error",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in apex:page 10 / process apply-filter (Apply filter): apex-item: APEX item P10_JOB"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/apex/page-00010.apx"
+        },
+        "region": {
+         "startLine": 30
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "apex:page 10 / process apply-filter (Apply filter)"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "high",
+      "expression": "l_sql"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "error",
+     "message": {
+      "text": "function body returning SQL in apex:page 10 / region dynamic-report (Dynamic report): apex-item: APEX item P10_DEPT"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/apex/page-00010.apx"
+        },
+        "region": {
+         "startLine": 17
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "apex:page 10 / region dynamic-report (Dynamic report)"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "high",
+      "expression": "'select * from employees where dept = ''' || :p10_dept || ''''"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "error",
+     "message": {
+      "text": "substitution string in code in apex:page 10 / region employees (Employees): apex-item: &P10_SEARCH. is pasted into the code text; use the bind variable :P10_SEARCH"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/apex/page-00010.apx"
+        },
+        "region": {
+         "startLine": 8
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "apex:page 10 / region employees (Employees)"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "high",
+      "expression": "where ename like '%&P10_SEARCH.%'"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "warning",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in HR_REPORT.COUNT_ROWS: database: column t.table_name read from the database"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 58
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.COUNT_ROWS"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "medium",
+      "expression": "'select count(*) from ' || t.table_name"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "warning",
+     "message": {
+      "text": "DBMS_SQL.PARSE in HR_REPORT.RUN_SAVED_QUERY: database: l_query read from the database"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 70
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.RUN_SAVED_QUERY"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "medium",
+      "expression": "l_query"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "note",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in HR_REPORT.HIRED_SINCE: date: date parameter p_date (NLS format)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 31
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.HIRED_SINCE"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "low",
+      "expression": "'select count(*) from employees where hire_date > ''' || p_date || ''''"
+     }
+    },
+    {
+     "ruleId": "plsql-deps/dynamic-sql-injection",
+     "level": "note",
+     "message": {
+      "text": "EXECUTE IMMEDIATE in HR_REPORT.REBUILD_INDEXES.RUN_DDL: parameter: parameter p_ddl of hr_report.rebuild_indexes.run_ddl; all 2 call sites pass constants"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "examples/sqli-demo/db/hr_report.pkb"
+        },
+        "region": {
+         "startLine": 45
+        }
+       },
+       "logicalLocations": [
+        {
+         "fullyQualifiedName": "HR_REPORT.REBUILD_INDEXES.RUN_DDL"
+        }
+       ]
+      }
+     ],
+     "properties": {
+      "severity": "low",
+      "expression": "p_ddl"
+     }
+    }
+   ]
+  }
+ ]
+}
