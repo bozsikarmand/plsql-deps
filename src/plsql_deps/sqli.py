@@ -29,6 +29,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import __version__
 from .plsql_lex import Scope, Tok, Unit, is_id, is_op, match_paren, read_unit, split_top, tokenize
 
 SEVERITY = {"high": 3, "medium": 2, "low": 1}
@@ -714,7 +715,7 @@ def to_json(findings: list[Finding]) -> str:
     return json.dumps([asdict(f) for f in findings], ensure_ascii=False, indent=1) + "\n"
 
 
-def to_sarif(findings: list[Finding], version: str = "0.1.0") -> str:
+def to_sarif(findings: list[Finding], version: str = __version__) -> str:
     """SARIF 2.1.0, for GitHub code scanning and similar tools."""
     import json
 

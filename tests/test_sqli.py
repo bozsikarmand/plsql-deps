@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+import plsql_deps
 from plsql_deps import sqli
 from plsql_deps.cli import main
 from plsql_deps.plsql_lex import read_unit, tokenize
@@ -262,6 +263,7 @@ def test_cli_text_sarif_and_fail_on(tmp_path: Path, capsys: pytest.CaptureFixtur
     main(["sqli", "--source", str(DEMO / "db"), "--format", "sarif", "-o", str(sarif)])
     doc = json.loads(sarif.read_text())
     assert doc["version"] == "2.1.0"
+    assert doc["runs"][0]["tool"]["driver"]["version"] == plsql_deps.__version__
     results = doc["runs"][0]["results"]
     assert {r["level"] for r in results} == {"error", "warning", "note"}
     assert all(r["locations"][0]["physicalLocation"]["region"]["startLine"] > 0 for r in results)
