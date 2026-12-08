@@ -1,8 +1,14 @@
+**English** · [Magyar](README.hu.md)
+
 # plsql-deps
 
-Dependency and impact analysis for Oracle PL/SQL schemas and the Oracle APEX applications built on them.
+[![CI](https://github.com/bozsikarmand/plsql-deps/actions/workflows/ci.yml/badge.svg)](https://github.com/bozsikarmand/plsql-deps/actions/workflows/ci.yml)
 
-It answers three questions before a change goes out:
+Dependency, impact and SQL injection analysis for Oracle PL/SQL schemas and the Oracle APEX applications built on them.
+
+**Status:** active, version 0.2.0, started in December 2026. A command-line tool written in Python; it only reads the database.
+
+It answers four questions before a change goes out:
 
 - **What breaks if I change this?** `impact` lists every package subprogram, view, APEX page component and scheduler job that uses a table, a package or a single procedure, directly or through a chain of calls.
 - **What does this schema look like?** `graph` draws the dependencies as Mermaid, Graphviz DOT, JSON or a self-contained HTML report.
@@ -13,7 +19,7 @@ The database already knows object-level dependencies. `plsql-deps` adds the two 
 
 ## Example: the Késésfigyelő schema
 
-The examples in [`examples/`](examples/) come from the schema of [kesesfigyelo-apex](https://gitlab.com/bozsikarmand/budapest-transit-delays-apex), a public transit delay monitor built entirely in Oracle Database and APEX (14 packages, 28 tables, 9 views, 9 scheduler jobs, an APEX application of 12 pages including the global and login pages, with an AI agent).
+The examples in [`examples/`](examples/) come from the schema of [Késésfigyelő APEX](https://github.com/bozsikarmand/budapest-transit-delays-apex) (kesesfigyelo-apex), a Budapest public transit delay monitor built entirely in Oracle Database and APEX (14 packages, 28 tables, 9 views, 9 scheduler jobs, an APEX application of 12 pages including the global and login pages, with an AI agent).
 
 What is affected if the stops table `KFG_ST_STOP` changes:
 
@@ -121,7 +127,7 @@ $ plsql-deps sqli --source examples/sqli-demo/db --apex examples/sqli-demo/apex
 ...
 ```
 
-Full output: [`report.txt`](examples/sqli-demo/report.txt), [`report.sarif`](examples/sqli-demo/report.sarif). With a snapshot, each finding also lists the APEX components and scheduler jobs that reach it through the call graph; on the Késésfigyelő schema the one finding is a nested batch-delete helper whose six call sites all pass constants, run by the `KFG_BUILD_METRICS` and `KFG_BUILD_FULL` jobs.
+Full output: [`report.txt`](examples/sqli-demo/report.txt), [`report.sarif`](examples/sqli-demo/report.sarif). With a snapshot, each finding also lists the APEX components and scheduler jobs that reach it through the call graph. The example snapshot holds no `DBA_SOURCE` text, so for the Késésfigyelő schema the package sources of kesesfigyelo-apex are passed with `--source` next to `--snapshot`; there the one finding is a nested batch-delete helper whose six call sites all pass constants, run by the `KFG_BUILD_METRICS` and `KFG_BUILD_FULL` jobs.
 
 In CI, `--fail-on high` makes the run fail and `--format sarif` produces a report that GitHub code scanning can show on pull requests:
 
@@ -185,6 +191,8 @@ uv run plsql-deps sqli --source ./db --apex ./apex                 # dynamic SQL
 uv run plsql-deps sqli --snapshot kfg.json --apex ./apex           # ... from DBA_SOURCE, with reachability
 ```
 
+Main options: `-o` writes to a file (all commands); `graph` takes `--format` (json, mermaid, dot, html), `--level` (object, subprogram), `--focus` and `--depth`; `impact` takes `--depth` and `--conservative`; `sqli` takes `--source`, `--format` (text, json, sarif), `--min-severity` and `--fail-on`. `uv run plsql-deps <command> --help` lists all of them.
+
 Every command also runs directly against the database with `--schema` instead of `--snapshot`. A snapshot makes the analysis repeatable, easy to diff over time and usable in CI without database access.
 
 ## Limitations
@@ -194,16 +202,35 @@ Every command also runs directly against the database with `--schema` instead of
 - Objects in other schemas are recorded as external dependencies, not followed.
 - In the APEX export, references are found by name matching against the schema's objects; a column alias or a variable with the same name as a table would match too.
 
+## Layout
+
+```
+src/plsql_deps/
+  cli.py         command line: snapshot, graph, impact, unused, sqli
+  snapshot.py    reads the data dictionary and PL/Scope into a JSON snapshot
+  graph.py       dependency graph model
+  analysis.py    impact and unused analysis
+  apex.py        parser for .apx and split .sql APEX exports
+  textrefs.py    finds object names in embedded SQL and PL/SQL
+  plsql_lex.py   small PL/SQL lexer
+  sqli.py        dynamic SQL tracing and severity rules
+  render.py      Mermaid, DOT, JSON and HTML output
+tests/           unit tests and the integration test
+examples/        Késésfigyelő snapshot, APEX export and generated output; sqli-demo
+```
+
 ## Development
 
 ```bash
-uv run pytest                  # unit tests on a small fixture schema, no database needed
+uv run pytest                  # 44 unit tests on a small fixture schema, no database needed
 uv run pytest -m integration   # against a live Oracle Free container with the demo schema
-uv run ruff check . && uv run mypy
+uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
+
+CI (GitHub Actions, `.github/workflows/ci.yml`) runs lint, format check, strict type checks and the unit tests on every push and pull request. The integration test does not run in CI.
 
 The local demo database is the Oracle AI Database 26ai Free container image (release 23.26) with the kesesfigyelo-apex schema installed. kesesfigyelo-apex ships a Docker Compose setup for this (`./run.sh up && ./run.sh install`, database on `localhost:1531/FREEPDB1`); create the read-only account from step 1 there, recompile the KFG schema with PL/Scope (step 2), fill in `.env` and run `uv run pytest -m integration`.
 
-## About
+## Licence and author
 
-Built with AI assistance (Claude Code); I designed the analysis and reviewed every change. MIT licensed.
+MIT licence, see [LICENSE](LICENSE). Built by Armand Viktor Bozsik with AI assistance (Claude Code); I designed the analysis and reviewed every change.
