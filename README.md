@@ -13,7 +13,7 @@ The database already knows object-level dependencies. `plsql-deps` adds the two 
 
 ## Example: the Késésfigyelő schema
 
-The examples in [`examples/`](examples/) come from the schema of [kesesfigyelo-apex](https://gitlab.com/bozsikarmand/kesesfigyelo-apex), a public transit delay monitor built entirely in Oracle Database and APEX (14 packages, 28 tables, 9 views, 9 scheduler jobs, an APEX application of 12 pages including the global and login pages, with an AI agent).
+The examples in [`examples/`](examples/) come from the schema of [kesesfigyelo-apex](https://gitlab.com/bozsikarmand/budapest-transit-delays-apex), a public transit delay monitor built entirely in Oracle Database and APEX (14 packages, 28 tables, 9 views, 9 scheduler jobs, an APEX application of 12 pages including the global and login pages, with an AI agent).
 
 What is affected if the stops table `KFG_ST_STOP` changes:
 
