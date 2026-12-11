@@ -29,7 +29,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import __version__
+from . import __version__, i18n
 from .plsql_lex import Scope, Tok, Unit, is_id, is_op, match_paren, read_unit, split_top, tokenize
 
 SEVERITY = {"high": 3, "medium": 2, "low": 1}
@@ -689,21 +689,21 @@ def run(sources: list[Source], specs: dict[str, set[str]]) -> list[Finding]:
 
 def to_text(findings: list[Finding]) -> str:
     if not findings:
-        return "No SQL injection risks found in dynamic SQL.\n"
+        return i18n.t("sqli.none") + "\n"
     counts = {s: sum(f.severity == s for f in findings) for s in SEVERITY}
     lines = [
-        f"{len(findings)} dynamic SQL finding(s): "
+        i18n.t("sqli.summary", n=len(findings))
         + ", ".join(f"{counts[s]} {s}" for s in ("high", "medium", "low") if counts[s]),
         "",
     ]
     for f in findings:
-        where = f"{f.file}:{f.line}" if f.file else f"line {f.line}"
+        where = f"{f.file}:{f.line}" if f.file else i18n.t("sqli.line", line=f.line)
         lines.append(f"[{f.severity.upper()}] {f.subprogram} ({where})")
         lines.append(f"  {f.sink}: {f.expression}")
         for r in f.reasons:
             lines.append(f"  - {r}")
         if f.reachable_from:
-            lines.append("  reachable from: " + "; ".join(f.reachable_from))
+            lines.append("  " + i18n.t("sqli.reachable") + "; ".join(f.reachable_from))
         lines.append("")
     return "\n".join(lines)
 

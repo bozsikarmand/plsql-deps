@@ -19,8 +19,9 @@ import os
 import sys
 from pathlib import Path
 
-from . import analysis, apex, render, sqli
+from . import analysis, apex, i18n, render, sqli
 from .graph import Graph, build, known_names
+from .i18n import t
 from .snapshot import Snapshot, from_db
 
 ENV_FILE = Path.home() / ".config" / "plsql-deps" / ".env"
@@ -48,7 +49,7 @@ def _connect() -> object:
         k for k in ("PLSQL_DEPS_USER", "PLSQL_DEPS_PASSWORD", "PLSQL_DEPS_DSN") if not os.environ.get(k)
     ]
     if missing:
-        sys.exit(f"Missing connection settings: {', '.join(missing)} (environment, ./.env or {ENV_FILE})")
+        sys.exit(t("msg.missing_settings", missing=", ".join(missing), env_file=ENV_FILE))
     return oracledb.connect(
         user=os.environ["PLSQL_DEPS_USER"],
         password=os.environ["PLSQL_DEPS_PASSWORD"],
@@ -60,7 +61,7 @@ def _snapshot(args: argparse.Namespace) -> Snapshot:
     if args.snapshot:
         return Snapshot.load(Path(args.snapshot))
     if not args.schema:
-        sys.exit("Give --schema (read from the database) or --snapshot FILE.")
+        sys.exit(t("msg.schema_or_snapshot"))
     conn = _connect()
     try:
         return from_db(conn, args.schema)
@@ -80,7 +81,7 @@ def _graph(args: argparse.Namespace) -> Graph:
 def _write(text: str, out: str | None) -> None:
     if out:
         Path(out).write_text(text, encoding="utf-8")
-        print(f"written: {out}", file=sys.stderr)
+        print(t("msg.written", path=out), file=sys.stderr)
     else:
         sys.stdout.write(text)
 
@@ -95,12 +96,12 @@ def cmd_graph(args: argparse.Namespace) -> None:
     if args.focus:
         targets = analysis.resolve(g, args.focus)
         if not targets:
-            sys.exit(f"{args.focus}: no such object or subprogram in schema {g.schema}")
+            sys.exit(t("msg.no_such_object", name=args.focus, schema=g.schema))
         keep = set(targets) | {a.node for a in analysis.impact(g, targets, args.depth)}
         g = g.subgraph(keep)
     if args.level == "object":
         g = g.object_level()
-    title = f"Dependencies of schema {g.schema}"
+    title = t("graph.title", schema=g.schema)
     if args.format == "json":
         text = render.to_json(g)
     elif args.format == "mermaid":
@@ -116,7 +117,7 @@ def cmd_impact(args: argparse.Namespace) -> None:
     g = _graph(args)
     targets = analysis.resolve(g, args.object)
     if not targets:
-        sys.exit(f"{args.object}: no such object or subprogram in schema {g.schema}")
+        sys.exit(t("msg.no_such_object", name=args.object, schema=g.schema))
     affected = analysis.impact(g, targets, args.depth, args.conservative)
     _write(render.impact_text(g, targets, affected), args.output)
 
@@ -145,7 +146,7 @@ def cmd_sqli(args: argparse.Namespace) -> None:
         blocks,
     )
     if not sources:
-        sys.exit("Nothing to check: give --source DIR, --apex DIR, or a snapshot taken with source code.")
+        sys.exit(t("msg.nothing_to_check"))
     findings = sqli.run(sources, specs)
     floor = sqli.SEVERITY[args.min_severity]
     findings = [f for f in findings if sqli.SEVERITY[f.severity] >= floor]
@@ -172,55 +173,65 @@ def cmd_sqli(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
-def main(argv: list[str] | None = None) -> None:
-    p = argparse.ArgumentParser(prog="plsql-deps", description=__doc__.split("\n\n")[0])
+def build_parser() -> argparse.ArgumentParser:
+    """The argument parser, with help texts in the current language (see `i18n.set_lang`)."""
+    p = argparse.ArgumentParser(prog="plsql-deps", description=t("cli.description"))
     sub = p.add_subparsers(dest="command", required=True)
 
     def common(sp: argparse.ArgumentParser, apex_opt: bool = True) -> None:
-        sp.add_argument("--schema", help="schema to read from the database")
-        sp.add_argument("--snapshot", help="read a snapshot file instead of the database")
+        sp.add_argument("--schema", help=t("cli.schema"))
+        sp.add_argument("--snapshot", help=t("cli.snapshot"))
         if apex_opt:
-            sp.add_argument("--apex", help="directory of an exported APEX application (.apx or split .sql)")
-        sp.add_argument("-o", "--output", help="write to a file instead of stdout")
+            sp.add_argument("--apex", help=t("cli.apex"))
+        sp.add_argument("-o", "--output", help=t("cli.output"))
 
-    s = sub.add_parser("snapshot", help="save the schema metadata as JSON")
+    s = sub.add_parser("snapshot", help=t("cli.cmd.snapshot"), description=t("cli.cmd.snapshot"))
     common(s, apex_opt=False)
     s.set_defaults(func=cmd_snapshot)
 
-    s = sub.add_parser("graph", help="dependency graph")
+    s = sub.add_parser("graph", help=t("cli.cmd.graph"), description=t("cli.cmd.graph"))
     common(s)
-    s.add_argument("--format", choices=["json", "mermaid", "dot", "html"], default="json")
-    s.add_argument("--level", choices=["object", "subprogram"], default="object")
-    s.add_argument("--focus", help="only OBJECT and everything a change to it affects")
-    s.add_argument("--depth", type=int, default=50, help="hops for --focus (default 50)")
+    s.add_argument(
+        "--format", choices=["json", "mermaid", "dot", "html"], default="json", help=t("cli.graph.format")
+    )
+    s.add_argument("--level", choices=["object", "subprogram"], default="object", help=t("cli.graph.level"))
+    s.add_argument("--focus", help=t("cli.graph.focus"))
+    s.add_argument("--depth", type=int, default=50, help=t("cli.graph.depth"))
     s.set_defaults(func=cmd_graph)
 
-    s = sub.add_parser("impact", help="what is affected if OBJECT changes")
-    s.add_argument("object", help="OBJECT, OBJECT.SUBPROGRAM or SCHEMA.OBJECT")
+    s = sub.add_parser("impact", help=t("cli.cmd.impact"), description=t("cli.cmd.impact"))
+    s.add_argument("object", help=t("cli.impact.object"))
     common(s)
-    s.add_argument("--depth", type=int, default=50, help="maximum number of hops (default 50)")
+    s.add_argument("--depth", type=int, default=50, help=t("cli.impact.depth"))
     s.add_argument(
         "--conservative",
         action="store_true",
-        help="follow the full object-level invalidation chain instead of PL/Scope call paths",
+        help=t("cli.impact.conservative"),
     )
     s.set_defaults(func=cmd_impact)
 
-    s = sub.add_parser("unused", help="objects and subprograms nothing references")
+    s = sub.add_parser("unused", help=t("cli.cmd.unused"), description=t("cli.cmd.unused"))
     common(s)
     s.set_defaults(func=cmd_unused)
 
-    s = sub.add_parser("sqli", help="SQL injection risks in dynamic SQL")
+    s = sub.add_parser("sqli", help=t("cli.cmd.sqli"), description=t("cli.cmd.sqli"))
     common(s)
+    s.add_argument("--source", action="append", help=t("cli.sqli.source"))
+    s.add_argument("--format", choices=["text", "json", "sarif"], default="text", help=t("cli.sqli.format"))
     s.add_argument(
-        "--source", action="append", help="directory or file of PL/SQL scripts (.sql, .pks, .pkb ...)"
+        "--min-severity", choices=["low", "medium", "high"], default="low", help=t("cli.sqli.min_severity")
     )
-    s.add_argument("--format", choices=["text", "json", "sarif"], default="text")
-    s.add_argument("--min-severity", choices=["low", "medium", "high"], default="low")
-    s.add_argument("--fail-on", choices=["low", "medium", "high"], help="exit 1 if a finding is this severe")
+    s.add_argument("--fail-on", choices=["low", "medium", "high"], help=t("cli.sqli.fail_on"))
     s.set_defaults(func=cmd_sqli)
 
-    args = p.parse_args(argv)
+    i18n.add_lang_option(p)
+    return p
+
+
+def main(argv: list[str] | None = None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
+    i18n.set_lang(i18n.lang_from_argv(argv))
+    args = build_parser().parse_args(argv)
     args.func(args)
 
 

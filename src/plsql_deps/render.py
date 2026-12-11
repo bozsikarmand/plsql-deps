@@ -9,6 +9,7 @@ from collections import Counter
 
 from .analysis import Affected, Unused
 from .graph import Graph
+from .i18n import get_lang, t
 
 _STYLE = {
     "TABLE": ("table", "#e8f1fb", "#1d4f91"),
@@ -87,16 +88,16 @@ def to_dot(g: Graph) -> str:
 
 def impact_text(g: Graph, targets: list[str], affected: list[Affected]) -> str:
     if not affected:
-        return f"Nothing in schema {g.schema} uses {', '.join(targets)}.\n"
-    out = [f"Changing {targets[0]} affects {len(affected)} units:\n"]
+        return t("impact.nothing", schema=g.schema, targets=", ".join(targets)) + "\n"
+    out = [t("impact.header", target=targets[0], n=len(affected)) + "\n"]
     groups: dict[str, list[Affected]] = {}
     for a in affected:
         n = g.nodes[a.node]
-        key = {"apex": "APEX components", "job": "Scheduler jobs"}.get(n.kind, "Database objects")
+        key = n.kind if n.kind in ("apex", "job") else "object"
         groups.setdefault(key, []).append(a)
-    for key in ("Database objects", "APEX components", "Scheduler jobs"):
+    for key in ("object", "apex", "job"):
         if key in groups:
-            out.append(f"{key}:")
+            out.append(t(f"impact.{key}") + ":")
             for a in groups[key]:
                 n = g.nodes[a.node]
                 out.append(f"  {'  ' * (a.distance - 1)}{n.label} ({n.type}) <- {a.kind} {a.via}")
@@ -106,8 +107,8 @@ def impact_text(g: Graph, targets: list[str], affected: list[Affected]) -> str:
 
 def unused_text(items: list[Unused]) -> str:
     if not items:
-        return "Every object and subprogram is referenced.\n"
-    out = ["Candidates (verify before removing: dynamic SQL and other schemas are not visible):", ""]
+        return t("unused.none") + "\n"
+    out = [t("unused.header"), ""]
     for u in items:
         out.append(f"  {u.type:<10} {u.node:<45} {u.reason}")
     return "\n".join(out) + "\n"
@@ -126,8 +127,15 @@ def to_html(g: Graph, title: str) -> str:
         )
     stats = "".join(f"<li>{html.escape(k)}: {v}</li>" for k, v in sorted(counts.items()))
     estats = "".join(f"<li>{html.escape(k)}: {v}</li>" for k, v in sorted(edge_counts.items()))
+    keys = ("nodes", "edges", "objects", "objects_note", "all_edges", "from", "kind", "to", "where")
+    h = {k: html.escape(t(f"html.{k}")) for k in keys}
+    cols = (
+        f'<div class="cols"><div><h2>{h["nodes"]}</h2><ul>{stats}</ul></div>'
+        f"<div><h2>{h['edges']}</h2><ul>{estats}</ul></div></div>"
+    )
+    th = "".join(f'<th scope="col">{h[k]}</th>' for k in ("from", "kind", "to"))
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="{get_lang()}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <style>
@@ -137,13 +145,13 @@ def to_html(g: Graph, title: str) -> str:
  th{{background:#f4f4f4;position:sticky;top:0}} .cols{{display:flex;gap:3rem}} pre.mermaid{{overflow:auto}}
 </style></head><body>
 <h1>{html.escape(title)}</h1>
-<div class="cols"><div><h2>Nodes</h2><ul>{stats}</ul></div><div><h2>Edges</h2><ul>{estats}</ul></div></div>
-<h2>Database objects</h2>
-<p>APEX components and scheduler jobs are listed in the edge table below.</p>
+{cols}
+<h2>{h["objects"]}</h2>
+<p>{h["objects_note"]}</p>
 <pre class="mermaid">{html.escape(to_mermaid(db_only))}</pre>
-<h2>All edges</h2>
-<table><thead><tr><th scope="col">From</th><th scope="col">Kind</th><th scope="col">To</th>
-<th scope="col">Where</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<h2>{h["all_edges"]}</h2>
+<table><thead><tr>{th}
+<th scope="col">{h["where"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 m.initialize({{startOnLoad:true,maxTextSize:500000,flowchart:{{useMaxWidth:false}}}});</script>
 </body></html>

@@ -193,6 +193,8 @@ uv run plsql-deps sqli --snapshot kfg.json --apex ./apex           # ... from DB
 
 Main options: `-o` writes to a file (all commands); `graph` takes `--format` (json, mermaid, dot, html), `--level` (object, subprogram), `--focus` and `--depth`; `impact` takes `--depth` and `--conservative`; `sqli` takes `--source`, `--format` (text, json, sarif), `--min-severity` and `--fail-on`. `uv run plsql-deps <command> --help` lists all of them.
 
+**Language.** Help texts, error messages, the `impact`, `unused` and `sqli` text output and the HTML report are in English or Hungarian: `--lang en|hu` on any command. Without it, Hungarian is used when `LC_ALL`, `LC_MESSAGES` or `LANG` starts with `hu`, English otherwise. JSON, SARIF, Mermaid and DOT output, object names, edge kinds, severities and the finding reasons (which JSON and SARIF carry too) are not translated. argparse's own error messages stay in English.
+
 Every command also runs directly against the database with `--schema` instead of `--snapshot`. A snapshot makes the analysis repeatable, easy to diff over time and usable in CI without database access.
 
 ## Limitations

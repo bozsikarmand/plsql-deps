@@ -193,6 +193,8 @@ uv run plsql-deps sqli --snapshot kfg.json --apex ./apex           # ... DBA_SOU
 
 Fő kapcsolók: a `-o` fájlba ír (minden parancsnál); a `graph` a `--format` (json, mermaid, dot, html), a `--level` (object, subprogram), a `--focus` és a `--depth` kapcsolót fogadja; az `impact` a `--depth` és a `--conservative` kapcsolót; az `sqli` a `--source`, a `--format` (text, json, sarif), a `--min-severity` és a `--fail-on` kapcsolót. Az `uv run plsql-deps <parancs> --help` mindet felsorolja.
 
+**Nyelv.** A súgó, a hibaüzenetek, az `impact`, az `unused` és az `sqli` szöveges kimenete, valamint a HTML-riport angolul vagy magyarul jelenik meg: bármely parancsnál `--lang en|hu`. Enélkül magyar, ha az `LC_ALL`, az `LC_MESSAGES` vagy a `LANG` `hu`-val kezdődik, egyébként angol. A JSON-, SARIF-, Mermaid- és DOT-kimenet, az objektumnevek, az élfajták, a súlyosságok és a találatok indoklása (amelyet a JSON és a SARIF is tartalmaz) nem fordul le. Az argparse saját hibaüzenetei angolok maradnak.
+
 Minden parancs közvetlenül az adatbázison is fut, ha `--snapshot` helyett `--schema` szerepel. A pillanatkép megismételhetővé teszi az elemzést, időben könnyen összehasonlíthatóvá, és adatbázis-hozzáférés nélkül CI-ban is használhatóvá.
 
 ## Korlátok

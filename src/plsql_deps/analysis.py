@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 
+from . import i18n
 from .graph import Graph
 
 # Types that are entry points by nature: nothing in the schema has to reference them.
@@ -88,7 +89,7 @@ def unused(g: Graph) -> list[Unused]:
         if n.kind != "object" or n.type in ENTRY_TYPES:
             continue
         if not any(e.src != n.id for e in inc_obj.get(n.id, [])):
-            result.append(Unused(n.id, n.type, "no reference from code, views, APEX or jobs"))
+            result.append(Unused(n.id, n.type, i18n.t("unused.object")))
 
     inc = g.incoming()
     for n in sorted(g.nodes.values(), key=lambda n: n.id):
@@ -96,5 +97,5 @@ def unused(g: Graph) -> list[Unused]:
             continue
         callers = [e for e in inc.get(n.id, []) if e.src != n.id]
         if not callers:
-            result.append(Unused(n.id, n.type, "subprogram not called inside the schema, APEX or jobs"))
+            result.append(Unused(n.id, n.type, i18n.t("unused.subprogram")))
     return result
