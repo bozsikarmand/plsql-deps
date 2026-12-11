@@ -224,7 +224,7 @@ examples/        Késésfigyelő-pillanatkép, APEX-export és generált kimenet
 ## Fejlesztés
 
 ```bash
-uv run pytest                  # 44 egységteszt egy kis fixture-sémán, adatbázis nélkül
+uv run pytest                  # 53 egységteszt egy kis fixture-sémán, adatbázis nélkül
 uv run pytest -m integration   # élő Oracle Free konténeren, a demo sémával
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```

@@ -224,7 +224,7 @@ examples/        Késésfigyelő snapshot, APEX export and generated output; sql
 ## Development
 
 ```bash
-uv run pytest                  # 44 unit tests on a small fixture schema, no database needed
+uv run pytest                  # 53 unit tests on a small fixture schema, no database needed
 uv run pytest -m integration   # against a live Oracle Free container with the demo schema
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
