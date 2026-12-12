@@ -17,9 +17,9 @@ It answers four questions before a change goes out:
 
 The database already knows object-level dependencies. `plsql-deps` adds the two things it does not track: **which subprogram** calls or reads what (from PL/Scope), and **what the APEX application and the scheduler jobs reference** in their embedded SQL and PL/SQL.
 
-## Example: the Késésfigyelő schema
+## Example: the Budapest Transit Delays schema
 
-The examples in [`examples/`](examples/) come from the schema of [Késésfigyelő APEX](https://github.com/bozsikarmand/budapest-transit-delays-apex) (kesesfigyelo-apex), a Budapest public transit delay monitor built entirely in Oracle Database and APEX (14 packages, 28 tables, 9 views, 9 scheduler jobs, an APEX application of 12 pages including the global and login pages, with an AI agent).
+The examples in [`examples/`](examples/) come from the schema of [Budapest Transit Delays APEX](https://github.com/bozsikarmand/budapest-transit-delays-apex) (kesesfigyelo-apex), a Budapest public transit delay monitor built entirely in Oracle Database and APEX (14 packages, 28 tables, 9 views, 9 scheduler jobs, an APEX application of 12 pages including the global and login pages, with an AI agent).
 
 What is affected if the stops table `KFG_ST_STOP` changes:
 
@@ -127,7 +127,7 @@ $ plsql-deps sqli --source examples/sqli-demo/db --apex examples/sqli-demo/apex
 ...
 ```
 
-Full output: [`report.txt`](examples/sqli-demo/report.txt), [`report.sarif`](examples/sqli-demo/report.sarif). With a snapshot, each finding also lists the APEX components and scheduler jobs that reach it through the call graph. The example snapshot holds no `DBA_SOURCE` text, so for the Késésfigyelő schema the package sources of kesesfigyelo-apex are passed with `--source` next to `--snapshot`; there the one finding is a nested batch-delete helper whose six call sites all pass constants, run by the `KFG_BUILD_METRICS` and `KFG_BUILD_FULL` jobs.
+Full output: [`report.txt`](examples/sqli-demo/report.txt), [`report.sarif`](examples/sqli-demo/report.sarif). With a snapshot, each finding also lists the APEX components and scheduler jobs that reach it through the call graph. The example snapshot holds no `DBA_SOURCE` text, so for the Budapest Transit Delays schema the package sources of kesesfigyelo-apex are passed with `--source` next to `--snapshot`; there the one finding is a nested batch-delete helper whose six call sites all pass constants, run by the `KFG_BUILD_METRICS` and `KFG_BUILD_FULL` jobs.
 
 In CI, `--fail-on high` makes the run fail and `--format sarif` produces a report that GitHub code scanning can show on pull requests:
 
@@ -218,7 +218,7 @@ src/plsql_deps/
   sqli.py        dynamic SQL tracing and severity rules
   render.py      Mermaid, DOT, JSON and HTML output
 tests/           unit tests and the integration test
-examples/        Késésfigyelő snapshot, APEX export and generated output; sqli-demo
+examples/        Budapest Transit Delays snapshot, APEX export and generated output; sqli-demo
 ```
 
 ## Development
