@@ -10,7 +10,7 @@ Dependency, impact and SQL injection analysis for Oracle PL/SQL schemas and the 
 
 It answers four questions before a change goes out:
 
-- **What breaks if I change this?** `impact` lists every package subprogram, view, APEX page component and scheduler job that uses a table, a package or a single procedure, directly or through a chain of calls.
+- **What breaks if I change this?** `impact` lists every package subprogram, object type method, view, APEX page component and scheduler job that uses a table, a package or a single procedure, directly or through a chain of calls.
 - **What does this schema look like?** `graph` draws the dependencies as Mermaid, Graphviz DOT, JSON or a self-contained HTML report.
 - **What is no longer used?** `unused` lists objects and subprograms nothing references, as candidates for review.
 - **Can this dynamic SQL be injected?** `sqli` traces every string that is executed (`EXECUTE IMMEDIATE`, `OPEN ... FOR`, `DBMS_SQL.PARSE`, `APEX_EXEC`, APEX "function body returning SQL") back to where its parts come from, and reports which APEX page or scheduler job reaches it.
@@ -143,12 +143,16 @@ In CI, `--fail-on high` makes the run fail and `--format sarif` produces a repor
 | Source | What it gives | Edge kind |
 |---|---|---|
 | `DBA_DEPENDENCIES` | object-level dependencies (package bodies are folded into their package) | `depends` |
-| PL/Scope `DBA_IDENTIFIERS` | which subprogram calls which subprogram | `calls` |
-| PL/Scope `DBA_IDENTIFIERS` + `DBA_STATEMENTS` | which subprogram reads or writes which table, view or sequence | `uses` |
+| PL/Scope `DBA_IDENTIFIERS` | which subprogram calls which subprogram, in packages and object types | `calls` |
+| PL/Scope `DBA_IDENTIFIERS` + `DBA_STATEMENTS` | which subprogram reads or writes which table, view or sequence, or refers to which object or collection type | `uses` |
+| PL/Scope `DBA_IDENTIFIERS` | which object type is created under which supertype | `inherits` |
+| the two above | which subtype method may run when the supertype's method is called | `override` |
 | `DBA_SCHEDULER_JOBS` | which package or procedure a job runs | `job` |
 | APEX export | which page, region, process or AI agent tool references which object | `apex` |
 
 The PL/Scope walk follows each identifier's context up to the subprogram that contains it. With `STATEMENTS:ALL` the context of a table reference is the SQL statement, so the statements are read as well.
+
+**Object types.** For a call such as `item.do_execute()` PL/Scope names the method of the declared type, while the method that runs may belong to a subtype. The `override` edge leads from the supertype's method to the nearest method of the same name in each subtype, so `impact` on an overriding method also finds the callers of the supertype's method. It marks a possible call, not a certain one, and is drawn dashed.
 
 **APEX exports.** Both layouts are supported. In the readable `.apx` export (APEX 24.2 and later) components open with `type id (` and code sits in fenced `sql` or `plsql` blocks; each block is attributed to the innermost named component, for example `page 2 / region megallo-report`. In the classic split export (`apex export -split`) each `create_*` call is one component. Comments, string literals and bind variables are removed before names are matched.
 
@@ -173,10 +177,26 @@ Connection settings come from `PLSQL_DEPS_USER`, `PLSQL_DEPS_PASSWORD` and `PLSQ
 
 ```sql
 alter session set plscope_settings = 'IDENTIFIERS:ALL, STATEMENTS:ALL';
+declare
+  has_dependents exception;
+  pragma exception_init(has_dependents, -2311);
+begin
+  for t in (select object_name, object_type from user_objects
+             where object_type in ('TYPE', 'TYPE BODY') order by object_type, object_name) loop
+    begin
+      execute immediate 'alter type "' || t.object_name || '" compile '
+        || case t.object_type when 'TYPE' then 'specification' else 'body' end;
+    exception
+      when has_dependents then
+        dbms_output.put_line('skipped: ' || t.object_name);
+    end;
+  end loop;
+end;
+/
 exec dbms_utility.compile_schema(schema => user, compile_all => true, reuse_settings => false)
 ```
 
-Without PL/Scope the analysis still works at object level.
+`compile_schema` skips object types, so they are compiled first. Oracle refuses to recompile a type specification that a table uses (ORA-02311); such a type has no supertype, attribute or parameter references in the graph unless the setting was on when it was created. Without PL/Scope the analysis still works at object level.
 
 **3. Run it.**
 
@@ -201,6 +221,8 @@ Every command also runs directly against the database with `--schema` instead of
 
 - Dynamic SQL (`EXECUTE IMMEDIATE` with built strings) is invisible to both the dictionary and PL/Scope, so the graph does not see what it references. The same is true for code in other schemas and in applications outside APEX. `unused` therefore lists candidates, not verdicts.
 - `sqli` is a static check with a small PL/SQL reader, not a full parser or a data-flow engine. It follows values within one source unit (a package body, a script, an APEX code block); a parameter of a public subprogram is reported as high even if every real caller is safe, and values passed between packages are not followed. Treat findings as review items.
+- Overloaded subprograms share one node, because nodes are identified by name. For the same reason a subtype method that has the name of a supertype method but does not override it also gets an `override` edge.
+- The database calls `MAP` and `ORDER` methods itself when it compares objects, so `unused` may list them.
 - Objects in other schemas are recorded as external dependencies, not followed.
 - In the APEX export, references are found by name matching against the schema's objects; a column alias or a variable with the same name as a table would match too.
 

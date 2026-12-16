@@ -2,13 +2,15 @@
 
 Nodes
   object      a table, view, package, type, ... of the schema ("KFG_PARSE")
-  subprogram  a procedure or function inside a package ("KFG_PARSE.RUN")
+  subprogram  a procedure or function inside a package or an object type ("KFG_PARSE.RUN")
   apex        an APEX component ("apex:page 2 / region headway-report")
   job         a scheduler job ("job:KFG_FETCH_RT")
 
 Edges point from the user to what it uses: A -> B means "A breaks if B changes".
-Kinds: depends (database dependency), calls (PL/Scope call), uses (PL/Scope SQL
-reference), apex (embedded APEX code), job (scheduler job action).
+Kinds: depends (database dependency), calls (PL/Scope call), uses (PL/Scope
+reference to a table, view, sequence or type), inherits (subtype -> supertype),
+override (supertype method -> the subtype method that may run in its place),
+apex (embedded APEX code), job (scheduler job action).
 """
 
 from __future__ import annotations
@@ -29,6 +31,8 @@ def is_generated(name: str) -> bool:
     return name.startswith(_GENERATED_PREFIXES)
 
 
+# Units that can hold subprograms.
+CONTAINER_TYPES = {"PACKAGE", "PACKAGE BODY", "TYPE", "TYPE BODY"}
 SQL_OBJECT_TYPES = {"TABLE", "VIEW", "SEQUENCE", "SYNONYM", "MATERIALIZED VIEW"}
 
 
@@ -55,8 +59,11 @@ class Graph:
     nodes: dict[str, Node] = field(default_factory=dict)
     edges: set[Edge] = field(default_factory=set)
     external: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    type_names: set[str] = field(default_factory=set)  # object types, also when not in `nodes`
 
     def add_node(self, node: Node) -> None:
+        if node.kind == "object" and node.type == "TYPE":
+            self.type_names.add(node.id)
         self.nodes.setdefault(node.id, node)
 
     def add_edge(self, src: str, dst: str, kind: str, detail: str = "") -> None:
@@ -83,7 +90,7 @@ class Graph:
         return g
 
     def subgraph(self, keep: set[str]) -> Graph:
-        g = Graph(self.schema, external=self.external)
+        g = Graph(self.schema, external=self.external, type_names=set(self.type_names))
         for nid in keep:
             if nid in self.nodes:
                 g.add_node(self.nodes[nid])
@@ -92,6 +99,10 @@ class Graph:
                 g.edges.add(e)
         return g
 
+    def in_type(self, node_id: str) -> bool:
+        """Whether a node is a method of an object type (not a packaged subprogram)."""
+        return (self.nodes[node_id].parent or "") in self.type_names
+
     def incoming(self) -> dict[str, list[Edge]]:
         inc: dict[str, list[Edge]] = defaultdict(list)
         for e in self.edges:
@@ -99,8 +110,14 @@ class Graph:
         return inc
 
 
-def _enclosing_subprograms(idents: list[Identifier]) -> dict[tuple[str, str, int], str]:
-    """Map each usage to the subprogram it occurs in (via usage_context_id)."""
+def _enclosing_subprograms(
+    idents: list[Identifier], usages: tuple[str, ...] = ("DEFINITION",)
+) -> dict[tuple[str, str, int], str]:
+    """Map each usage to the subprogram it occurs in (via usage_context_id).
+
+    With "DECLARATION" in `usages`, the parameters in a specification belong to
+    their subprogram as well.
+    """
     by_unit: dict[tuple[str, str], dict[int, Identifier]] = defaultdict(dict)
     for i in idents:
         by_unit[(i.object, i.object_type)][i.usage_id] = i
@@ -109,11 +126,33 @@ def _enclosing_subprograms(idents: list[Identifier]) -> dict[tuple[str, str, int
         for uid in rows:
             cur, hops = rows.get(uid), 0
             while cur and hops < 200:
-                if cur.usage == "DEFINITION" and cur.type in SUBPROGRAM_TYPES:
+                if cur.usage in usages and cur.type in SUBPROGRAM_TYPES:
                     result[(obj, otype, uid)] = cur.name
                     break
                 cur, hops = rows.get(cur.context_id), hops + 1
     return result
+
+
+def _supertypes(snap: Snapshot, type_sigs: dict[str, str]) -> dict[str, str]:
+    """Subtype -> supertype, for object types created with UNDER.
+
+    PL/Scope records the supertype as a reference directly under the declaration
+    of the object type; attributes and method parameters are nested deeper.
+    """
+    decl = {
+        (i.object, i.usage_id)
+        for i in snap.identifiers
+        if i.object_type == "TYPE" and i.usage == "DECLARATION" and i.type == "OBJECT" and i.name == i.object
+    }
+    return {
+        i.object: type_sigs[i.signature]
+        for i in snap.identifiers
+        if i.object_type == "TYPE"
+        and i.usage == "REFERENCE"
+        and i.type == "OBJECT"
+        and (i.object, i.context_id) in decl
+        and i.signature in type_sigs
+    }
 
 
 def build(snap: Snapshot, apex_refs: list[ApexRef] | None = None) -> Graph:
@@ -125,13 +164,14 @@ def build(snap: Snapshot, apex_refs: list[ApexRef] | None = None) -> Graph:
         if typ in GRAPH_TYPES and not is_generated(o.name):
             g.add_node(Node(o.name, "object", typ, o.name))
 
-    # Public and private subprograms of packages (DEFINITION in the body, DECLARATION in the spec).
+    # Public and private subprograms of packages and object types
+    # (DEFINITION in the body, DECLARATION in the spec).
     members: dict[str, set[str]] = defaultdict(set)
     for i in snap.identifiers:
         if (
             i.type in SUBPROGRAM_TYPES
             and i.usage in ("DECLARATION", "DEFINITION")
-            and i.object_type in ("PACKAGE", "PACKAGE BODY")
+            and i.object_type in CONTAINER_TYPES
             and i.object in g.nodes
         ):
             sid = f"{i.object}.{i.name}"
@@ -163,16 +203,42 @@ def build(snap: Snapshot, apex_refs: list[ApexRef] | None = None) -> Graph:
         elif i.usage == "REFERENCE" and i.type in SQL_OBJECT_TYPES and i.name in g.nodes:
             g.add_edge(caller, i.name, "uses", f"line {i.line}")
 
+    # 3) Object types: who uses them, who inherits from them, which methods are overridden.
+    type_sigs = {
+        i.signature: i.object
+        for i in snap.identifiers
+        if i.object_type == "TYPE" and i.usage == "DECLARATION" and i.name == i.object and i.object in g.nodes
+        if i.type not in SUBPROGRAM_TYPES  # a constructor has the name of its type
+    }
+    supertypes = _supertypes(snap, type_sigs)
+    declaring = _enclosing_subprograms(snap.identifiers, ("DEFINITION", "DECLARATION")) if type_sigs else {}
+    for i in snap.identifiers:
+        used = type_sigs.get(i.signature)
+        if used is None or i.usage not in ("REFERENCE", "CALL") or used == i.object:
+            continue
+        sub = declaring.get((i.object, i.object_type, i.usage_id))
+        caller = f"{i.object}.{sub}" if sub and f"{i.object}.{sub}" in g.nodes else i.object
+        if caller != i.object or used != supertypes.get(i.object):
+            g.add_edge(caller, used, "uses", f"line {i.line}")
+    for subtype, supertype in supertypes.items():
+        g.add_edge(subtype, supertype, "inherits")
+        for name in members.get(subtype, ()):
+            ancestor: str | None = supertype
+            while ancestor and name not in members.get(ancestor, ()):
+                ancestor = supertypes.get(ancestor)
+            if ancestor:
+                g.add_edge(f"{ancestor}.{name}", f"{subtype}.{name}", "override")
+
     objects = {n.id for n in g.nodes.values() if n.kind == "object"}
 
-    # 3) Scheduler jobs.
+    # 4) Scheduler jobs.
     for j in snap.jobs:
         jid = f"job:{j.name}"
         g.add_node(Node(jid, "job", "JOB", j.name))
         for obj, member, _ in find_refs(j.action, schema, objects, members):
             g.add_edge(jid, f"{obj}.{member}" if member else obj, "job", j.type)
 
-    # 4) APEX components.
+    # 5) APEX components.
     for r in apex_refs or []:
         aid = f"apex:{r.component}"
         g.add_node(Node(aid, "apex", r.component.split(" / ")[-1].split(" ")[0], r.label or r.component))

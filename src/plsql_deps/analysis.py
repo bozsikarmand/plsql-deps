@@ -36,9 +36,9 @@ def resolve(g: Graph, name: str) -> list[str]:
 def impact(g: Graph, targets: list[str], max_depth: int = 50, conservative: bool = False) -> list[Affected]:
     """Everything that (transitively) uses one of the targets, nearest first.
 
-    Precise mode (default): a package with PL/Scope data is listed when a
-    database dependency reaches it (it gets recompiled), but the change spreads
-    further only through the subprograms that really call or use the target.
+    Precise mode (default): a package or object type with PL/Scope data is listed
+    when a database dependency reaches it (it gets recompiled), but the change
+    spreads further only through the subprograms that really call or use the target.
     Conservative mode follows the full object-level invalidation chain.
     """
     inc = g.incoming()
@@ -60,7 +60,7 @@ def impact(g: Graph, targets: list[str], max_depth: int = 50, conservative: bool
         if node in targets or conservative:
             for child in children.get(node, []):
                 queue.appendleft((child, dist, True))
-        for e in sorted(inc.get(node, []), key=lambda e: e.src):
+        for e in sorted(inc.get(node, []), key=lambda e: (e.src, e.kind)):
             precise_pkg = not conservative and e.kind == "depends" and bool(children.get(e.src))
             if e.src not in reported:
                 reported.add(e.src)
@@ -77,7 +77,7 @@ class Unused:
 
 
 def unused(g: Graph) -> list[Unused]:
-    """Objects nothing references, and package subprograms nothing calls.
+    """Objects nothing references, and subprograms nothing calls.
 
     These are candidates, not verdicts: code outside the schema (other schemas,
     external applications, dynamic SQL) is not visible to the analysis.
@@ -88,7 +88,8 @@ def unused(g: Graph) -> list[Unused]:
     for n in sorted(obj.nodes.values(), key=lambda n: (n.type, n.id)):
         if n.kind != "object" or n.type in ENTRY_TYPES:
             continue
-        if not any(e.src != n.id for e in inc_obj.get(n.id, [])):
+        # A supertype does not need its subtypes: an override edge is not a reference.
+        if not any(e.src != n.id and e.kind != "override" for e in inc_obj.get(n.id, [])):
             result.append(Unused(n.id, n.type, i18n.t("unused.object")))
 
     inc = g.incoming()

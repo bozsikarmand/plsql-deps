@@ -10,7 +10,7 @@ Függőség-, hatás- és SQL-injection-elemzés Oracle PL/SQL sémákhoz és a 
 
 Négy kérdésre ad választ, mielőtt egy módosítás élesbe kerül:
 
-- **Mi romlik el, ha ezt módosítom?** Az `impact` felsorol minden csomagbeli alprogramot, nézetet, APEX-oldalkomponenst és ütemezett jobot, amely közvetlenül vagy hívásláncon keresztül használ egy táblát, egy csomagot vagy egyetlen eljárást.
+- **Mi romlik el, ha ezt módosítom?** Az `impact` felsorol minden csomagbeli alprogramot, objektumtípus-metódust, nézetet, APEX-oldalkomponenst és ütemezett jobot, amely közvetlenül vagy hívásláncon keresztül használ egy táblát, egy csomagot vagy egyetlen eljárást.
 - **Hogyan néz ki ez a séma?** A `graph` a függőségeket Mermaid, Graphviz DOT, JSON vagy önálló HTML-riport formában rajzolja ki.
 - **Mit nem használ már semmi?** Az `unused` felsorolja azokat az objektumokat és alprogramokat, amelyekre semmi nem hivatkozik, átnézendő jelöltként.
 - **Injektálható ez a dinamikus SQL?** Az `sqli` minden végrehajtott sztringet (`EXECUTE IMMEDIATE`, `OPEN ... FOR`, `DBMS_SQL.PARSE`, `APEX_EXEC`, APEX „function body returning SQL”) visszakövet addig, ahonnan a részei származnak, és jelzi, melyik APEX-oldal vagy ütemezett job éri el.
@@ -143,12 +143,16 @@ CI-ban a `--fail-on high` sikertelenné teszi a futást, a `--format sarif` pedi
 | Forrás | Mit ad | Éltípus |
 |---|---|---|
 | `DBA_DEPENDENCIES` | objektumszintű függőségek (a csomagtörzsek a csomagjukba olvadnak) | `depends` |
-| PL/Scope `DBA_IDENTIFIERS` | melyik alprogram melyik alprogramot hívja | `calls` |
-| PL/Scope `DBA_IDENTIFIERS` + `DBA_STATEMENTS` | melyik alprogram melyik táblát, nézetet vagy szekvenciát olvassa vagy írja | `uses` |
+| PL/Scope `DBA_IDENTIFIERS` | melyik alprogram melyik alprogramot hívja, csomagokban és objektumtípusokban | `calls` |
+| PL/Scope `DBA_IDENTIFIERS` + `DBA_STATEMENTS` | melyik alprogram melyik táblát, nézetet vagy szekvenciát olvassa vagy írja, illetve melyik objektum- vagy kollekciótípusra hivatkozik | `uses` |
+| PL/Scope `DBA_IDENTIFIERS` | melyik objektumtípusnak melyik az őstípusa | `inherits` |
+| az előző kettő | az őstípus metódusának hívásakor melyik altípus metódusa futhat | `override` |
 | `DBA_SCHEDULER_JOBS` | melyik csomagot vagy eljárást futtatja egy job | `job` |
 | APEX-export | melyik oldal, régió, folyamat vagy AI-ügynök-eszköz melyik objektumra hivatkozik | `apex` |
 
 A PL/Scope-bejárás minden azonosító kontextusát felfelé követi az őt tartalmazó alprogramig. `STATEMENTS:ALL` beállítás mellett egy táblahivatkozás kontextusa az SQL-utasítás, ezért az utasításokat is beolvassa.
+
+**Objektumtípusok.** Egy `item.do_execute()` jellegű hívásnál a PL/Scope a deklarált típus metódusát nevezi meg, a ténylegesen futó metódus viszont egy altípusé is lehet. Az `override` él az őstípus metódusától vezet az egyes altípusok legközelebbi azonos nevű metódusához, így az `impact` egy felüldefiniáló metódusnál az őstípus metódusának hívóit is megtalálja. Lehetséges hívást jelöl, nem biztosat, ezért szaggatott vonallal jelenik meg.
 
 **APEX-exportok.** Mindkét formátum támogatott. Az olvasható `.apx` exportban (APEX 24.2-től) a komponensek `type id (` formában nyílnak, a kód pedig `sql` vagy `plsql` jelölésű kódblokkokban van; minden blokk a legbelső névvel ellátott komponenshez tartozik, például `page 2 / region megallo-report`. A klasszikus darabolt exportban (`apex export -split`) minden `create_*` hívás egy komponens. A nevek egyeztetése előtt a megjegyzések, a sztringliterálok és a kötött változók kikerülnek a szövegből.
 
@@ -173,10 +177,26 @@ A kapcsolódási adatok a `PLSQL_DEPS_USER`, `PLSQL_DEPS_PASSWORD` és `PLSQL_DE
 
 ```sql
 alter session set plscope_settings = 'IDENTIFIERS:ALL, STATEMENTS:ALL';
+declare
+  has_dependents exception;
+  pragma exception_init(has_dependents, -2311);
+begin
+  for t in (select object_name, object_type from user_objects
+             where object_type in ('TYPE', 'TYPE BODY') order by object_type, object_name) loop
+    begin
+      execute immediate 'alter type "' || t.object_name || '" compile '
+        || case t.object_type when 'TYPE' then 'specification' else 'body' end;
+    exception
+      when has_dependents then
+        dbms_output.put_line('skipped: ' || t.object_name);
+    end;
+  end loop;
+end;
+/
 exec dbms_utility.compile_schema(schema => user, compile_all => true, reuse_settings => false)
 ```
 
-PL/Scope nélkül az elemzés objektumszinten továbbra is működik.
+A `compile_schema` az objektumtípusokat kihagyja, ezért azokat előbb kell lefordítani. Az olyan típus specifikációját, amelyet tábla használ, az Oracle nem fordítja újra (ORA-02311); az ilyen típusnak csak akkor látszanak a gráfban az őstípus-, attribútum- és paraméterhivatkozásai, ha a beállítás már a létrehozásakor be volt kapcsolva. PL/Scope nélkül az elemzés objektumszinten továbbra is működik.
 
 **3. Futtatás.**
 
@@ -201,6 +221,8 @@ Minden parancs közvetlenül az adatbázison is fut, ha `--snapshot` helyett `--
 
 - A dinamikus SQL (`EXECUTE IMMEDIATE` összerakott sztringekkel) sem az adatszótár, sem a PL/Scope számára nem látható, így a gráf nem látja, mire hivatkozik. Ugyanez igaz más sémák kódjára és az APEX-en kívüli alkalmazásokra. Az `unused` ezért jelölteket sorol fel, nem ítéletet mond.
 - Az `sqli` statikus ellenőrzés egy kis PL/SQL-olvasóval, nem teljes értékű elemző és nem adatfolyam-motor. Az értékeket egy forrásegységen (csomagtörzs, szkript, APEX-kódblokk) belül követi; egy nyilvános alprogram paraméterét akkor is magasnak jelzi, ha minden valódi hívó biztonságos, a csomagok között átadott értékeket pedig nem követi. A találatok átnézendő tételek.
+- A túlterhelt alprogramok egy csomópontba kerülnek, mert a csomópontokat a nevük azonosítja. Ugyanezért az altípus olyan metódusa is `override` élt kap, amely csak azonos nevű az őstípuséval, de nem definiálja felül.
+- A `MAP` és `ORDER` metódusokat objektumok összehasonlításakor maga az adatbázis hívja, ezért az `unused` felsorolhatja őket.
 - A más sémákban lévő objektumokat külső függőségként rögzíti, nem követi tovább.
 - Az APEX-exportban a hivatkozásokat a séma objektumaival való névegyezés alapján találja meg; egy táblával azonos nevű oszlopalias vagy változó is egyezést ad.
 

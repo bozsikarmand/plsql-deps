@@ -30,7 +30,9 @@ def _key(g: Graph, node_id: str) -> str:
     n = g.nodes[node_id]
     if n.kind in ("job", "apex"):
         return n.kind
-    return "PACKAGE" if n.kind == "subprogram" else n.type
+    if n.kind == "subprogram":
+        return "TYPE" if g.in_type(node_id) else "PACKAGE"
+    return n.type
 
 
 def _cls(g: Graph, node_id: str) -> str:
@@ -38,11 +40,11 @@ def _cls(g: Graph, node_id: str) -> str:
 
 
 def _pairs(g: Graph) -> list[tuple[str, str, bool]]:
-    """One drawn edge per (src, dst); dashed when it comes only from APEX or a job."""
+    """One drawn edge per (src, dst); dashed when it comes only from APEX, a job or an override."""
     kinds: dict[tuple[str, str], set[str]] = {}
     for e in g.edges:
         kinds.setdefault((e.src, e.dst), set()).add(e.kind)
-    return [(s, d, k <= {"apex", "job"}) for (s, d), k in sorted(kinds.items())]
+    return [(s, d, k <= {"apex", "job", "override"}) for (s, d), k in sorted(kinds.items())]
 
 
 def to_json(g: Graph) -> str:
