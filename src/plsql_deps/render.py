@@ -8,7 +8,7 @@ import re
 from collections import Counter
 
 from .analysis import Affected, Unused
-from .graph import Graph
+from .graph import Graph, edge_key
 from .i18n import get_lang, t
 
 _STYLE = {
@@ -52,7 +52,7 @@ def to_json(g: Graph) -> str:
         {
             "schema": g.schema,
             "nodes": [vars(n) for n in sorted(g.nodes.values(), key=lambda n: n.id)],
-            "edges": [vars(e) for e in sorted(g.edges, key=lambda e: (e.src, e.dst, e.kind))],
+            "edges": [vars(e) for e in sorted(g.edges, key=edge_key)],
             "external": {k: sorted(v) for k, v in sorted(g.external.items())},
         },
         ensure_ascii=False,
@@ -122,7 +122,7 @@ def to_html(g: Graph, title: str) -> str:
     counts = Counter(n.type if n.kind == "object" else n.kind for n in g.nodes.values())
     edge_counts = Counter(e.kind for e in g.edges)
     rows = []
-    for e in sorted(g.edges, key=lambda e: (e.src, e.dst)):
+    for e in sorted(g.edges, key=edge_key):
         rows.append(
             f"<tr><td>{html.escape(g.nodes[e.src].label)}</td><td>{e.kind}</td>"
             f"<td>{html.escape(g.nodes[e.dst].label)}</td><td>{html.escape(e.detail)}</td></tr>"

@@ -15,6 +15,7 @@ apex (embedded APEX code), job (scheduler job action).
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -53,6 +54,15 @@ class Edge:
     detail: str = ""
 
 
+def edge_key(e: Edge) -> tuple[str, str, str, int, str]:
+    """Total order of edges, so that outputs do not depend on set iteration order.
+
+    Line details sort by number ("line 9" before "line 10").
+    """
+    m = re.fullmatch(r"line (\d+)", e.detail)
+    return (e.src, e.dst, e.kind, int(m.group(1)) if m else -1, e.detail)
+
+
 @dataclass
 class Graph:
     schema: str
@@ -82,7 +92,7 @@ class Graph:
             if n.kind != "subprogram":
                 g.add_node(n)
         seen: set[tuple[str, str, str]] = set()
-        for e in sorted(self.edges, key=lambda e: (e.src, e.dst, e.kind)):
+        for e in sorted(self.edges, key=edge_key):
             s, d = self.owner_of(e.src), self.owner_of(e.dst)
             if s != d and (s, d, e.kind) not in seen:
                 seen.add((s, d, e.kind))

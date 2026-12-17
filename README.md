@@ -154,6 +154,8 @@ The PL/Scope walk follows each identifier's context up to the subprogram that co
 
 **Object types.** For a call such as `item.do_execute()` PL/Scope names the method of the declared type, while the method that runs may belong to a subtype. The `override` edge leads from the supertype's method to the nearest method of the same name in each subtype, so `impact` on an overriding method also finds the callers of the supertype's method. It marks a possible call, not a certain one, and is drawn dashed.
 
+**Stable output.** The same snapshot and export give byte-identical output on every run, so generated files can be committed and diffed. Edges are sorted by source, target, kind and line number. When several references collapse into one object-level edge, it keeps the detail of the first of them in this order.
+
 **APEX exports.** Both layouts are supported. In the readable `.apx` export (APEX 24.2 and later) components open with `type id (` and code sits in fenced `sql` or `plsql` blocks; each block is attributed to the innermost named component, for example `page 2 / region megallo-report`. In the classic split export (`apex export -split`) each `create_*` call is one component. Comments, string literals and bind variables are removed before names are matched.
 
 ## Getting started

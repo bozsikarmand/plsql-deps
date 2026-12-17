@@ -1019,7 +1019,7 @@
    "src": "KFG_FETCH",
    "dst": "KFG_RT_RAW",
    "kind": "uses",
-   "detail": "line 124"
+   "detail": "line 111"
   },
   {
    "src": "KFG_FETCH",
@@ -1043,7 +1043,7 @@
    "src": "KFG_GTFS_RT",
    "dst": "KFG_ENTITY_SELECTOR",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "KFG_GTFS_RT",
@@ -1067,7 +1067,7 @@
    "src": "KFG_GTFS_RT",
    "dst": "KFG_POSITION",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "KFG_GTFS_RT",
@@ -1085,7 +1085,7 @@
    "src": "KFG_GTFS_RT",
    "dst": "KFG_STOP_TIME_EVENT",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "KFG_GTFS_RT",
@@ -1115,19 +1115,19 @@
    "src": "KFG_GTFS_RT",
    "dst": "KFG_TRIP_DESCRIPTOR",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "KFG_GTFS_RT",
    "dst": "KFG_TRIP_UPDATE",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "KFG_GTFS_RT",
    "dst": "KFG_VEHICLE_DESCRIPTOR",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "KFG_GTFS_RT",
@@ -1193,7 +1193,7 @@
    "src": "KFG_GTFS_STATIC",
    "dst": "KFG_RT_RAW",
    "kind": "uses",
-   "detail": "line 420"
+   "detail": "line 284"
   },
   {
    "src": "KFG_GTFS_STATIC",
@@ -1253,7 +1253,7 @@
    "src": "KFG_GTFS_STATIC",
    "dst": "KFG_ST_STOP_TIME",
    "kind": "uses",
-   "detail": "line 400"
+   "detail": "line 352"
   },
   {
    "src": "KFG_GTFS_STATIC",
@@ -1379,7 +1379,7 @@
    "src": "KFG_METRICS",
    "dst": "KFG_ALERT_FEED",
    "kind": "uses",
-   "detail": "line 488"
+   "detail": "line 483"
   },
   {
    "src": "KFG_METRICS",
@@ -1475,7 +1475,7 @@
    "src": "KFG_METRICS",
    "dst": "KFG_RT_RAW",
    "kind": "uses",
-   "detail": "line 155"
+   "detail": "line 150"
   },
   {
    "src": "KFG_METRICS",
@@ -1571,7 +1571,7 @@
    "src": "KFG_METRICS",
    "dst": "KFG_TRIP_MAP",
    "kind": "uses",
-   "detail": "line 466"
+   "detail": "line 447"
   },
   {
    "src": "KFG_METRICS",
@@ -1775,7 +1775,7 @@
    "src": "KFG_PARSE",
    "dst": "KFG_ST_TRIP",
    "kind": "uses",
-   "detail": "line 29"
+   "detail": "line 24"
   },
   {
    "src": "KFG_PARSE",
@@ -1847,7 +1847,7 @@
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_AGG_ROUTE_HOUR",
    "kind": "uses",
-   "detail": "line 140"
+   "detail": "line 125"
   },
   {
    "src": "KFG_TEST_ANAL",
@@ -1883,7 +1883,7 @@
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_PRED_NEXT",
    "kind": "uses",
-   "detail": "line 146"
+   "detail": "line 129"
   },
   {
    "src": "KFG_TEST_ANAL",
@@ -1895,7 +1895,7 @@
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_RT_RAW",
    "kind": "uses",
-   "detail": "line 58"
+   "detail": "line 32"
   },
   {
    "src": "KFG_TEST_ANAL",
@@ -1907,7 +1907,7 @@
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_RT_TRIP_UPDATE",
    "kind": "uses",
-   "detail": "line 101"
+   "detail": "line 81"
   },
   {
    "src": "KFG_TEST_ANAL",
@@ -1943,13 +1943,13 @@
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_ST_TRIP",
    "kind": "uses",
-   "detail": "line 11"
+   "detail": "line 10"
   },
   {
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_TEST",
    "kind": "calls",
-   "detail": "line 54"
+   "detail": "line 53"
   },
   {
    "src": "KFG_TEST_ANAL",
@@ -1967,7 +1967,7 @@
    "src": "KFG_TEST_ANAL",
    "dst": "KFG_TRIP_MAP",
    "kind": "uses",
-   "detail": "line 100"
+   "detail": "line 89"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -1985,7 +1985,7 @@
    "src": "KFG_TEST_FETCH_PARSE",
    "dst": "KFG_PARSE",
    "kind": "calls",
-   "detail": "line 76"
+   "detail": "line 58"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -2003,7 +2003,7 @@
    "src": "KFG_TEST_FETCH_PARSE",
    "dst": "KFG_RT_RAW",
    "kind": "uses",
-   "detail": "line 72"
+   "detail": "line 54"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -2015,7 +2015,7 @@
    "src": "KFG_TEST_FETCH_PARSE",
    "dst": "KFG_RT_STOP_TIME_UPDATE",
    "kind": "uses",
-   "detail": "line 103"
+   "detail": "line 66"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -2027,7 +2027,7 @@
    "src": "KFG_TEST_FETCH_PARSE",
    "dst": "KFG_RT_TRIP_UPDATE",
    "kind": "uses",
-   "detail": "line 104"
+   "detail": "line 60"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -2039,7 +2039,7 @@
    "src": "KFG_TEST_FETCH_PARSE",
    "dst": "KFG_ST_ROUTE",
    "kind": "uses",
-   "detail": "line 10"
+   "detail": "line 9"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -2057,7 +2057,7 @@
    "src": "KFG_TEST_FETCH_PARSE",
    "dst": "KFG_TEST",
    "kind": "calls",
-   "detail": "line 70"
+   "detail": "line 61"
   },
   {
    "src": "KFG_TEST_FETCH_PARSE",
@@ -2135,7 +2135,7 @@
    "src": "KFG_TEST_GTFS_RT",
    "dst": "KFG_TEST",
    "kind": "calls",
-   "detail": "line 74"
+   "detail": "line 69"
   },
   {
    "src": "KFG_TEST_GTFS_RT",
@@ -2201,7 +2201,7 @@
    "src": "KFG_TEST_METRICS",
    "dst": "KFG_CHOSEN_ROUTE",
    "kind": "uses",
-   "detail": "line 82"
+   "detail": "line 31"
   },
   {
    "src": "KFG_TEST_METRICS",
@@ -2249,7 +2249,7 @@
    "src": "KFG_TEST_METRICS",
    "dst": "KFG_RT_STOP_TIME_UPDATE",
    "kind": "uses",
-   "detail": "line 79"
+   "detail": "line 38"
   },
   {
    "src": "KFG_TEST_METRICS",
@@ -2261,7 +2261,7 @@
    "src": "KFG_TEST_METRICS",
    "dst": "KFG_RT_TRIP_UPDATE",
    "kind": "uses",
-   "detail": "line 91"
+   "detail": "line 35"
   },
   {
    "src": "KFG_TEST_METRICS",
@@ -2273,7 +2273,7 @@
    "src": "KFG_TEST_METRICS",
    "dst": "KFG_ST_ROUTE",
    "kind": "uses",
-   "detail": "line 84"
+   "detail": "line 29"
   },
   {
    "src": "KFG_TEST_METRICS",
@@ -2285,7 +2285,7 @@
    "src": "KFG_TEST_METRICS",
    "dst": "KFG_ST_TRIP",
    "kind": "uses",
-   "detail": "line 83"
+   "detail": "line 30"
   },
   {
    "src": "KFG_TEST_METRICS",
@@ -2441,7 +2441,7 @@
    "src": "KFG_ZIP",
    "dst": "KFG_VARCHAR_LIST",
    "kind": "depends",
-   "detail": "body"
+   "detail": ""
   },
   {
    "src": "apex:aiAgent kfg-asszisztens / tool hianyzo-jaratok",
@@ -2549,7 +2549,7 @@
    "src": "apex:page 1 / region kpik",
    "dst": "KFG_VW_UPTIME",
    "kind": "apex",
-   "detail": "pages/p00001-home.apx:161"
+   "detail": "pages/p00001-home.apx:155"
   },
   {
    "src": "apex:page 1 / region napi-digest",

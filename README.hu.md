@@ -154,6 +154,8 @@ A PL/Scope-bejárás minden azonosító kontextusát felfelé követi az őt tar
 
 **Objektumtípusok.** Egy `item.do_execute()` jellegű hívásnál a PL/Scope a deklarált típus metódusát nevezi meg, a ténylegesen futó metódus viszont egy altípusé is lehet. Az `override` él az őstípus metódusától vezet az egyes altípusok legközelebbi azonos nevű metódusához, így az `impact` egy felüldefiniáló metódusnál az őstípus metódusának hívóit is megtalálja. Lehetséges hívást jelöl, nem biztosat, ezért szaggatott vonallal jelenik meg.
 
+**Stabil kimenet.** Ugyanabból a pillanatképből és exportból minden futás bájtra azonos kimenetet ad, így a generált fájlok commitolhatók és összevethetők. Az élek forrás, cél, fajta és sorszám szerint rendezettek. Ha több hivatkozás egyetlen objektumszintű éllé olvad össze, az él az e sorrendben első hivatkozás részletét tartja meg.
+
 **APEX-exportok.** Mindkét formátum támogatott. Az olvasható `.apx` exportban (APEX 24.2-től) a komponensek `type id (` formában nyílnak, a kód pedig `sql` vagy `plsql` jelölésű kódblokkokban van; minden blokk a legbelső névvel ellátott komponenshez tartozik, például `page 2 / region megallo-report`. A klasszikus darabolt exportban (`apex export -split`) minden `create_*` hívás egy komponens. A nevek egyeztetése előtt a megjegyzések, a sztringliterálok és a kötött változók kikerülnek a szövegből.
 
 ## Első lépések

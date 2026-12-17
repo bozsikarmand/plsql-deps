@@ -6,7 +6,7 @@ from collections import deque
 from dataclasses import dataclass
 
 from . import i18n
-from .graph import Graph
+from .graph import Graph, edge_key
 
 # Types that are entry points by nature: nothing in the schema has to reference them.
 ENTRY_KINDS = {"apex", "job"}
@@ -60,7 +60,7 @@ def impact(g: Graph, targets: list[str], max_depth: int = 50, conservative: bool
         if node in targets or conservative:
             for child in children.get(node, []):
                 queue.appendleft((child, dist, True))
-        for e in sorted(inc.get(node, []), key=lambda e: (e.src, e.kind)):
+        for e in sorted(inc.get(node, []), key=lambda e: (e.src, e.kind, *edge_key(e)[3:])):
             precise_pkg = not conservative and e.kind == "depends" and bool(children.get(e.src))
             if e.src not in reported:
                 reported.add(e.src)
