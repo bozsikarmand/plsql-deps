@@ -39,6 +39,8 @@ _NUMERIC = re.compile(
     r"|BINARY_FLOAT|BINARY_DOUBLE|FLOAT|DECIMAL|DEC|NUMERIC|SMALLINT|REAL|BOOLEAN)\b"
 )
 _DATE = re.compile(r"^(DATE|TIMESTAMP|INTERVAL)\b")
+# A ref cursor is an already-compiled statement, not a SQL string.
+_REFCURSOR = re.compile(r"\b(SYS_REFCURSOR|REF\s+CURSOR)\b")
 _SANITISERS = {
     "DBMS_ASSERT.ENQUOTE_LITERAL",
     "DBMS_ASSERT.ENQUOTE_NAME",
@@ -276,14 +278,14 @@ class _Ctx:
                 return set()
             if var in s.params:
                 p = s.params[var]
-                if _NUMERIC.match(p.type):
+                if _NUMERIC.match(p.type) or _REFCURSOR.search(p.type):
                     return set()
                 if _DATE.match(p.type):
                     return {Taint("date", f"date parameter {var.lower()} (NLS format)", "low")}
                 return {Taint("parameter", f"{s.name}:{var}", "high")}
             if var in s.decls or var in s.db_vars or var in s.assigns:
                 typ = s.decls.get(var, "")
-                if _NUMERIC.match(typ):
+                if _NUMERIC.match(typ) or _REFCURSOR.search(typ):
                     return set()
                 key = (s.name + str(s.start), var)
                 if key in self.active:

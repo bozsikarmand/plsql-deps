@@ -193,6 +193,29 @@ def test_sink_calls_dbms_sql_and_apex_exec() -> None:
     assert sorted(f.sink for f in fs) == ["APEX_EXEC.OPEN_QUERY_CONTEXT", "DBMS_SQL.PARSE"]
 
 
+def test_dbms_xmlgen_ref_cursor_overload_is_not_a_string_sink() -> None:
+    # DBMS_XMLGEN.NEWCONTEXT/GETXML have a sys_refcursor overload: the argument is
+    # an already-compiled cursor, not a SQL string, so it is not an injection sink.
+    code = """
+    create or replace package body p as
+      function from_query(p_query in varchar2) return clob is
+        l_ctx number;
+      begin
+        l_ctx := dbms_xmlgen.newcontext(p_query);
+        return dbms_xmlgen.getxml(l_ctx);
+      end from_query;
+      function from_cursor(p_cur in sys_refcursor) return clob is
+        l_ctx number;
+      begin
+        l_ctx := dbms_xmlgen.newcontext(p_cur);
+        return dbms_xmlgen.getxml(l_ctx);
+      end from_cursor;
+    end p;"""
+    subs = by_sub(findings(code))
+    assert subs.get("P.FROM_QUERY") == "high"  # the varchar2 query overload is a sink
+    assert "P.FROM_CURSOR" not in subs  # the ref-cursor overload is not
+
+
 def test_strings_and_comments_do_not_create_findings() -> None:
     assert not findings("""
     create or replace procedure q(p_v varchar2) is
