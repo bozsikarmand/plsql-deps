@@ -234,6 +234,11 @@ class _Ctx:
         if name in self._all_vars(scope):
             return self._var(name, scope)  # collection element l_tab(i)
         constructor = any(name in s.types for s in [*scope.chain(), self.unit.top])
+        # A local function whose RETURN value carries no taint in its own scope cannot
+        # launder taint from its arguments: the result is independent of what is passed
+        # (e.g. a query built from literal templates with the arguments bound via USING).
+        if not _is_builtin(name) and not constructor and self._local_function(name):
+            return set()
         out: set[Taint] = set()
         for a in args:
             # named notation p => value
@@ -241,13 +246,12 @@ class _Ctx:
                 a = a[2:]
             out |= self.classify(a, scope)
         if not out and not _is_builtin(name) and not constructor:
-            if self._local_function(name):
-                return set()
             out.add(Taint("untraced", f"result of {name.lower()}()", "low"))
         return out
 
     def _local_function(self, name: str) -> bool:
-        """A function of the same unit whose RETURN expressions are all constants."""
+        """A function of the same unit whose RETURN expressions carry no taint
+        (all constant/literal, or built only from bound or sanitised parts)."""
         for s in self.unit.scopes:
             if s.short == name and s.kind == "subprogram":
                 rets = _returns(self.unit, s)

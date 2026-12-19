@@ -207,6 +207,38 @@ def test_private_helper_follows_public_caller_input() -> None:
     assert by_sub(findings(code)) == {"P.EXEC_IT": "high"}
 
 
+def test_local_builder_returning_no_taint_does_not_propagate_arguments() -> None:
+    # build_q returns a constant template (the parameter appears only as bind text),
+    # so a call cannot be tainted by its argument even though the argument is public.
+    code = """
+    create or replace package body p as
+      function build_q(p_owner varchar2) return varchar2 is
+        l varchar2(4000);
+      begin
+        l := 'select * from t where owner = :o';
+        return l;
+      end build_q;
+      procedure run_it(p_owner varchar2) is
+        c sys_refcursor;
+      begin
+        open c for build_q(p_owner) using p_owner;
+      end run_it;
+      -- contrast: a builder that concatenates its argument stays high
+      function bad_q(p_owner varchar2) return varchar2 is
+      begin
+        return 'select * from t where owner = ''' || p_owner || '''';
+      end bad_q;
+      procedure run_bad(p_owner varchar2) is
+        c sys_refcursor;
+      begin
+        open c for bad_q(p_owner);
+      end run_bad;
+    end p;"""
+    subs = by_sub(findings(code))
+    assert "P.RUN_IT" not in subs  # constant-template builder: not tainted by its arg
+    assert subs.get("P.RUN_BAD") == "high"  # concatenating builder still flagged
+
+
 def test_sink_calls_dbms_sql_and_apex_exec() -> None:
     fs = findings("""
     create or replace procedure q(p_sql varchar2) is
