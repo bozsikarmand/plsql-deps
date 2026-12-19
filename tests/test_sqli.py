@@ -94,6 +94,27 @@ def test_operand_classification(expr: str, expected: str | None) -> None:
     assert (fs[0].severity if fs else None) == expected
 
 
+def test_manual_enquote_literal_idiom_is_a_sanitiser() -> None:
+    # '...''' || replace(x, '''', '''''') || '''' is the manual equivalent of
+    # DBMS_ASSERT.ENQUOTE_LITERAL: the value is wrapped in single quotes with its
+    # inner single quotes doubled, so it cannot break out of the literal.
+    safe = findings("""
+    create or replace procedure q(p_v varchar2) is
+      c sys_refcursor;
+    begin
+      open c for 'select * from t where x = ''' || replace(p_v, '''', '''''') || '''';
+    end;""")
+    assert safe == []
+    # wrapping without doubling the quotes is NOT safe
+    unsafe = findings("""
+    create or replace procedure q(p_v varchar2) is
+      c sys_refcursor;
+    begin
+      open c for 'select * from t where x = ''' || p_v || '''';
+    end;""")
+    assert [f.severity for f in unsafe] == ["high"]
+
+
 def test_variable_traced_through_assignments() -> None:
     fs = findings("""
     create or replace procedure q(p_v varchar2) is

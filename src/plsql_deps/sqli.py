@@ -120,11 +120,60 @@ class _Ctx:
         self.active: set[tuple[str, str]] = set()  # (scope, variable) being resolved
 
     def classify(self, toks: list[Tok], scope: Scope) -> set[Taint]:
+        if self._enquoted(toks):
+            return set()
         parts = split_top(toks, "||")
         out: set[Taint] = set()
         for part in parts:
             out |= self._operand(part, scope)
         return out
+
+    @staticmethod
+    def _strip_parens(toks: list[Tok]) -> list[Tok]:
+        toks = [t for t in toks]
+        while len(toks) >= 2 and is_op(toks[0], "(") and match_paren(toks, 0) == len(toks) - 1:
+            toks = toks[1:-1]
+        return toks
+
+    def _enquoted(self, toks: list[Tok]) -> bool:
+        """True for the manual equivalent of DBMS_ASSERT.ENQUOTE_LITERAL: a value wrapped
+        in single quotes with its inner single quotes doubled, e.g.
+        ``'''' || replace(x, '''', '''''') || ''''``. Such a value is a safe SQL literal."""
+        parts = [self._strip_parens(p) for p in split_top(toks, "||")]
+        if len(parts) < 2:
+            return False
+        # The first literal must open the wrapped literal (end with a single quote) and
+        # the last must close it (start with one); the middle supplies the escaped value.
+        opens = len(parts[0]) == 1 and parts[0][0].kind == "str" and parts[0][0].val.endswith("'")
+        closes = len(parts[-1]) == 1 and parts[-1][0].kind == "str" and parts[-1][0].val.startswith("'")
+        if not (opens and closes):
+            return False
+        for p in parts[1:-1]:
+            if len(p) == 1 and p[0].kind in ("str", "num"):
+                continue
+            if self._is_quote_doubling(p):
+                continue
+            return False
+        return True
+
+    def _is_quote_doubling(self, toks: list[Tok]) -> bool:
+        """``replace(x, '''', '''''')`` -- every single quote in x doubled."""
+        name, i = self._name(toks, 0)
+        if name != "REPLACE" or i >= len(toks) or not is_op(toks[i], "("):
+            return False
+        close = match_paren(toks, i)
+        if close != len(toks) - 1:
+            return False
+        args = split_top(toks[i + 1 : close], ",")
+        return (
+            len(args) == 3
+            and len(args[1]) == 1
+            and args[1][0].kind == "str"
+            and args[1][0].val == "'"
+            and len(args[2]) == 1
+            and args[2][0].kind == "str"
+            and args[2][0].val == "''"
+        )
 
     def _operand(self, toks: list[Tok], scope: Scope) -> set[Taint]:
         toks = [t for t in toks]
