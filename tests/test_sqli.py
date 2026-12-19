@@ -78,9 +78,7 @@ def test_conditional_compilation_end_does_not_break_scopes() -> None:
     assert "P.F2" in names
     f2 = next(s for s in unit.scopes if s.name == "P.F2")
     assert f2.parent is not None and f2.parent.kind == "package"
-    assert all(
-        s.parent is not None for s in unit.scopes if s.kind == "subprogram"
-    )
+    assert all(s.parent is not None for s in unit.scopes if s.kind == "subprogram")
 
 
 # --- classification -----------------------------------------------------------------
