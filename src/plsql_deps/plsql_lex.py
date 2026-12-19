@@ -30,7 +30,7 @@ _SIMPLE = re.compile(
     |(?P<num>\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)
     |(?P<bind>:[A-Za-z][\w$#]*)
     |(?P<qid>"[^"]*"?)
-    |(?P<id>[A-Za-z][\w$#]*)
+    |(?P<id>\$*[A-Za-z][\w$#]*)
     |(?P<op>\|\||:=|=>|<=|>=|<>|!=|\.\.|\S)
     """,
     re.S | re.X,
@@ -283,6 +283,13 @@ def read_unit(name: str, toks: list[Tok]) -> Unit:
 
     while i < n:
         t = toks[i]
+        # Conditional-compilation and inquiry directives ($if/$then/$else/$elsif/
+        # $end/$error, $$name) are not block structure or declarations: skip them so
+        # they neither pop frames nor get mistaken for a variable declaration.
+        if t.kind == "id" and t.val.startswith("$"):
+            i += 1
+            stmt_start = False
+            continue
         # -- headers -------------------------------------------------------
         if is_id(t, "PACKAGE", "TYPE") and i + 1 < n and (t.val == "PACKAGE" or is_id(toks[i + 1], "BODY")):
             j = i + 1

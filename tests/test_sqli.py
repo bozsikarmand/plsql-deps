@@ -54,6 +54,35 @@ def test_scopes_nested_subprograms_and_declarations() -> None:
     assert outer.end < len(unit.toks) - 3  # closed before the package END
 
 
+def test_conditional_compilation_end_does_not_break_scopes() -> None:
+    # $END (and $IF/$THEN/...) are preprocessor directives, not block terminators.
+    # A bare "END" lexed out of "$END" used to pop a frame, orphaning every
+    # subprogram declared after it (and misclassifying private helpers as public).
+    code = """
+    create or replace package body p as
+      function f1(p_c in varchar2) return number is
+      begin
+        return $IF dbms_db_version.ver_le_11 $THEN 1 $ELSE 2 $END;
+      end f1;
+      $if $$feature_on $then
+      procedure cond_proc is begin null; end cond_proc;
+      $end
+      function f2(p_q in varchar2) return number is
+      begin
+        return 0;
+      end f2;
+    end p;"""
+    unit = read_unit("P", tokenize(code))
+    names = {s.name for s in unit.scopes}
+    # f2 is declared after a $END; it must still be a package member, not orphaned.
+    assert "P.F2" in names
+    f2 = next(s for s in unit.scopes if s.name == "P.F2")
+    assert f2.parent is not None and f2.parent.kind == "package"
+    assert all(
+        s.parent is not None for s in unit.scopes if s.kind == "subprogram"
+    )
+
+
 # --- classification -----------------------------------------------------------------
 
 
